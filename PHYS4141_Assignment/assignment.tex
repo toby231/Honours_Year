@@ -1,0 +1,843 @@
+\documentclass{article}
+\usepackage{braket}
+\usepackage{amsmath,amsfonts,amsthm}
+\usepackage[margin=2cm]{geometry}
+\usepackage{hyperref}
+\usepackage{empheq}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0em}
+
+\title{\textbf{PHYS4141 Assignment}}
+\author{Toby Nguyen (z5416116)}
+\date{16 March 2026}
+
+\begin{document}
+\maketitle
+\section*{Question 1}
+
+In this world, electrons have spin 1 and therefore is a boson. As consequence, the electrons will be symmetric under total wavefunction exchange. 
+The total spin wavefunctions are given in the question sheet, I will make reference to them. Furthermore, since the Hamiltonian is spin independent, 
+we can separate the total wavefunction into a spatial and spin component, 
+
+\begin{equation} \label{eqn:totalwavefunction}
+    \Psi = \phi (\vec{r}) \chi (\vec{s})
+\end{equation}
+
+where, with $i$, $j$ denoting different quantum states,
+
+\begin{equation} \label{eqn:spatialwavefunction}
+    \phi (\vec{r}) = \frac{1}{2}\left[\phi_i(\vec{r}_1)\phi_j(\vec{r}_2) \pm \phi_i(\vec{r}_2)\phi_j(\vec{r}_1)\right].
+\end{equation}
+
+\subsection*{Part A}
+
+\subsection*{i. The electron configuration $1s^2$} 
+In the ground state of the ion, both electrons occupy the same shell meaning their spatial wavefunction is symmetric under interchange. Hence, their 
+spin wavefunctions must also be symmetric. If we take a look at the total spin wavefunctions of the two spin-1 electrons, we find that only wavefunctions 
+with total spin equal to 0 or 2 satisfy this condition. For example, for the $S=0$ wavefunction,
+
+\begin{equation*}
+    \chi_{total} (1,2)=\ket{S=0,S_z=0} = \frac{1}{\sqrt{3}}\left(\ket{+}_1\ket{-}_2-\ket{0}_1-\ket{0}_2+\ket{-}_1\ket{+}_2\right)
+\end{equation*}
+
+is completely symmetric as if we switch the subscripts 1 and 2,
+
+\begin{align*}
+    \chi_{total} (2,1) &= \frac{1}{\sqrt{3}}\left(\ket{+}_2\ket{-}_1-\ket{0}_2\ket{0}_1+\ket{-}_2\ket{+}_1\right) \\
+    &= \frac{1}{\sqrt{3}}\left(\ket{+}_1\ket{-}_2-\ket{0}_1\ket{0}_2+\ket{-}_1\ket{+}_2\right) \\
+    &=\chi_{total} (1,2)
+\end{align*}
+
+we obtain the original wavefunction. The exact procedure can be done and the same results can be obtain on all four spin wavefunctions with $S=2$. 
+If we apply the interchange procedure on the wavefunctions with total spin equal to 1, we find that, with $S_z=1$ as an example,
+
+\begin{equation*}
+    \chi_{total} (1,2) = \ket{S=1,S_z=1} = \frac{1}{\sqrt{2}}\left(\ket{+}_1\ket{0}_2-\ket{0}_1\ket{+}_2\right)
+\end{equation*}
+
+under interchange 
+
+\begin{align*}
+    \chi_{total} (2,1) &= \frac{1}{\sqrt{2}}\left(\ket{+}_2\ket{0}_1-\ket{0}_2\ket{+}_1\right)  \\
+    &= - \frac{1}{\sqrt{2}}\left(\ket{+}_1\ket{0}_2-\ket{0}_1\ket{+}_2\right)  \\
+    &= - \chi_{total} (1,2)
+\end{align*}
+
+is antisymmetric, not satisfying the symmetry of spin wavefunction condition we require.
+
+\begin{center}
+\fbox{Therefore, $S=0$ and $S=2$ are the only possible values of total electron spin in the $1s^2$ configuration.}
+\end{center}
+
+\subsection*{ii.}
+
+In the question sheet, there are 6 spin wavefunctions in total however only states for $S_z \geq 0$ are given. In total, for two spin-1 electrons, there 
+is 9 possible states. In addition to the 6 given, there is $S_z = -1$ for $S=1,2$ and also $S_z=-2$ for $S=2$. Therefore, there are 6 ground states, 1 
+belonging to $S = 0$ and 5 belonging to $S = 2$.
+
+\begin{center}
+    \fbox{The degeneracy of the ground state is 6.}
+\end{center}
+
+\subsection*{iii.}
+
+For two spin-$\frac{1}{2}$ electrons, the total spin can be 0 or 1. Starting with two aligned spins giving a maximum of $S_z=1$,
+
+\begin{equation*}
+    \ket{S=1,S_z=1} = \ket{+}_1\ket{+}_2
+\end{equation*}
+
+we can apply the lowering operator twice, we can obtain all the wavefunctions for $S=1$. The final wavefunction is $\ket{S=0,S_z=0}$ which can be found by 
+taking an orthogonal product to $\ket{S=1,S_z=0}$. We will find that for $S=0$, the only wavefunction is
+
+\begin{equation*}
+    \ket{S=0,S_z=0} = \frac{1}{2}\left[\ket{+}_1\ket{-}_2 - \ket{+}_2\ket{-}_1\right].
+\end{equation*}
+
+By the same interchange procedure we find that all three wavefunctions, the triplet state, for $S=1$, are symmetric and for the singlet, $S=0$ state,
+the wavefunction is asymmetric. Since the electrons are spin-$\frac{1}{2}$, they are fermions and therefore, the total wavefunction must be asymmetric under exchange.
+
+In the $1s^2$ configuration, the electrons are in spatially symmetric states and therefore their total spin wavefunction must be asymmetric.
+
+\begin{center}
+    \fbox{The total spin of two fermi electrons can only be 0 and the degeneracy of the ground state is then 1.}
+\end{center}
+
+\subsection*{Part B}
+
+\subsection*{i.}
+In the electron configuration $1s2s$, both the states are in the $s$-shell, the angular momentum of each orbital is equal to 0 and therefore,
+
+\begin{center}
+    \fbox{The total orbital angular momentum is 0.}
+\end{center}
+
+\subsection*{ii.}
+
+The state 1s2s will have no spatial symmetry and so there is no restriction on the possible symmetries for the total spin wavefunction.
+
+\begin{center}
+    \fbox{Therefore, the possible total spin values will be 0, 1, 2.}
+\end{center}
+
+\subsection*{iii.}
+
+To compute and compare the energies of the states we should treat the Hamiltonian. The standard Hamiltonian for the helium atom with two electrons is 
+
+\begin{equation}
+    H = \frac{p_1^2}{2m} + \frac{p_2^2}{2m} - \frac{Ze^2}{r_1} - \frac{Ze^2}{r_2} + \frac{e^2}{\left| \vec{r_1} - \vec{r_2}\right|}.
+\end{equation}
+
+To simplify our Hamiltonian we can rewrite the momentum, $p=i\hbar \nabla$ and therefore $p^2=-\hbar^2\Delta$. Then 
+we can also write our distances in terms of the Bohr radius, that is $r' = \frac{r}{a_B}$. We can also define our Hamiltonian in terms of $\frac{\hbar^2}{m}$ 
+so when we divide this factor throughout we can obtain the simplified Hamiltonian, 
+
+\begin{equation}
+    H' = H \times \frac{m}{\hbar^2} = -\frac{\Delta_1}{2} - \frac{\Delta_2}{2}-\frac{Z}{r'_1}-\frac{Z}{r'_2} + \frac{1}{\left| \vec{r_1}' - \vec{r_2}'\right|}
+\end{equation}
+
+To find the energies for the atom we take the expectation value of this Hamiltonian with respect to the total wavefunction described in Equation \ref{eqn:totalwavefunction}.
+
+\begin{align*}
+    E &= \braket{\Psi | H' | \Psi} \\
+    &= \braket{\phi(r_1,r_2)\chi(s_1,s_2)|H'|\phi(r_1,r_2)\chi(s_1,s_2)} \\
+    &= \braket{\chi(s_1,s_2)|\chi(s_1,s_2)}\braket{\phi(r_1,r_2)|H'|\phi(r_1,r_2)} \\
+    &= \braket{\phi(r_1,r_2)|H'|\phi(r_1,r_2)}.
+\end{align*}
+
+Since the Hamiltonian is spin independent we can take out the normalised total spin wavefunction and our energy depends only on the spatial wavefunction. Substituting in \ref{eqn:spatialwavefunction},
+
+\begin{equation*}
+    E = \frac{1}{4}\braket{\left[\phi_i(\vec{r}_1)\phi_j(\vec{r}_2) \pm \phi_i(\vec{r}_2)\phi_j(\vec{r}_1)\right]|H'|\left[\phi_i(\vec{r}_1)\phi_j(\vec{r}_2) \pm \phi_i(\vec{r}_2)\phi_j(\vec{r}_1)\right]}
+\end{equation*}
+
+We will now substitute in our Hamiltonian but this will create a lot of terms in the expansion. We need to consider only the energy splitting cross terms. In our Hamiltonian, only the 
+Coulomb repulsion will contribute to the exchange integral as it contains both $r_1$ and $r_2$ and the integral will take the form 
+
+\begin{equation*}
+    \Braket{\frac{1}{\left| \vec{r_1}' - \vec{r_2}'\right|}} = \underbrace{\Braket{\phi_{1s}(r_1)\phi_{2s}(r_2)| \frac{1}{\left| \vec{r_1}' - \vec{r_2}'\right|} | \phi_{1s}(r_1)\phi_{2s}(r_2)}}_{\text{direct interaction}} \pm \underbrace{\Braket{\phi_{1s}(r_2)\phi_{2s}(r_1) | \frac{1}{\left| \vec{r_1}' - \vec{r_2}'\right| } | \phi_{1s}(r_2)\phi_{2s}(r_1)}}_{\text{exchange interaction}}.
+\end{equation*}
+
+Here we have implicitly exploited the dummy variables so that 
+
+\begin{equation*}
+    \Braket{\phi_{1s}(r_1)\phi_{2s}(r_2) | \hat{a} | \phi_{1s}(r_1)\phi_{2s}(r_2)} = \Braket{\phi_{1s}(r_2)\phi_{2s}(r_1) | \hat{a} | \phi_{1s}(r_2)\phi_{2s}(r_1)}
+\end{equation*}
+
+Therefore our energy splitting is determined by the equation 
+
+\begin{equation} \label{eqn:esplit}
+    \Delta E = 2\Braket{\phi_{1s}(r_2)\phi_{2s}(r_1) | \frac{1}{\left| \vec{r_1}' - \vec{r_2}'\right| } | \phi_{1s}(r_2)\phi_{2s}(r_1)}.
+\end{equation}
+
+The plus/minus sign infront of the exchange interaction is determined by the symmetry of the total spatial wavefunction from Equation \ref{eqn:spatialwavefunction}. The positive sign, the higher energy state, is chosen for a symmetric 
+spatial wavefunction and vice versa. Here, the symmetric spatial wavefunction has two total spin degeneracies, $S=0$ and $S=2$ and according to Equation \ref{eqn:spatialwavefunction} will have a $+$ sign on the exchange integral whereas 
+the antisymmetric state has $S=1$ and has a $-$ sign on the exchange integral.
+
+\begin{center}
+    \fbox{Therefore, states with $S_{\text{total}}=0,2$ have higher energy than states with $S_{\text{total}}=1$.}
+\end{center}
+
+\subsection*{iv.}
+
+Using Equation \ref{eqn:esplit}, we see that there is no spin dependence in the exchange integral and therefore the magnitude of the splitting will remain the same for spin-$\frac{1}{2}$ electrons and spin-1 electrons between the symmetric and antisymmetric spatial states in the $1s2s$ configuration.
+
+\begin{center}
+    \fbox{The energy splitting between states in $1s2s$ for spin-1 electrons is $0.76$ eV.}
+\end{center}
+
+\section*{Question 2}
+
+\subsection*{Part A}
+
+
+The Hamiltonian of the 3D confinement (without electron interaction) for one electron is 
+
+\begin{equation*}
+    H = \sum_{i\in \{x,y,z\}}\frac{p_i^2}{2m} + \frac{m\Omega^2(x^2+y^2)}{2}+\frac{m\omega^2 z^2}{2}
+\end{equation*}
+
+This can be decomposed into three separate Hamiltonians, each for a direction in the confinement, 
+
+\begin{align*}
+    H_x &= \frac{p^2_x}{2m} + \frac{m\Omega^2x^2}{2} \\
+    H_y &= \frac{p^2_y}{2m} + \frac{m\Omega^2y^2}{2} \\
+    H_z &= \frac{p^2_z}{2m} + \frac{m\omega^2z^2}{2}
+\end{align*}
+
+Therefore, the energy for 1 electron is just the sum of the energy contribution of the 1D harmonic oscillator in 
+each direction for one electron,
+
+\begin{equation} \label{eqn:energy3Doscillator}
+    E^{(1)} = E_x + E_y + E_z =\hbar \left[\Omega\left(n_x+\frac{1}{2}\right) + \Omega\left(n_y+\frac{1}{2}\right) + \omega\left(n_z+\frac{1}{2}\right) \right]
+\end{equation}
+
+\subsubsection*{i.}
+
+\begin{center}
+    \fbox{Using Equation \ref{eqn:energy3Doscillator} and $n_x=n_y=n_z=0$, the ground state energy is $E^{(2)}_0=\hbar(2\Omega+\omega)=33$ meV}
+\end{center}
+
+\subsubsection*{ii.}
+
+To determine the first excitation level, that is $n_{\text{total}} = n_x + n_y + n_z=1$, we have to choose the minimum value for $E_1$ with respect to our choice of 
+$n_x,n_y$ and $n_z$. We know that The confinement frequency is proportional to the energy of the 1D oscillator in a direction and so the energies for $n_x$
+and $n_y$ are degenerate. Also we know that $\Omega \gg \omega$ so the energy for $n_z=1$ is a lot less than the other two states. We also notice that the 
+Hamiltonian does not depend on spin and there is no exchange term, therefore there will be no energy splitting in the excited state.
+
+The energy for two electrons, 1 in the ground state and 1 in the first excited state in the $z$-direction is then 
+
+\begin{equation*}
+    E^{(2)} = \hbar\left[\Omega + \frac{1}{2}\omega\right] + \hbar\left[\Omega + \frac{3}{2}\omega\right]
+\end{equation*}
+
+\begin{center}
+    \fbox{Using Equation \ref{eqn:energy3Doscillator} and $n_x=n_y=0$, $n_z=1$, the first excitation energy is $E^{(2)}_{001}=2\hbar(\Omega+\omega)=34$ meV}
+\end{center}
+
+\subsubsection*{iii.}
+
+\begin{center}
+    \fbox{With reference to ii., the answer for $S=1$ is the same, $34$ meV.}
+\end{center}
+
+\subsection*{Part B}
+\subsubsection*{i.}
+
+In the ground state, the electrons have symmetric wavefunctions and since they are fermions, their total spin wavefunction must be antisymmetric. The assumption 
+that the total wavefunction for the electrons can be decomposed into a spatial and spin component holds true here for the same reason being that the Hamiltonian is 
+spin independent. Therefore, using the equations given we can write, also letting $a' = \sqrt{\frac{\hbar}{m\Omega}}$
+
+\begin{align*}
+    \Psi_{000} &= \psi_0(x_1)\psi_0(x_2)\psi_0(y_1)\psi_0(y_2)\psi_0(z_1)\psi_0(z_2)\chi(s_1,s_2) \\
+    &= \left(\frac{1}{\pi^{\frac{1}{4}}a^\frac{1}{2}}\right)^{4}\left(\frac{1}{\pi^{\frac{1}{4}}a'^{\frac{1}{2}}}\right)^{2} e^{-\frac{x_1^2+x_2^2+y_1^2+y_2^2}{2a^2}-\frac{z_1^2+z_2^2}{2a'^{2}}}\frac{1}{\sqrt{2}}\left(\ket{\uparrow}_1\ket{\downarrow}_2 - \ket{\downarrow}_1\ket{\uparrow}_2\right)
+\end{align*}
+
+\begin{center}
+    \fbox{Therefore, $\Psi_{000} = \frac{1}{\pi\sqrt{2\pi}a'^2a}e^{-\frac{x_1^2+x_2^2+y_1^2+y_2^2}{2a^2}-\frac{z_1^2+z_2^2}{2a'^{2}}}\left(\ket{\uparrow}_1\ket{\downarrow}_2 - \ket{\downarrow}_1\ket{\uparrow}_2\right)$.}
+\end{center}
+
+\subsubsection*{ii.}
+
+We know that the wavefunction is only excited in the z direction from Part A and so with total spin equal to 0, means that spatial wavefunction must be symmetric
+
+\begin{align*}
+    \Psi_{001} &= \psi_0(x_1)\psi_0(x_2)\psi_0(y_1)\psi_0(y_2)\left[\psi_0(z_1)\psi_1(z_2) + \psi_0(z_2)\psi_1(z_1)\right]\chi(s_1,s_2) \\
+    &= \left(\frac{1}{\pi^{\frac{1}{4}}a'{^\frac{1}{2}}}\right)^{4}\left(\frac{\sqrt{2}}{\pi^{\frac{1}{4}}a^{\frac{1}{2}}}\right)\left(\frac{1}{\pi^{\frac{1}{4}}a^{\frac{1}{2}}}\right) \frac{1}{a'^2}e^{-\frac{x_1^2+x_2^2+y_1^2+y_2^2}{2a^2}-\frac{z_1^2+z_2^2}{2a'^{2}}}\frac{1}{\sqrt{2}}\left(\ket{\uparrow}_1\ket{\downarrow}_2 - \ket{\downarrow}_1\ket{\uparrow}_2\right)\left(z_2 + z_1\right)
+\end{align*}
+
+
+\begin{center}
+    \fbox{Therefore, for $S=0$, $\Psi_{001} = \frac{1}{\pi\sqrt{\pi}a'^2a^3}e^{-\frac{x_1^2+x_2^2+y_1^2+y_2^2}{2a^2}-\frac{z_1^2+z_2^2}{2a'^{2}}}\left(z_2 + z_1\right)\left(\ket{\uparrow}_1\ket{\downarrow}_2 -\ket{\downarrow}_1\ket{\uparrow}_2\right)$.}
+\end{center}
+
+\subsubsection*{iii.}
+
+Similar to our answer in ii., except the spin component of the wavefunction is replaced with $\ket{S=1,S_z=1}$ and the sign of the spatial wavefunction is now negative for antisymmetry.
+
+\begin{center}
+    \fbox{Therefore, for $S=1$, $\Psi_{001} = \frac{\sqrt{2}}{\pi\sqrt{\pi}a'^2a^3}e^{-\frac{x_1^2+x_2^2+y_1^2+y_2^2}{2a^2}-\frac{z_1^2+z_2^2}{2a'^{2}}}\left(z_2 - z_1\right)\ket{\uparrow}_1\ket{\uparrow}_2$.}
+\end{center}
+
+\subsection*{Part C}
+Since g is small, first order perturbation theory is sufficient. That is 
+
+\begin{equation}
+    \Delta E = \Braket{\Psi | H_{\text{int}} | \Psi}
+\end{equation}
+
+The perturbation $H'$ can be decomposed into separate directions i.e 
+
+\begin{equation*}
+    H_{\text{int}} = g\delta (\vec{r_1}-\vec{r_2}) = g\left[\delta(x_1-x_2)\delta(y_1-y_2)\delta(z_1-z_2)\right]
+\end{equation*}
+
+\subsubsection*{i.}
+
+For the ground state energy, from Part A,
+
+\begin{align*}
+    \Delta E &= \Braket{\Psi_{000} | g\delta(r_1-r_2) | \Psi_{000}} \\
+    &= \overbrace{\Braket{\chi(r_1,r_2)|\chi(r_1,r_2)}}^{1}g\Braket{\psi_0(x_1)\psi_0(x_2) | \delta(x_1-x_2) | \psi_0(x_1)\psi_0(x_2)} \times \\
+    &\Braket{\psi_0(y_1)\psi_0(y_2) | \delta(y_1-y_2) | \psi_0(y_1)\psi_0(y_2)} \times \\
+    &\Braket{\psi_0(z_1)\psi_0(z_2) | \delta(z_1-z_2) | \psi_0(z_1)\psi_0(z_2)}
+\end{align*}
+
+We can resolve each direction's integral separately, an example of the $x$ direction is done here, 
+
+\begin{align*}
+    \Braket{\psi_0(x_1)\psi_0(x_2) | \delta(x_1-x_2) | \psi_0(x_1)\psi_0(x_2)} &= \int_{-\infty}^{\infty}\int_{-\infty}^{\infty}\psi_0^*(x_1)\psi_0^*(x_2)\delta(x_1-x_2)\psi_0(x_1)\psi_0(x_2)dx_1dx_2 \\
+    &= \int_{-\infty}^{\infty}\int_{-\infty}^{\infty}\left|\psi_0(x_1)\right|^2\left|\psi_0(x_2)\right|^2\delta(x_1-x_2)dx_1dx_2 \\
+    &= \int \left|\psi_0(x_2)\right|^4dx_2 \\
+    &= \frac{1}{\sqrt{2\pi}a'}.
+\end{align*}
+
+The exact same integrals were done for the $y$ and $z$ directions, obtaining $\Braket{\psi_0(y_1)\psi_0(y_2) | \delta(y_1-y_2) | \psi_0(y_1)\psi_0(y_2)} = \frac{1}{\sqrt{2\pi}a'}$ and $\Braket{\psi_0(z_1)\psi_0(z_2) | \delta(z_1-z_2) | \psi_0(z_1)\psi_0(z_2)} = \frac{1}{\sqrt{2\pi}a}$.
+
+\begin{center}
+    \fbox{Therefore, for the ground state, $\Delta E = \frac{g}{2\pi\sqrt{2\pi}a'^2a} = 0.15$ meV}
+\end{center}
+
+\subsubsection*{ii.}
+
+Since the total spin is 0, the spin wavefunction is anti-symmetric. The electrons are fermions and so their spatial wavefunction must be symmetric.
+
+\begin{align*}
+    \Delta E &= g\frac{1}{2}\Braket{\psi_0(x_1)\psi_0(x_2) | \delta(x_1-x_2) | \psi_0(x_1)\psi_0(x_2)}\times\Braket{\psi_0(y_1)\psi_0(y_2) | \delta(y_1-y_2) | \psi_0(y_1)\psi_0(y_2)} \\
+    &\times \Braket{\phi_0(z_1)\phi_1(z_2) + \phi_0(z_2)\phi_1(z_1) | \delta (z_1 - i_2) | \phi_0(z_1)\phi_1(i_2) + \phi_0(z_2)\phi_1(z_1)}
+\end{align*}
+
+We only have to compute the integral for the $z$ direction as the other two directions are in ground state,
+
+\begin{align*}
+    \Delta E &= \frac{1}{2} \int_{-\infty}^{\infty}\int_{-\infty}^{\infty} (\psi_0(z_1)\psi_1(z_2) + \psi_0(z_2)\psi_1(z_1))^* \delta(z_1 - z_2) \psi_0(z_1)\psi_1(z_2) + \psi_0(z_2)\psi_1(z_1)dz_1dz_2 \\
+    &= \frac{1}{2} \int\int \delta(z_1-z_2) [ \left|\psi_0(z_1)\right|^2\left|\psi_1(z_2)\right|^2 + \left|\psi_0(z_2)\right|^2\left|\psi_1(z_1)\right|^2 + \psi_0^*(z_1)\psi_1^*(z_2)\psi_0(z_2)\psi_1(z_1) \\
+    &+ \psi_0^*(z_2)\psi_1^*(z_1)\psi_0(z_1)\psi_1(z_2) ]dz_1dz_2 \\
+    &= 2\int \left|\psi_0(z_2)\right|^2\left|\psi_1(z_2)\right|^2 dz_2 \\
+    &= 2 \frac{1}{2\sqrt{2\pi}a} \\
+    &= \frac{1}{a\sqrt{2\pi}}
+\end{align*}
+
+\begin{center}
+    \fbox{Therefore, for the first excited state, $S=0$, $\Delta E = g\left(\frac{1}{a'\sqrt{2\pi}}\right)^2\frac{1}{a\sqrt{2\pi}} = 0.15$ meV.}
+\end{center}
+
+\subsubsection*{iii.}
+
+In the first excited state, with $S=1$, we find that the total spin wavefunction is symmetric and so the spatial component must be anti-symmetric, 
+
+\begin{equation*}
+    \psi(z_1, z_2) = \psi_0(z_1)\psi_1(z_2) - \psi_0(z_2)\psi_1(z_1).
+\end{equation*}
+
+Repeating the same procedure as in the previous question, we can obtain the expression,
+
+\begin{align*}
+    \Delta E& = \frac{1}{2} \int\int \delta(z_1-z_2) \left|\psi_0(z_1)\right|^2\left|\psi_1(z_2)\right|^2 + \left|\psi_0(z_2)\right|^2\left|\psi_1(z_1)\right|^2 \\
+    &- \psi_0^*(z_1)\psi_1^*(z_2)\psi_0(z_2)\psi_1(z_1) - \psi_0^*(z_2)\psi_1^*(z_1)\psi_0(z_1)\psi_1(z_2)dz_1dz_2\\
+    &= \frac{1}{2}\int 2\left|\psi_0(z_2)\right|\left|\psi_1(z_2)\right|^2 - 2\left|\psi_0(z_2)\right|\left|\psi_1(z_2)\right|^2 dz_2 \\
+    &= 0
+\end{align*}
+
+\begin{center}
+    \fbox{Therefore, for the first excited state with $S=1$, $\Delta E = 0$}
+\end{center}
+
+\section*{Question 3}
+
+\subsection*{Part A}
+
+The average energy of the electromagnetic field is given by the expression,
+
+\begin{equation*}
+    \Braket{\psi | \hat{\mathcal{E}} | \psi} = \frac{\hbar \omega}{2}\Braket{10 + 12 | a^{\dagger} a | 10 + 12} + \frac{\hbar \omega}{2}
+\end{equation*}
+
+This equation simply reduces due to the orthogonal relationship $\Braket{10 | a^{\dagger}a | 12} = \Braket{12 | a^\dagger a | 10} = 0$. Thus we retain,
+
+\begin{align*}
+    \Braket{\psi | \hat{\mathcal{E}} | \psi} &= \frac{\hbar \omega}{2}\Braket{10 | a^{\dagger} a | 10} + \frac{\hbar \omega}{2}\Braket{12 | a^\dagger a | 12} + \frac{\hbar \omega}{2} \\
+    &= 5\hbar\omega + 6\hbar \omega + \frac{\hbar \omega}{2} \\
+    &= \frac{23}{2}\hbar\omega
+\end{align*}
+
+\begin{center}
+    \fbox{The average energy is $\frac{23}{2}$ eV}
+\end{center}
+
+\subsection*{Part B}
+
+The RMS quantum flunctuation of the energy is given by the equation 
+
+\begin{equation*}
+    \Delta \mathcal{E} = \sqrt{\Braket{\psi | \hat{\mathcal{E}}^2 | \psi} - \Braket{\psi | \hat{\mathcal{E}} | \psi}^2}.
+\end{equation*}
+
+From Part A, we know that 
+\begin{equation*}
+    \Braket{\psi | \hat{\mathcal{E}} | \psi}^2 = \left(\frac{23}{2}\right)^2 = \frac{529}{4}\hbar \omega.
+\end{equation*}
+
+To find the first term we expand the expression 
+
+\begin{align*}
+    \Braket{\psi | \hat{\mathcal{E}}^2 | \psi} &= \Braket{\psi | \left(a^\dagger a + \frac{1}{2} \right)^2 | \psi} \\
+    &= \frac{(\hbar \omega)^2}{2}\Braket{10 + 12 | \left(a^\dagger a\right)^2 + a^\dagger a | 10 + 12} + \frac{(\hbar \omega)^2}{4}
+\end{align*}
+
+We focus on the first term, exploiting the fact that states $\ket{10}$ and $\ket{12}$ are orthogonal
+
+\begin{align*}
+    \Braket{10 + 12 | \left(a^\dagger a \right)^2 | 10 + 12} &= \Braket{10 + 12 | a^\dagger a a^\dagger a | 10 + 12} \\ 
+    &= \Braket{10 | a^\dagger a a^\dagger a | 10} + \Braket{12 | a^\dagger a a^\dagger a | 12} \\
+    &= 10^2 + 12^2 \\
+    &= 244
+\end{align*}
+
+The second term is simply 
+
+\begin{equation*}
+    \Braket{a^\dagger a} = \Braket{10 | a^\dagger a | 10} + \Braket{12 | a^\dagger a | 12} = 10 + 12 = 22
+\end{equation*}
+
+Therefore we find an expression for $\Braket{\mathcal{E}^2}$,
+
+\begin{equation*}
+    \Braket{\psi | \hat{\mathcal{E}}^2 | \psi} = \left(\frac{244}{2} + \frac{22}{2} + \frac{1}{4} \right)\hbar^2 \omega^2 = \frac{533}{4}(\hbar \omega)^2 
+\end{equation*}
+
+\begin{center}
+    \fbox{Therefore, the RMS of energy is $\Delta \mathcal{E} = \hbar\omega\sqrt{\frac{533}{4} - \frac{529}{4}} = \hbar\omega = 1$ eV.}
+\end{center}
+
+\subsection*{Part C}
+
+Trivially, the quantum average value of the magnetic field at the centre of the cavity will be zero but to prove it we can expand the expression 
+
+\begin{align*}
+    \Braket{B(r=0)} &= A\Braket{\cos{0}} \left[e^{-i\omega t}\Braket{a^\dagger} + e^{i\omega t}\Braket{a}\right] \\
+    &= \left[e^{-i\omega t}\Braket{10 + 12| a^\dagger | 10 + 12} + e^{i\omega t}\Braket{10 + 12 | a | 10 + 12}\right] \\
+    &= 0.
+\end{align*}
+
+Here we exploit the fact that $\Braket{N | a^\dagger | N} = \Braket{N | a | N} = 0$ due to $N$ not being coherent states.
+
+\begin{center}
+    \fbox{Therefore, $\Braket{B_0} = 0$.}
+\end{center}
+
+\subsection*{Part D}
+
+From Part C, we can reduce the RMS formula, 
+
+\begin{equation*}
+    \Delta B_{\text{RMS}} = \sqrt{\Braket{\psi | B_0^2 | \psi}}.
+\end{equation*}
+
+To find an expression for the expectation value for $B_0^2$, we begin with 
+
+\begin{equation*}
+    B_0^2 = A^2 \left[e^{-i\omega t}a^\dagger + e^{i\omega t}a \right]^2 = A^2 \left[ e^{-2i\omega t}a^\dagger a^\dagger + a^\dagger a + a a^\dagger + e^{2i\omega t}a a \right]
+\end{equation*}
+
+We can take the expectation value of the equation now, (using the commutator relation $aa^\dagger = a^\dagger a + 1$)
+
+\begin{equation*}
+    \Braket{B_0^2} = A^2 \left[\frac{1}{2}e^{-2i\omega t}\Braket{a^\dagger a^\dagger} + \Braket{a^\dagger a} + \frac{1}{2}e^{i\omega t}\Braket{aa} + 1\right] 
+\end{equation*}
+
+When we expand the expression on the RHS, there will be many zero terms, ignoring these we write only the non-zero terms which are 
+
+\begin{align*}
+    \Braket{B_0^2} &= A^2 \left[\frac{1}{2}e^{-2i\omega t}\Braket{12|a^\dagger a^\dagger|10} + \Braket{10|a^\dagger a|10}+ \Braket{12|a^\dagger a|12} + \frac{1}{2}e^{i\omega t}\Braket{10|aa|12} + 1\right] \\
+    &= A^2 \left[\frac{1}{2}e^{-2i\omega t}\sqrt{11} \times \sqrt{12} + 10 + 12 + \frac{1}{2}e^{2i\omega t}\sqrt{11} \times \sqrt{12} + 1 \right] \\
+    &= A^2 \left[23 + \sqrt{132}\cos{2\omega t}\right]
+\end{align*}
+
+\begin{center}
+    \fbox{Therefore, $\Delta B_{\text{RMS}}=A\sqrt{23 + \sqrt{132}\cos{2\omega t}}$}
+\end{center}
+
+\section*{Question 4}
+
+\subsection*{Part A}
+
+For Part A I will derive the solutions for the infinite square well. We have the Hamiltonian for a single particle,
+
+\begin{equation*}
+    \mathcal{H} = \frac{p^2}{2m} + U(x)
+\end{equation*}
+
+where $U(x)$ is defined as 
+
+\[
+U(x) = 
+\begin{cases}
+    \infty, & \text{if } x \leq 0 \\
+    0 & \text{if } 0 < x < a \\
+    \infty, & \text{if } x \geq a .
+\end{cases}
+\]
+
+Here we have boundary conditions for the wavefunction so $\psi(x=0)=0$ and $\psi(x=a)=0$. We can solve the Schrodinger equation 
+for the free particle inside the well,
+
+\begin{equation*}
+    \frac{d^2\psi}{dx^2} = -\frac{2mE}{\hbar^2}\psi.
+\end{equation*}
+
+Letting $k^2 = \frac{2mE}{\hbar^2}$, we obtain an expression for the energy,
+
+\begin{equation*}
+    E = \frac{\hbar^2k^2}{2m}.
+\end{equation*}
+
+The Schrodinger differential equation can be solved with a simple wave function, resembling the solution for a simple harmonic oscillator, 
+
+\begin{equation*}
+    \psi(x) = C_1 \cos{kx} + C_2\sin{kx}.
+\end{equation*}
+
+From our boundary conditions, we obtain $C_1 = 0$ and therefore 
+
+\begin{align*}
+    C_2 \sin{ka} &= 0 \\
+    \Rightarrow ka &= n\pi \\
+    k_n &= \frac{n\pi}{a} \text{ where } n \in \mathbb{Z}^+
+\end{align*}
+
+The wavefunction must be normalised that is $\int\left|\psi(x)\right|^2dx = 1$, meaning that 
+
+\begin{align*}
+    \int\left|\psi_n(x)\right|^2dx &= C_2^2 \int\sin^2{\frac{n\pi x}{a}}dx = 1 \\
+    C_2^2 \left.\left[\frac{x}{2} - \frac{a\sin{\frac{n\pi x}{a}}}{2n\pi}\right]\right\vert^{a}_{0} &= 1 \\
+    C_2^2 &= \frac{2}{a} \\
+    C_2 &= \sqrt{\frac{2}{a}}
+\end{align*}
+
+Therefore, for generic $n$, we have the wavefunction and corresponding energy, 
+
+\begin{align*}
+    \psi_n(x) &= \sqrt{\frac{2}{a}}\sin{\frac{n\pi x}{a}} \\
+    E &= \frac{\hbar^2 n^2 \pi^2}{2ma^2} 
+\end{align*}
+
+For the two lowest energy states, this corresponds to $n=1$ and $n=2$ so 
+
+\begin{empheq}[box=\fbox]{align*}
+\epsilon_1 &= \frac{\hbar^2 \pi^2}{2ma^2} \\
+\epsilon_2 &= \frac{2\hbar^2\pi^2}{ma^2} \\
+\phi_1(x) &= \sqrt{\frac{2}{a}}\sin{\left(\frac{\pi x}{a}\right)} \\
+\psi_2(x) &= \sqrt{\frac{2}{a}}\sin{\left(\frac{2\pi x}{a}\right)}
+\end{empheq}
+
+\subsection*{Part B}
+
+In second quantisation representation, we write the Hamiltonian for a single particle as 
+
+\begin{equation*}
+    \mathcal{H} = \sum_{i\sigma} \epsilon_i a_{i\sigma}^\dagger a_{i\sigma}.
+\end{equation*}
+
+For the three electrons, we use the ground state wavefunction in Fock space to compute the single particle energy of the atom 
+
+\begin{align*}
+    \Braket{\mathcal{H}} &= \Braket{\Psi | \epsilon_1 a^{\dagger}_{1\uparrow}a_{1\uparrow} + \epsilon_1 a^{\dagger}_{1\downarrow}a_{1\downarrow} + \epsilon_2 a^{\dagger}_{2\uparrow}a_{2\uparrow} | \Psi} \\
+    &= \epsilon_1 \Braket{\Psi | a^{\dagger}_{1\uparrow}a_{1\uparrow} | \Psi} + \epsilon_1 \Braket{\Psi | a^{\dagger}_{1\downarrow}a_{1\downarrow} | \psi} + \epsilon_2\Braket{\Psi | a^{\dagger}_{2\uparrow}a_{2\uparrow} | \Psi}.
+\end{align*}
+
+We will now resolve each term individually, starting with the first term,
+
+\begin{equation*}
+    \Braket{\Psi | a^{\dagger}_{1\uparrow} a_{1\uparrow} | \Psi} = \Braket{0 | a_{1\downarrow}a_{1\uparrow}a_{2\uparrow}a^{\dagger}_{1\uparrow}a_{1\uparrow}a^{\dagger}_{2\uparrow}a^{\dagger}_{1\uparrow}a^{\dagger}_{1\downarrow} | 0}.
+\end{equation*}
+
+We will utilise the anticommutation relations, $\{a_i,a_j\} = \{a^{\dagger}_i, a^{\dagger}_j\} = 0$ and $\{a_i,a^{\dagger}_j\}$. Applying them to move the second $a_{1\uparrow}$ term three times to the right, we obtain 
+
+\begin{align*}
+    \Braket{0 | a_{1\downarrow}a_{1\uparrow}a_{2\uparrow}a^{\dagger}_{1\uparrow}a_{1\uparrow}a^{\dagger}_{2\uparrow}a^{\dagger}_{1\uparrow}a^{\dagger}_{1\downarrow} | 0} &= \Braket{0 | a_{1\downarrow}a_{1\uparrow}a_{2\uparrow}a^{\dagger}_{1\uparrow}a^{\dagger}_{2\uparrow}(1-a^{\dagger}_{1\uparrow}a_{1\uparrow})a^{\dagger}_{1\downarrow} | 0} \\
+    &= \Braket{0 | a_{1\downarrow}a_{1\uparrow}a_{2\uparrow}a^{\dagger}_{1\uparrow}a^{\dagger}_{2\uparrow}a^{\dagger}_{1\downarrow} | 0} - \Braket{0 | a_{1\downarrow}a_{1\uparrow}a_{2\uparrow}a^{\dagger}_{1\uparrow}a^{\dagger}_{2\uparrow}a^{\dagger}_{1\uparrow}a_{1\uparrow}a^{\dagger}_{1\downarrow} | 0} \\
+    &= \Braket{0 | a_{1\downarrow}a_{1\uparrow}a_{2\uparrow}a^{\dagger}_{2\uparrow}a^{\dagger}_{1\uparrow}a^{\dagger}_{1\downarrow} | 0} + \Braket{0 | a_{1\downarrow}a_{1\uparrow}a_{2\uparrow}a^{\dagger}_{1\uparrow}a^{\dagger}_{2\uparrow}a^{\dagger}_{1\uparrow}a^{\dagger}_{1\downarrow}a_{1\uparrow} | 0} \\
+    &= \Braket{\Psi | \Psi} + 0 \\
+    &= 1.
+\end{align*}
+
+We repeat the same procedure for the second term,
+
+\begin{align*}
+    \Braket{\Psi | a^{\dagger}_{1\downarrow} a_{1\downarrow} | \Psi} &= \Braket{0 | a_{1\downarrow}a_{1\uparrow}a_{2\uparrow}a^{\dagger}_{1\downarrow}a_{1\downarrow}a^{\dagger}_{2\uparrow}a^{\dagger}_{1\uparrow}a^{\dagger}_{1\downarrow} | 0} \\
+    &= \Braket{0 | a_{1\downarrow}a_{1\uparrow}a_{2\uparrow}a^{\dagger}_{1\downarrow}a^{\dagger}_{2\uparrow}a^{\dagger}_{1\uparrow}(1-a^{\dagger}_{1\downarrow}a_{1\downarrow}) | 0} \\
+    &= \Braket{0 | a_{1\downarrow}a_{1\uparrow}a_{2\uparrow}a^{\dagger}_{1\downarrow}a^{\dagger}_{2\uparrow}a^{\dagger}_{1\uparrow} | 0} - \Braket{0 | a_{1\downarrow}a_{1\uparrow}a_{2\uparrow}a^{\dagger}_{1\downarrow}a^{\dagger}_{2\uparrow}a^{\dagger}_{1\uparrow}a^{\dagger}_{1\downarrow}a_{1\downarrow} | 0} \\
+    &= \Braket{0 | a_{1\downarrow}a_{1\uparrow}a_{2\uparrow}a^{\dagger}_{2\uparrow}a^{\dagger}_{1\uparrow}a^{\dagger}_{1\uparrow} | 0} - 0 \\
+    &= \Braket{\Psi | \Psi} + 0 \\
+    &= 1.
+\end{align*}
+
+Again for the third term
+
+\begin{align*}
+    \Braket{\Psi | a^{\dagger}_{2\uparrow} a_{2\uparrow} | \Psi} &= \Braket{0 | a_{1\downarrow}a_{1\uparrow}a_{2\uparrow}a^{\dagger}_{2\uparrow}a_{2\uparrow}a^{\dagger}_{2\uparrow}a^{\dagger}_{1\uparrow}a^{\dagger}_{1\downarrow} | 0} \\
+    &= \Braket{0 | a_{1\downarrow}a_{1\uparrow}a_{2\uparrow}a^{\dagger}_{2\uparrow}(1-a^{\dagger}_{2\uparrow}a_{2\uparrow})a^{\dagger}_{1\uparrow}a^{\dagger}_{1\downarrow} | 0} \\
+    &=\Braket{0 | a_{1\downarrow}a_{1\uparrow}a_{2\uparrow}a^{\dagger}_{2\uparrow}a^{\dagger}_{1\uparrow}a^{\dagger}_{1\downarrow} | 0} - \Braket{0 | a_{1\downarrow}a_{1\uparrow}a_{2\uparrow}a^{\dagger}_{2\uparrow}a^{\dagger}_{2\uparrow}a_{2\uparrow}a^{\dagger}_{1\uparrow}a^{\dagger}_{1\downarrow} | 0} \\
+    &= \Braket{\Psi | \Psi} + 0 \\
+    &= 1.
+\end{align*}
+
+\begin{center}
+    \fbox{Therefore, $\mathcal{H} = 2\epsilon_1 + \epsilon_2$.}
+\end{center}
+
+\subsection*{Part C}
+
+The Hamiltonian for two particle interaction is given as 
+
+\begin{equation*}
+    \mathcal{H}_2 = \frac{1}{2}\sum_{lkmn} \Braket{lk | U_{\text{int}} | mn}a^{\dagger}_l a^{\dagger}_k a_n a_m.
+\end{equation*}
+
+Here we have $l,k,m,n \in \{1\uparrow,1\downarrow,2\uparrow\}$, expanding our Hamiltonian, first with the direct terms
+
+\begin{align*}
+    \mathcal{H}_2^{\text{direct}} &= \frac{1}{2}[\Braket{1,1 | U_{\text{int}} | 1,1}a^{\dagger}_{1\uparrow}a^{\dagger}_{1\downarrow}a_{1\downarrow}a_{1\uparrow} + \Braket{1,1 | U_{\text{int}} | 1,1}a^{\dagger}_{1\downarrow}a^{\dagger}_{1\uparrow}a_{1\uparrow}a_{1\downarrow} + \Braket{1,2 | U_{\text{int}} | 1,2}a^{\dagger}_{1\downarrow}a^{\dagger}_{2\uparrow}a_{2\uparrow}a_{1\downarrow} \\
+    &+ \Braket{2,1 | U_{\text{int}} | 2,1}a^{\dagger}_{2\uparrow}a^{\dagger}_{1\downarrow}a_{1\downarrow}a_{2\uparrow} + \Braket{1,2 | U_{\text{int}} | 1,2}a^{\dagger}_{1\uparrow}a^{\dagger}_{2\uparrow}a_{2\uparrow}a_{1\uparrow} + \Braket{2,1 | U_{\text{int}} | 2,1}a^{\dagger}_{2\uparrow}a^{\dagger}_{1\uparrow}a_{1\uparrow}a_{2\uparrow} ] \\
+    &= \Braket{1,1 | U_{\text{int}} | 1,1}a^{\dagger}_{1\uparrow}a^{\dagger}_{1\downarrow}a_{1\downarrow}a_{1\uparrow} + \Braket{1,2 | U_{\text{int}} | 1,2}a^{\dagger}_{1\downarrow}a^{\dagger}_{2\uparrow}a_{2\uparrow}a_{1\downarrow} + \Braket{1,2 | U_{\text{int}} | 1,2}a^{\dagger}_{1\uparrow}a^{\dagger}_{2\uparrow}a_{2\uparrow}a_{1\uparrow} \\
+\end{align*}
+
+For the exchange interaction terms we have to note that since the interaction is spin independent, terms like $1s_{\uparrow}2s_{\uparrow} \Rightarrow 1s_{\downarrow}2s_{\uparrow}$ go to zero (as the spin wavefunctions are orthogonal mathematically but physically the interaction does not interact with the spin so cannot flip) i.e 
+$\Braket{1,1 | U_{\text{int}} | 1,1}a^{\dagger}_{1\uparrow}a^{\dagger}_{1\downarrow}a_{1\downarrow}a_{1\downarrow} = 0$. Now we can write 
+
+\begin{equation*}
+    \mathcal{H}_2^{\text{exchange}} = \frac{1}{2}[\Braket{1,2 | U_{\text{int}} | 2,1}a^{\dagger}_{1\uparrow}a^{\dagger}_{2\uparrow}a_{1\uparrow}a_{2\uparrow} + \Braket{2,1 | U_{\text{int}} | 1,2}a^{\dagger}_{2\uparrow}a^{\dagger}_{1\uparrow}a_{2\uparrow}a_{1\uparrow}] 
+\end{equation*}
+
+Also, note that $\Braket{1,2 | U | 2,1} = \Braket{2,1 | U | 1,2}$ due to the symmetry of the electron interaction so we can collect terms 
+
+\begin{equation*}
+    \mathcal{H}_2^{\text{exchange}} = \Braket{1,2 | U_{\text{int}} | 2,1}a^{\dagger}_{1\uparrow}a^{\dagger}_{2\uparrow}a_{1\uparrow}a_{2\uparrow}
+\end{equation*}
+
+The combined Hamiltonian contains 3 direct terms in the first line and 1 exchange term in the second line,
+
+\begin{align*}
+    \mathcal{H}_2 &= \Braket{1,1 | U_{\text{int}} | 1,1}a^{\dagger}_{1\uparrow}a^{\dagger}_{1\downarrow}a_{1\downarrow}a_{1\uparrow} + \Braket{1,2 | U_{\text{int}} | 1,2}a^{\dagger}_{1\downarrow}a^{\dagger}_{2\uparrow}a_{2\uparrow}a_{1\downarrow} + \Braket{1,2 | U_{\text{int}} | 1,2}a^{\dagger}_{1\uparrow}a^{\dagger}_{2\uparrow}a_{2\uparrow}a_{1\uparrow} \\
+    &+ \Braket{1,2 | U_{\text{int}} | 2,1}a^{\dagger}_{1\uparrow}a^{\dagger}_{2\uparrow}a_{1\uparrow}a_{2\uparrow}.
+\end{align*}
+
+\subsection*{Part D}
+
+To simplify our Hamiltonian we can first show that $\Braket{1,2 | U_{\text{int}} | 2,1} = \Braket{1,2 | U_{\text{int}} | 1,2}$ for our specific $U_{\text{int}} = g\delta(x_1 - x_2)$. Consider
+
+\begin{align*}
+    \Braket{1,2 | g\delta(x_1-x_2) | 1,2} &= g\int \int \phi^*_0(x_1) \psi^*_1(x_2)\delta(x_1-x_2)\phi_0(x_1)\psi_1(x_2)dx_1dx_2 \\
+    &= g\int \left|\psi_0(x_2)\right|^2 \left|\psi_1(x_2)\right|^2 dx_2.
+\end{align*}
+
+Now consider 
+
+\begin{align*}
+    \Braket{1,2 | g\delta(x_1-x_2) | 2,1} &= g\int \int \phi^*_0(x_1) \psi^*_1(x_2)\delta(x_1-x_2)\phi_0(x_2)\psi_1(x_1)dx_1dx_2 \\
+    &= g\int \phi^*_0(x_2) \psi^*_1(x_2)\phi_0(x_2)\psi_1(x_2)dx_2 \\
+    &= g\int \left|\phi_0(x_2)\right|^2 \left|\psi_1(x_2)\right|^2 dx_2. \\
+    &= \Braket{1,2 | g\delta(x_1-x_2) | 1,2}
+\end{align*}
+
+Looking back at Hamiltonian we can cancel out the third and fourth term that is 
+
+\begin{align*}
+    \Braket{1,2 | U_{\text{int}} | 1,2}a^{\dagger}_{1\uparrow}a^{\dagger}_{2\uparrow}a_{2\uparrow}a_{1\uparrow} + \Braket{1,2 | U_{\text{int}} | 2,1}a^{\dagger}_{1\uparrow}a^{\dagger}_{2\uparrow}a_{1\uparrow}a_{2\uparrow} &= \Braket{1,2 | U_{\text{int}} | 1,2}a^{\dagger}_{1\uparrow}a^{\dagger}_{2\uparrow}a_{2\uparrow}a_{1\uparrow} \\
+    &+ \Braket{1,2 | U_{\text{int}} | 1,2}a^{\dagger}_{1\uparrow}a^{\dagger}_{2\uparrow}a_{1\uparrow}a_{2\uparrow} \\
+    &= \Braket{1,2 | U_{\text{int}} | 1,2}a^{\dagger}_{1\uparrow}a^{\dagger}_{2\uparrow}a_{2\uparrow}a_{1\uparrow} \\
+    &- \Braket{1,2 | U_{\text{int}} | 2,1}a^{\dagger}_{1\uparrow}a^{\dagger}_{2\uparrow}a_{2\uparrow}a_{1\uparrow} \\
+    &= 0.
+\end{align*}
+
+Therefore, our Hamiltonian reduces down to 
+
+\begin{equation*}
+    \mathcal{H}_2 = \Braket{1,1 | U_{\text{int}} | 1,1}a^{\dagger}_{1\uparrow}a^{\dagger}_{1\downarrow}a_{1\downarrow}a_{1\uparrow} + \Braket{1,2 | U_{\text{int}} | 1,2}a^{\dagger}_{1\downarrow}a^{\dagger}_{2\uparrow}a_{2\uparrow}a_{1\downarrow}.
+\end{equation*}
+
+The energy of the interaction is then 
+
+\begin{align*}
+    E = \Braket{\mathcal{H}_2} = \Braket{1,1 | U_{\text{int}} | 1,1}\Braket{\Psi |a^{\dagger}_{1\uparrow}a^{\dagger}_{1\downarrow}a_{1\downarrow}a_{1\uparrow} |\Psi} + \Braket{1,2 | U_{\text{int}} | 1,2}\Braket{\Psi |a^{\dagger}_{1\downarrow}a^{\dagger}_{2\uparrow}a_{2\uparrow}a_{1\downarrow} | \Psi}
+\end{align*}
+
+It is quite to show that for the second braket in each term is equal to 1 i.e 
+
+\begin{align*}
+    \Braket{\Psi |a^{\dagger}_{1\uparrow}a^{\dagger}_{1\downarrow}a_{1\downarrow}a_{1\uparrow} |\Psi} &= \Braket{\Psi |a^{\dagger}_{1\uparrow}\hat{n}_{1\downarrow}a_{1\uparrow} |\Psi} \\
+    &= \Braket{\Psi |\hat{n}_{1\downarrow}\hat{n}_{1\uparrow} |\Psi} \\
+    &= N_1N_2\Braket{\Psi | \Psi} \\
+    &= 1.
+\end{align*}
+
+Here we note that for fermions, $N=1$ for occupied states and the states $1\uparrow, 1\downarrow and 2\uparrow$ are all occupied. We can repeat the same procedure for the other braket, therefore our energy reduces down to 
+
+\begin{equation*}
+    E = g\int \left|\phi_0(x_2)\right|^4dx_2 + g\int \left|\phi_0(x_2)\right|^2\left|\psi_1(x_2)\right|^2dx_2
+\end{equation*}
+
+We substitute in the wavefunctions from Part A and letting $x_2 \rightarrow x$
+
+\begin{align*}
+    E &= \frac{4g}{a^2}\int_{0}^{a} \sin^4\left(\frac{\pi x}{a}\right) + \sin^2\left(\frac{\pi x}{a}\right)\sin^2\left(\frac{2\pi x}{a}\right) dx \\
+    &= \frac{4g}{a^2}\int_{0}^{a}\left(\frac{1-\cos\frac{2\pi x}{a}}{2}\right)^2 + \left(\frac{1-\cos{\frac{2\pi x}{a}}}{2}\right)\left(\frac{1-\cos{\frac{4\pi x}{a}}}{2}\right) dx \\
+    &= \frac{4g}{a^2}\int_{0}^{a} \frac{5}{8} - \frac{1}{2}\cos{\frac{2\pi x}{a}} + \frac{1}{8}\cos{\frac{4\pi x}{a}} - \frac{1}{4}\cos{\frac{4\pi x}{a}} - \frac{1}{4}\cos{\frac{2\pi x}{a}} + \frac{1}{8}\cos{\frac{6\pi x}{a}} + \frac{1}{8}\cos{\frac{2\pi x}{a}} dx \\
+    &= \frac{4g}{a^2} \times \frac{5}{8}a \\
+    &= 2.5 \frac{g}{a}.
+\end{align*}
+
+Here I exploited the fact that we are integrating over a whole period so all the cosines go to 0,
+
+\begin{center}
+    \fbox{Therefore, the total interaction energy (in terms of g/a) of the Li atom is $2.5$.}
+\end{center}
+
+\section*{Question 5}
+
+\subsection*{Part A}
+
+Since the z-axis is directed along the magnetic field, we can assume the average polarisations in x and y directions, $P_x = P_y = 0$. We can write the Hamiltonian,
+
+\begin{align*}
+    \mathcal{H} &= -\mu_p \left(\vec{B}\cdot\sigma \right) \\
+    &= -\mu_p B_z \sigma_z \\
+    &= \begin{pmatrix}
+        -\mu_p Bz & 0 \\
+        0 & \mu_p B_z
+    \end{pmatrix}.
+\end{align*}
+
+The exponential can be written 
+
+\begin{equation*}
+    e^{\beta\mathcal{H}} = \begin{pmatrix}
+        e^{\mu_p B_z \beta} & 0 \\ 
+        0 & e^{-\mu_p B_z \beta}
+    \end{pmatrix}
+\end{equation*}
+
+and the density matrix 
+
+\begin{equation*}
+    \rho = \frac{1}{e^{\mu_p B_z \beta} + e^{-\mu_p B_z \beta}}\begin{pmatrix}
+        e^{\mu_p B_z \beta} & 0 \\ 
+        0 & e^{-\mu_p B_z \beta}
+    \end{pmatrix}.
+\end{equation*}
+
+With the Pauli matrix, $\sigma_z = \begin{pmatrix}
+    1 & 0 \\ 
+    0 & -1
+\end{pmatrix}$, we can calculate the average polarisation 
+
+\begin{align*}
+    P &= Pz = tr(\rho \sigma_z) \\
+    &= tr\left[\frac{1}{2\cosh(\mu_p B_z \beta)}\begin{pmatrix}e^{\mu_p B_z \beta} & 0 \\ 0 & e^{-\mu_p B_z \beta}\end{pmatrix}\begin{pmatrix}1 & 0 \\ 0 & -1\end{pmatrix}\right] \\
+    &= \frac{1}{2\cosh(\mu_p B_z \beta)}\sinh(\mu_p B_z \beta) \\
+    &= \tanh(\mu_p B_z \beta) \\
+    &= \tanh\left(2.79 \times 3.15 \times 10^{-8} \times 1.5 \times \frac{1}{0.862\times 10^{-4}\times 310}\right) \\
+    &= 4.94 \times 10^{-6}
+\end{align*}
+
+\begin{center}
+    \fbox{Therefore, the average polarisation is $4.94 \times 10^{-6}$}
+\end{center}
+
+\subsection*{Part B}
+We first compute $\vec{P} \times \hat{z}$,
+
+\begin{equation*}
+    \vec{P} \times \hat{z} = \begin{pmatrix}P_x \\ P_y \\ P_z\end{pmatrix}\times\begin{pmatrix}0 \\ 0 \\ 1 \end{pmatrix} = \begin{pmatrix}P_y \\ -P_x \\ 0\end{pmatrix}.
+\end{equation*}
+
+Substituting this into the Bloch equations we obtain
+
+\begin{align*}
+    \frac{dP_x}{dt}&=\Omega P_y - \gamma_2 P_x \\
+    \frac{dP_y}{dt}&= -\Omega P_x - \gamma_2 P_y \\
+    \frac{dP_z}{dt}&= +\gamma_1 (P^{(0)}_z - P_z)
+\end{align*}
+
+Here we can directly solve for $P_z$, as it is uncoupled from the other components. From initial conditions, we obtain 
+
+\begin{equation*}
+    P_z = P^{(0)}_z(1-e^{-\gamma_1 t}).
+\end{equation*}
+
+We are then left with a coupled ODE. Consider $M = \begin{pmatrix}P_x\\P_y\end{pmatrix}$,
+
+\begin{equation*}
+    \frac{dM}{dt} = \mathbf{A}M
+\end{equation*}
+
+where $\mathbf{A} = \begin{pmatrix}-\gamma_2 & \Omega \\ -\Omega & -\gamma_2 \end{pmatrix}$. Consider an ansatz, $M(t)=\vec{v}e^{\lambda t}$, with initial condition, $M(0) = \begin{pmatrix} P^{(0)} \\ 0\end{pmatrix}$,
+
+\begin{align*}
+    \frac{dM}{dt} &= \lambda \vec{v}e^{\lambda t} = \mathbf{A}\vec{v}e^{\lambda t} \\
+    \mathbf{A}\vec{v} &= \lambda \vec{v}
+\end{align*}
+
+The eigenvalues of $\mathbf{A}$ are found by solving the equation for $\lambda$
+
+\begin{align*}
+    0&=\text{det}\left(\mathbf{A}-\lambda I \right) \\
+    &=(-\gamma_2 - \lambda)(-\gamma_2 - \lambda) + \Omega^2 \\
+    &= \gamma_2^2 + 2\gamma_2 \lambda + \lambda^2 + \Omega^2 \\
+    \lambda &= \frac{-2\gamma_2 \pm \sqrt{4\gamma_2^2-4\gamma_2^2-4\Omega^2}}{2} \\
+    &= -\gamma_2 \pm i\Omega
+\end{align*}
+
+To find the eignvectors, we write 
+
+\begin{align*}
+    0 &= (A-\lambda I)\vec{v} \\
+    &= \left[\begin{pmatrix} -\gamma_2 & \Omega \\ -\Omega & -\gamma_2 \end{pmatrix} - \begin{pmatrix} \lambda & 0 \\ 0 & \lambda \end{pmatrix}\right]\begin{pmatrix}P_x \\ P_y \end{pmatrix} \\
+    &= \begin{pmatrix}\pm i\Omega & \Omega \\ -\Omega & \pm i \Omega\end{pmatrix}\begin{pmatrix} P_x \\ P_y \end{pmatrix} \\
+\end{align*}
+
+We then get the equation $-P_y = \pm iP_x$ and so $\vec{v_+} = \begin{pmatrix} 1 \\ -i \end{pmatrix}$ and $\vec{v_-} = \begin{pmatrix} 1 \\ i \end{pmatrix}$. We can finally sub into $M(t)$, 
+
+\begin{equation*}
+    M(t) = c_{+}\begin{pmatrix}1 \\  -i \end{pmatrix}e^{(-\gamma_2 - i\Omega)t} + c_{-}\begin{pmatrix}1 \\ i \end{pmatrix} e^{(-\gamma_2 + i\Omega)t}.
+\end{equation*}
+
+Substituting in the initial condition, we obtain $c_{+} = c_{-} = \frac{P^{(0)}}{2}$.
+
+\begin{center}
+    \fbox{The time evolution of polarisation is then $
+    P(t) = P^{(0)}\begin{pmatrix}
+        e^{-\gamma_2 t}\cos{\Omega t}\\
+        -e^{-\gamma_2 t} \sin{\Omega t} \\
+        1-e^{-\gamma_1 t}
+    \end{pmatrix}$.}
+\end{center}
+
+\subsection*{Part C}
+
+\begin{center}
+\fbox{The precession frequency is given as $f = \frac{\Omega}{2\pi} = \frac{\mu_p B}{\pi \hbar} = \frac{2.79 \times 3.15\times 10^{-8} \times 1.5}{3.14 \times 6.58 \times 10^{-16}} = 63.9$ MHz.}
+\end{center}
+\end{document}

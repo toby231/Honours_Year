@@ -1,0 +1,85 @@
+\documentclass[a4paper,11pt,notitlepage]{report}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[sort&compress,numbers,colon,merge]{natbib}
+
+\begin{document} 
+
+\title{Research Proposal}
+\author{Toby Nguyen}
+
+\maketitle
+
+\begin{abstract}
+  please fund me \cite{ulrich2006}
+\end{abstract}
+
+\section*{Background}
+
+\subsection*{Crystal Structure}
+
+YTiO$_3$ crystallises in a distorted orthorhombic perovskite structure, belonging to the space group, 
+$Pbnm$, where the crystal lattice constants are unequal, i.e $a \neq b \neq c$. The lattice consists of 
+Ti$^{3+}$ cations and O$^{2-}$ anions in an octahedral structure with Y$^{3+}$ atoms in between the octahera providing structural stability. Due to the small ionic radius of the Y$^{3+}$ atoms, the 
+TiO$_6$ octahedra slightly tilt, deviating from the ideal orthorhombic perovskite lattice \cite{Maclean1979}. This tilt 
+can be characterised by the bond angle between the Ti$^{3+}$ and O$^{2-}$ atoms\cite{kanamori1959}. The unit cell consists of four TiO$_6$ octahedra and four Y atoms placed in between \cite{Mochizuki2004}. 
+
+\subsection*{Mott Insulating behaviour}
+
+Conventional band theory can accurately predict whether or not a material falls into the category of conductor, semiconductor or insulator by describing the range of allowed energy 
+levels for the electrons \cite{slater1959}. However, in some transition metal oxides \cite{deBoerVerwey1937}, the assumption of weakly interacting electrons fails, and thus can be classified 
+as a Mott insulator \cite{Mott1968,imada1998}. YTiO$_3$ is an example of a Mott insulator and requires the Hubbard model to describe its $3d$ electrons' behaviour \cite{Hubbard1963}. Mott insulators
+are characterised by their strong Coulomb interactions between electrons forming an energy gap preventing conduction. This energy gap, predicted by Mott, represents the competition between the Coulomb 
+potential, $U$, of the electrons and the transfer integral, $t$, of the electrons between neighbouring atoms. This transfer integral gives the electrons the ability to 'hop' from atom to atom, giving rise to 
+a longer range magnetic exchange interaction.
+
+\subsection*{Superexchange Interaction}
+
+The magnetic structure of YTiO$_3$ is dominated by the superexchange interaction. This interaction appears in ionic solids as it requires two magnetic ions separated by a non-magnetic ion \cite{blundell2001}.
+In the case of YTiO$_3$, there is superexchange between the neighbouring magnetic Ti$^{3+}$ atoms, mediated by a non-magnetic O$^{2-}$ atom. Each Ti$^{3+}$ atom carries a single $3d$ electron in a partially filled shell whilst the O$^{2-}$ has 
+two $2p$ electrons in its orbital aligned with the Ti-O-Ti bond. In Anderson's (1950) hypotheses, there is no direct overlap between the two $d$ wave functions and there is a finite probability that an electron from the O$^{2-}$ atom will jump to 
+one of the Ti$^{3+}$ atoms \cite{anderson1950}. The two $2p$ electrons are necessarily antiparallel and so when one hops to the magnetic ion, the remaining $2p$ electron and the unpaired electron on 
+the other magnetic ion will couple. In the excited state, when the $2p$ electron hops onto the magnetic ion, there will be an energy splitting between the triplet and singlet magnetic states due to the Pauli exclusion principle forbidding the triplet from 
+doubly occupying the Ti site. In the ground state, there is a twofold spin permutation degeneracy and this can be lifted by including exchange terms or transition terms in the Hamiltonian \cite{kramers1934}. In modern treatments of this problem, the 
+exchange term is implicitly absorbed by the concept of 'virtual hopping', the excited state described by Anderson is merely an intermediate state of the Hamiltonian and therefore the process can be treated as a second order 
+perturbation in $t/U$\cite{anderson1959}. 
+
+\subsection*{Orbital Degeneracy}
+
+The perovskite structure creates an energy splitting for the five $3d$ electron orbitals. The orbital structures, that are described by spherical harmonic wavefunctions, have energy dependent on whether or not the charge cloud points towards an anion. This is 
+because it is an energy cost due to Coulomb repulsion to point the charge cloud in the direction of the Ti-O-Ti bond. Using the language of octahedral point symmetry, the non bond directional orbitals, denoted with $t_{2g}$ orbitals, are $d_{xy}$, $d_{yz}$, $d_{zx}$. 
+These triply degenerate orbitals are lower in energy than the remaining two doubly degenerate, bond-directional, $e_{g}$ orbitals, $d_{x^2-y^2}$ and $d_{z^2}$. Since T$^{3+}$ only has 1 valence electron, only the $t_{2g}$ orbitals are considered in this structure due to 
+Hund's rules. 
+
+\subsection*{Jahn-Teller Effect}
+
+As a result of the orbital degeneracy, the structure of the perovskite is unstable \cite{JahnTeller1937}. One of the ways to lift this degeneracy is for the perovskite structure to be distorted. For $t_{2g}$ threefold degeneracy, there are two corresponding deformations.
+When the octahedron is compressed, the $d_{xy}$ ($l_z = 0$) wavefunction becomes non-degenerate and moves downwards with energy equal to the Jahn-Teller energy whereas the other two orbital wavefunctions ($l_z = \pm 1$) remain degenerate and move up in energy equal to half of the Jahn-Teller energy.
+In this case, the ground state does not have angular momentum and so the spin-orbit interaction is ineffective. When the octahedron is stretched, the $d_{xy}$ orbital moves up in energy equal to an half of the Jahn-Teller energy and the other two orbitals move down one 
+whole Jahn-Teller energy. Now the ground state has angular momentum and so the spin-orbit interaction splits the ground state, breaking the threefold degeneracy entirely \cite{Kugel1982}. 
+
+\subsection*{Orbital Order}
+
+\section*{Theory}
+
+\section*{Diamond Anvil Cells}
+Diamond anvil cells (DACs) are the result of continuous iterations on instruments and mechanisms to generate high pressure. The first of the lineage was the Bridgman anvil, developed in the first half of the 20th century and used to measure the hydrostatic pressure effect on 
+various materials such as pure elements, metallic materials, glasses and geological materials \cite{Edalati2016}. THe original anvil used hardened steels to create pressure vessels and could get up to 10 GPa \cite{Jayaraman1986}. Fast forward to the late 1950s, the DACs were born, 
+resulting from years of development in generating high pressures. It was inevitable that for generating high pressures, mankind should use the hardest material known to them and so in 1959, two independent groups performed experiments \cite{Jamieson1959,Weir1959} using the first 
+models for the DAC. 
+
+\section*{Raman Spectroscopy}
+
+\section*{Previous Research}
+
+\section*{Conclusion}
+
+\renewcommand{\bibname}{\protect\hrulefill}
+\bibliographystyle{utphys}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,999 @@
+\documentclass{article}
+\usepackage{braket}
+\usepackage{amsmath,amsfonts,amsthm}
+\usepackage[margin=2cm]{geometry}
+\usepackage{hyperref}
+\usepackage{empheq}
+\usepackage{dsfont}
+\usepackage{tikz}
+\usepackage{slashed}
+
+\newenvironment{aside}
+{
+\begin{center}
+\begin{tikzpicture}
+\node[inner sep=8pt] (box) \bgroup
+\begin{minipage}{0.85\linewidth}
+}
+{
+\end{minipage}
+\egroup;
+\draw[line width=0.4pt] (box.north west) -- ++(0.6em,0) (box.north west) -- ++(0,-0.6em);
+\draw[line width=0.4pt] (box.south east) -- ++(-0.6em,0) (box.south east) -- ++(0,0.6em);
+\end{tikzpicture}
+\end{center}
+}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0em}
+
+\title{\textbf{PHYS4141 Assignment}}
+\author{Toby Nguyen (z5416116)}
+\date{16 March 2026}
+
+\begin{document}
+\maketitle
+
+\section{Question 1}
+\subsection{Part A}
+
+To show that $\gamma^\mu \gamma_\mu = -4 \cdot \mathds{1}$, we begin with expanding the left hand side of the equation. Using the mostly plus convention, the $\gamma_i$ will retain its sign when switched to $\gamma^i$ but raising the index of $\gamma_0$ will cost a minus sign, i.e. $\eta^{00}\gamma_0 = -\gamma^0$. We can also show this by expanding,
+
+\begin{equation*}
+    \gamma^\mu \gamma_\mu = g_{\mu\mu}\gamma^\mu\gamma^\mu = g_{\mu\mu}\left(\gamma^\mu\right)^2
+\end{equation*}
+
+The inner product will then yield 
+
+\begin{equation*}
+    \gamma^\mu \gamma_\mu = -(\gamma^0)^2 + (\gamma^1)^2 + (\gamma^2)^2 + (\gamma^3)^2.
+\end{equation*}
+
+Now we apply the $\gamma$ matrices properties, namely, $(\gamma^0)^2 = \mathds{1}$ and $(\gamma^i)^2 = -\mathds{1}$, given in the notes, we then obtain
+
+\begin{equation}\label{eqn:innerprodgamma}
+    \gamma^\mu \gamma_\mu = -\mathds{1} -\mathds{1} -\mathds{1} -\mathds{1} = -4 \cdot \mathds{1}.
+\end{equation}
+
+\subsection{Part B}
+
+We first begin with invoking the anticommutation relation by switching $\gamma^\nu$ and $\gamma_\mu$, the corresponding required relation is $\{\gamma^\nu,\gamma_\mu\}$. As this relation is not given in the notes, a short derivation for the result is provided here,
+
+\begin{aside}
+\textit{Aside:} We want to find a result for $\{\gamma^\nu,\gamma_\mu\}$, start with the Clifford algebra relation,
+
+\begin{equation*}
+    \{\gamma^\nu, \gamma^\sigma\} = -2\eta^{\nu \sigma}
+\end{equation*}
+
+We now multiply both sides by the metric under a different index,
+
+\begin{align}\label{eqn:anticommgamma}
+    \eta_{\mu \sigma} \{\gamma^\nu, \gamma^\sigma\} &= -2\eta_{\mu \sigma}\eta^{\nu \sigma} \nonumber \\
+    \{\gamma^\nu, \gamma_\mu\} &= -2\delta^\nu_\mu
+\end{align}
+
+\end{aside}
+
+Now we switch the $\gamma^\nu$ and $\gamma_\mu$, costing us the anticommutation result found in Equation \ref{eqn:anticommgamma}.
+
+\begin{align*}
+    \gamma^\mu \gamma^\nu \gamma_\mu &= -\gamma^\mu \gamma_\mu \gamma^\nu + \gamma^\mu  \{\gamma^\nu, \gamma_\mu\} \\
+    &= -\gamma^\mu \gamma_\mu \gamma^\nu + \gamma^\mu (-2\delta^\nu_\mu).
+\end{align*}
+
+Applying the delta function onto $\gamma^\mu$ as well as substituting in our result found in Part A, in Equation \ref{eqn:innerprodgamma}, we obtain the following answer,
+
+\begin{align*}
+    \gamma^\mu \gamma_\mu \gamma^\nu + \gamma^\mu (2\delta^\nu_\mu) &= -(-4\cdot \mathds{1})\gamma^\nu - 2\gamma^\nu \\
+    &= 2\gamma^{\nu}
+\end{align*}
+
+\subsection{Part C}
+Before we begin with this question, we should start with defining the cyclic properties of the traces of matrices. That is, if we note the commutability of the sum along the diagonals of some matrix product, $AB$, we can show that the trace is cyclic i.e.
+\begin{equation*}
+    \text{tr}(AB) = \sum_i (AB)_{ii} = \sum_i \sum_j A_{ij}B_{ji} = \sum_j \sum_i B_{ji}A_{ij} = \sum_{j} (BA)_{jj} = \text{tr}(BA).
+\end{equation*}
+
+Furthermore, this can be extended to show that 
+
+\begin{equation}\label{eqn:cyclic}
+    \text{tr}([ABC]D) = \text{tr}(D[ABC]) = \text{tr}(DABC)
+\end{equation}
+
+displaying the cyclic property of traces. We also can obtain $\text{tr}(\gamma^\alpha \gamma^\beta) = -\eta^{\alpha \beta}$ from applying the cyclic result i.e. we know that 
+\begin{equation*}
+    \text{tr}(\{\gamma^\alpha,\gamma^\beta\})=-2\eta^{\alpha \beta}\text{tr}(\mathds{1}) 
+\end{equation*} 
+
+So, 
+
+\begin{align*}
+    \text{tr}(\gamma^\alpha \gamma^\beta) + \text{tr}(\gamma^\beta \gamma^\alpha) &= 2\cdot\text{tr}(\gamma^\alpha \gamma^\beta) \\ 
+    &= -2\eta^{\alpha \beta}\text{tr}(\mathds{1})
+\end{align*} 
+
+Now we can start the question. To solve this, we need to move $\gamma^\mu$ across the product, all the way to the right hand side of $\gamma^\sigma$ in the 4 gamma product, $\gamma^\mu \gamma^\nu \gamma^\rho \gamma^\sigma$. Each time two gamma matrices are swapped, it costs us an extra anticommutation term as given in the notes, $\{\gamma^\mu, \gamma^\nu\}=-2\eta^{\mu \nu}$. Therefore,
+
+\begin{align*}
+    \gamma^\mu \gamma^\nu \gamma^\rho \gamma^\sigma &= -2\eta^{\mu \nu} \gamma^\rho \gamma^\sigma - \gamma^\nu \gamma^\mu \gamma^\rho \gamma^\sigma \\ 
+    &= -2\eta^{\mu \nu} \gamma^\rho \gamma^\sigma + 2\gamma^\nu\eta^{\mu \rho} \gamma^\sigma + \gamma^\nu \gamma^\rho \gamma^\mu \gamma^\sigma \\
+    &= -2\eta^{\mu \nu} \gamma^\rho \gamma^\sigma + 2\gamma^\nu\eta^{\mu \rho} \gamma^\sigma - 2\gamma^\nu \gamma^\rho \eta^{\mu \sigma} - \gamma^\nu \gamma^\rho \gamma^\sigma \gamma^\mu
+\end{align*}
+
+We can now apply the trace to both sides and use the cyclic property outlined in Equation \ref{eqn:cyclic},
+
+\begin{align*}
+    \text{tr}(\gamma^\mu \gamma^\nu \gamma^\rho \gamma^\sigma) &= -2\eta^{\mu \nu}\text{tr}(\gamma^{\rho} \gamma^\sigma) -2\eta^{\mu \sigma}\textit{tr}(\gamma^{\rho} \gamma^\nu) + 2\eta^{\mu \rho}\text{tr}(\gamma^{\nu} \gamma^\sigma) - \text{tr}(\gamma^\nu \gamma^\rho \gamma^\sigma \gamma^\mu) \\
+    2\cdot\text{tr}(\gamma^\mu \gamma^\nu \gamma^\rho \gamma^\sigma) &= 2(\eta^{\mu \nu}\eta^{\rho \sigma} + \eta^{\mu \sigma}\eta^{\rho \nu} -\eta^{\mu \rho}\eta^{\nu \sigma})\cdot\text{tr}(\mathds{1}) \\
+    \text{tr}(\gamma^\mu \gamma^\nu \gamma^\rho \gamma^\sigma) &= 4(\eta^{\mu \nu}\eta^{\rho \sigma} + \eta^{\mu \sigma}\eta^{\rho \nu} -\eta^{\mu \rho}\eta^{\nu \sigma})
+\end{align*}
+
+\subsection{Part D}
+Again we want to use the cyclic property here, we know that $\text{tr}(\gamma^{\mu_1}\gamma^{\mu_2}\gamma^{\mu_3}...\gamma^{\mu_n}\gamma^5) =\text{tr}(\gamma^5\gamma^{\mu_1}\gamma^{\mu_2}\gamma^{\mu_3}...\gamma^{\mu_n})$. Now we use the anticommutation relation, $\{\gamma^5,\gamma^\mu\} = 0$ and count how many minus signs we pick up from switching $\gamma^5$ and $\gamma^{\mu_i}$ i.e.
+
+\begin{equation*}
+    \text{tr}(\gamma^{\mu_1}\gamma^{\mu_2}\gamma^{\mu_3}...\gamma^{\mu_n}\gamma^5) =(-1)^n\text{tr}(\gamma^5\gamma^{\mu_1}\gamma^{\mu_2}\gamma^{\mu_3}...\gamma^{\mu_n}) = (-1)^n\text{tr}(\gamma^{\mu_1}\gamma^{\mu_2}\gamma^{\mu_3}...\gamma^{\mu_n}\gamma^5)
+\end{equation*}
+
+If $n$ is even then the statement is trivial and places no condition on the trace result. However, if $n$ is odd, we find that the trace of the multiplication of the matrices is equal to the negative result therefore, the only result can be zero i.e.
+
+\begin{equation*}
+\text{tr}(\gamma^{\mu_1}\gamma^{\mu_2}\gamma^{\mu_3}...\gamma^{\mu_n}\gamma^5) = 0 \text{ for odd $n$.}
+\end{equation*}
+
+\section{Question 2}
+\subsection{Part A}
+We start with the Lagrangian of the Dirac field,
+
+\begin{equation*}
+    \mathcal{L} = \bar{\psi}(i\slashed{D} - m)\psi.
+\end{equation*}
+
+Here $\slashed{D}$ is the Feynman slash representing $\gamma^\mu D_\mu = \gamma^\mu(\partial_\mu + igA_{\mu})$. Here, $A_\mu$ is the 4-vector vector potential and $g$ is the electromagnetic coupling constant. To find conjugate momentum for $\psi$, $\pi$, we take the derivative of the Lagrangian with respect to $\dot{\psi} = \partial_0 \psi$,
+
+\begin{equation*}
+    \frac{\partial \mathcal{L}}{\partial \partial_0 \psi} = i\bar{\psi}\gamma_0 = i \psi^\dagger \gamma^0 \gamma^0 = i \psi^\dagger.
+\end{equation*}
+
+For the conjugate momentum for $\bar{\psi}$, it is zero due to there being no time-dependence of $\bar{\psi}$ in the Lagrangian. The Hamiltonian density is given by the equation,
+
+\begin{align*}
+    \mathcal{H} &= \pi \dot{\psi} - \mathcal{L} \\
+    &= i \psi^\dagger \dot{\psi} - \bar{\psi}(i\gamma^\mu\partial_\mu \psi + ig\gamma^\mu A_\mu \psi -m\psi)
+\end{align*}
+
+If we expand the second term into its time component and 3 vector, $i\bar{\psi}(\gamma^0\partial_0 + \sum\gamma^i \partial_i)\psi$ and consider the time component, $i\bar{\psi}\gamma^0\partial_0 \psi = i\psi^\dagger \gamma^0 \gamma^0 \dot{\psi}$. The first term and the second term in the Hamiltonian density cancel, we then obtain
+
+\begin{equation*}
+    \mathcal{H} = \bar{\psi} (-i\sum  \gamma^i \partial_i - ig\gamma^\mu A_\mu +m ) \psi.
+\end{equation*}
+
+The field Hamiltonian density is related to the single particle Hamiltonian via the relationship, $\mathcal{H} = \bar{\psi}\hat{H}\psi$, using this gives
+
+\begin{equation*}
+    \hat{H}= -(i\sum \gamma^i \partial_i + ig\gamma^\mu A_\mu - m)
+\end{equation*}
+
+\subsection{Part B}
+
+To obtain the Dirac equation, we use one of the Hamiltonian equation of motions, that is,
+
+\begin{equation*}
+    \frac{\partial \mathcal{H}}{\partial \pi} = \dot{\psi}.
+\end{equation*}
+
+We have already found our conjugate momentum in Part A, $\pi = i \psi^\dagger$. We begin on the left hand side by taking the derivative of the Hamiltonian with respect to the conjugate momentum,
+
+\begin{align*}
+    \frac{\partial \mathcal{H}}{\partial \pi} &= \frac{\partial}{\partial i \psi^\dagger} \left(-\gamma^0\psi^\dagger\left(i\sum_i \gamma^i \partial_i + ig \gamma^\mu A_\mu-m\right)\psi\right) \\
+    &= i\gamma^0 \left(i\sum_i \gamma^i \partial_i + ig \gamma^\mu A_\mu-m\right)\psi
+\end{align*}
+
+Now we bring the right hand side of the equation over, multiplying by $\gamma^0$,
+
+\begin{align*}
+    i\gamma^0 \left(i\sum_i \gamma^i \partial_i + ig \gamma^\mu A_\mu-m\right)\psi &= \dot{\psi} \\
+    i\gamma^0\dot{\psi} + \left(i\sum_i \gamma^i \partial_i + ig \gamma^\mu A_\mu-m\right)\psi &= 0 \\
+    i\gamma^0\dot{\psi} + i\left(i\sum_i \gamma^i \partial_i + ig \gamma^\mu A_\mu-m\right)\psi &= 0 \\
+    \left(i\gamma^0\partial_0 + i\sum_i \gamma^i \partial_i + ig \gamma^\mu A_\mu-m\right)\psi &= 0 \\
+    \left(i\slashed{D} - m \right) \psi &=0
+\end{align*}
+
+Now we want to represent this in matrix form, using the Paul-Dirac $\gamma$ matrices, that is, $\gamma^0 = \begin{pmatrix}
+    1 & 0 \\ 0 & -1
+\end{pmatrix}$ and $\gamma^{i} = \begin{pmatrix}
+    0 & \sigma^i \\ -\sigma^i & 0
+\end{pmatrix}$, where $\sigma^i$ are the Pauli matrices. We can also write $\vec{\sigma}=(\sigma^1,\sigma^2,\sigma^3)$. First we expand the $i\slashed{D}$ term,
+
+\begin{equation*}
+    i\gamma^\mu (\partial_\mu + igA_\mu) = i\begin{pmatrix}
+        \partial_0 + ig A_0 & \vec{\sigma}\cdot(\vec{\nabla} + ig\vec{A}) \\ -\vec{\sigma}\cdot(\vec{\nabla} + ig\vec{A}) & -(\partial_0 + ig A_0)
+    \end{pmatrix}
+\end{equation*}
+
+where $\vec{A}$ notation represents the indices $\mu = 1,2,3$ of 3-component vector potential $\vec{A}$ summed together. The Dirac equation can be written, using the two component spinor, $\psi = \begin{pmatrix}
+        \tilde{\phi} \\ \tilde{\chi}
+    \end{pmatrix}$
+
+\begin{equation*}
+    \begin{pmatrix}
+        i\partial_0 - g A_0 - m& i\vec{\sigma}\cdot(\vec{\nabla} + ig\vec{A}) \\ -i\vec{\sigma}\cdot(\vec{\nabla} + ig\vec{A}) & -i\partial_0 + g A_0 - m
+    \end{pmatrix}\begin{pmatrix}
+        \tilde{\phi} \\ \tilde{\chi}
+    \end{pmatrix} = 0.
+\end{equation*}
+
+\subsection{Part C}
+Since $m$ dominates in the non-relativistic limit, we factorise $\begin{pmatrix}
+    \tilde{\phi} \\ \tilde{\chi}
+\end{pmatrix} = e^{-imt} \begin{pmatrix}
+    \phi \\ \chi
+\end{pmatrix}$,
+
+\begin{equation*}
+    \begin{pmatrix}
+        i\partial_0 - g A_0 - m& i\vec{\sigma}\cdot(\vec{\nabla} + ig\vec{A}) \\ -i\vec{\sigma}\cdot(\vec{\nabla} + ig\vec{A}) & -i\partial_0 + g A_0 - m
+    \end{pmatrix}\begin{pmatrix}
+        \phi \\ \chi
+    \end{pmatrix}e^{-imt} = 0.
+\end{equation*}
+
+\subsection{Part D}
+To solve the equation for the antiparticle spinor, we assume negative energy solutions of plane wave form, $\psi = v(p)e^{ip_\mu x^\mu} = \begin{pmatrix}
+        \tilde{\phi} \\ \tilde{\chi}
+    \end{pmatrix} e^{ip_\mu x^\mu} = \begin{pmatrix}
+        \phi \\ \chi
+    \end{pmatrix} e^{i(E-m)t}e^{i\vec{p}\cdot\vec{x}}$. By writing the time-dependent exponential explicitly, the two 2-component spinors are time-independent. We can now substitute this expression in and replace $\partial_0 \rightarrow i(E - m)$ and $\vec{\nabla} \rightarrow i\vec{p}$, the Dirac equation becomes,
+
+\begin{equation*}
+    \begin{pmatrix}
+        -(E-m) - g A_0 - m& -\vec{\sigma}\cdot(\vec{p} + g\vec{A}) \\ \vec{\sigma}\cdot(\vec{p} + g\vec{A}) & (E-m) + g A_0 - m
+    \end{pmatrix}\begin{pmatrix}
+        \phi \\ \chi
+    \end{pmatrix} = 0.
+\end{equation*}
+
+Collecting our $m$'s,
+
+\begin{equation*}
+    \begin{pmatrix}
+        -E - g A_0& -\vec{\sigma}\cdot(\vec{p} + g\vec{A}) \\ \vec{\sigma}\cdot(\vec{p} + g\vec{A}) & E + g A_0 - 2m
+    \end{pmatrix}\begin{pmatrix}
+        \phi \\ \chi
+    \end{pmatrix} = 0.
+\end{equation*}
+
+We now obtain two coupled equations by multiplying out the matrices, yielding
+
+\begin{align*}
+    (E+gA_0)\phi + \vec{\sigma}\cdot(\vec{p}+g\vec{A})\chi &= 0 \\
+     \vec{\sigma}\cdot(\vec{p}+g\vec{A})\phi + (E+gA_0-2m)\chi &= 0
+\end{align*}
+
+Since the first equation contains no mass term, we denote this equation as the particle equation. We focus on the second equation as the mass dominates in the non-relativistic limit, suppressing the antiparticle solution. Rearranging the second equation for $\phi$, we obtain,
+
+\begin{equation*}
+    \chi = \frac{\vec{\sigma}\cdot(\vec{p}+g\vec{A})}{E+gA_0-2m}\phi
+\end{equation*}
+
+and dividing out $\frac{1}{2m}$ yields
+
+\begin{equation*}
+    \frac{\vec{\sigma}\cdot(\vec{p}+g\vec{A})}{E+gA_0-2m} = -\frac{1}{2m}\frac{\vec{\sigma}\cdot(\vec{p}+g\vec{A})}{1-\frac{E+gA_0}{2m}}.
+\end{equation*}
+
+The mass term is dominant and so we make the assumption $m \gg E + gA_0$ and then we can apply the geometric series expansion for small $x$, $|x| < 1$, $\frac{1}{1-x} = 1 + x + x^2 + ...$,  yielding
+
+\begin{equation*}
+    -\frac{1}{2m}\frac{\vec{\sigma}\cdot(\vec{p}+g\vec{A})}{1-\frac{E+gA_0}{2m}} = -\frac{\vec{\sigma}\cdot(\vec{p}+g\vec{A})}{2m}\left(1+\frac{E+gA_0}{2m} + ...\right).
+\end{equation*}
+
+Taking the leading order in $\frac{1}{m}$, we obtain the antiparticle solution to the Dirac equation, 
+
+\begin{equation*}
+    \psi = \begin{pmatrix}
+        \phi \\ -\frac{\vec{\sigma}\cdot(\vec{p}+g\vec{A})}{2m} \phi.
+    \end{pmatrix}
+\end{equation*}
+
+\subsection{Part E}
+We now substitute the antiparticle spinor solution for $\chi$ into the first of the two coupled equations, which contains no mass term. This equation governs the large component $\phi$, which dominates in the non-relativistic limit and represents the physical particle wavefunction. 
+
+\begin{equation*}
+    (E+gA_0)\phi - \frac{1}{2m}[\vec{\sigma}\cdot (\vec{p}+g\vec{A})]^2 \phi = 0
+\end{equation*}
+
+\begin{aside}
+    Aside: Finding an expansion for $[\vec{\sigma}\cdot (\vec{p}+g\vec{A})]^2$, omitting the vector notation, all variables are vectors except for $g$,
+    \begin{equation*}
+        [\sigma\cdot (p+gA)]^2 = (\sigma \cdot p)^2 + g(\sigma \cdot p)(\sigma \cdot A) + g(\sigma \cdot A)(\sigma \cdot p) + g^2(\sigma \cdot A)^2
+    \end{equation*}
+    Analysing each term and using the Pauli matrix property, $\sigma_i \sigma_j = \delta_{ij} + i\varepsilon_{ijk}\sigma_k$, where $\varepsilon_{ijk}$ is the Levi-Civita symbol. We can then obtain,
+
+    \begin{align*}
+        (\sigma \cdot p)(\sigma \cdot A) &= \sigma_i \sigma_j p_i A_j \\
+        &= (\delta_{ij}+i\varepsilon_{ijk}\sigma_k)p_i A_j \\
+        &= p\cdot A + i\sigma \cdot (p \times A) \\
+        &= p\cdot A + i\sigma \cdot(i\nabla \times A) \\
+        &= p\cdot A - \sigma \cdot B
+    \end{align*}
+    where $B$ is the magnetic field. It is also simple to show that $(\sigma \cdot p)^2 = p^2$ and $(\sigma \cdot A)^2 = A^2$ as the square of the Pauli matrices results in the identity matrix. Furthermore we have omitted the fact that the $\nabla \times A$ term above is technically a product rule as this term operates on $\psi$. This is omitted because the $(\sigma \cdot A)(\sigma \cdot p)$ term will contribute a $A \times \nabla$ that cancels with the other product rule term but still contributes a $A\cdot p$. Therefore,
+
+    \begin{equation}\label{eqn:tripprod}
+        [\vec{\sigma}\cdot (\vec{p}+g\vec{A})]^2 = p^2 + 2gp\cdot A + g^2A^2 - g\sigma \cdot B = (p+gA)^2 - g\sigma \cdot B.
+    \end{equation}
+\end{aside}
+
+Using the expansion found in Equation \ref{eqn:tripprod}, we can rearrange
+
+\begin{align*}
+    (E+gA_0)\phi &= \frac{1}{2m}((p+gA)^2 - g\sigma \cdot B) \\
+    E\phi &= \left(\frac{(p+gA)^2}{2m} - \frac{g}{2m}\sigma \cdot B - gA_0\right)\phi
+\end{align*}
+
+This motivates the Hamiltonian through applying the Schrodinger Equation, $E\phi = \hat{H}\phi$, in the non-relativistic limit and with the replacement of $A_0$ with $\Phi$ and $g$ with $e$ yields
+
+\begin{equation*}
+    \hat{H} = \frac{(p+eA)^2}{2m} - \frac{e}{2m}\sigma \cdot B - e\Phi
+\end{equation*}
+
+\subsection{Part F}
+We are given that $\vec{A} = \frac{1}{2}\vec{B}\times\vec{x}$, we can expand this as 
+
+\begin{align*}
+    \vec{A} &= \frac{1}{2}\begin{pmatrix}
+        B_x \\ B_y \\ B_z
+    \end{pmatrix} \times \begin{pmatrix}
+        x \\ y \\ z
+    \end{pmatrix} \\
+    &= \frac{1}{2}\begin{pmatrix}
+        B_y z - B_z y \\ B_z x - B_x z \\ B_x y - B_y x
+    \end{pmatrix}.
+\end{align*}
+
+Now we evaluate the curl of the vector potential as defined above,
+
+\begin{align*}
+    \nabla \times \vec{A} &= \nabla \times \frac{1}{2}\begin{pmatrix}
+        B_y z - B_z y \\ B_z x - B_x z \\ B_x y - B_y x
+    \end{pmatrix} \\
+    &= \frac{1}{2}\begin{pmatrix}
+        \frac{\partial}{\partial x} \\ \frac{\partial}{\partial y} \\ \frac{\partial}{\partial z}
+    \end{pmatrix} \times \begin{pmatrix}
+        B_y z - B_z y \\ B_z x - B_x z \\ B_x y - B_y x
+    \end{pmatrix} \\
+    &= \frac{1}{2}\begin{pmatrix}
+        B_x + B_x \\ B_y + B_y \\ B_z + B_z
+    \end{pmatrix} \\
+    &= \vec{B}.
+\end{align*}
+
+From our Hamiltonian, the spin-magnetic field coupling is given by the term, $-\frac{e}{2m}\vec{\sigma} \cdot \vec{B}$. The Hamiltonian term of a magnetic field written in terms of the magnetic moment is $\hat{H} = -\mu \cdot B$, comparing our terms we obtain 
+
+\begin{equation}
+    \mu = \frac{e}{2m}\vec{\sigma} = \frac{e}{m}\vec{S}.
+\end{equation}
+
+If we compare this with the gyromagnetic formula i.e. $\mu = g_s \frac{e}{2m}\vec{S}$, we can deduce $g_s = 2$. The spin-orbit coupling is found inside the $\frac{(p+gA)^2}{2m}$ term,
+\begin{align*}
+    \frac{e}{m}p\cdot A &= \frac{e}{2m}p \cdot B \times x \\
+    &= \frac{e}{2m}B\cdot x \times p \\ 
+    &= \frac{e}{2m}L \cdot B.    
+\end{align*}
+Therefore the total magnetic momentum is $\mu = \frac{e}{2m}(L+2S)$.
+
+\subsection{Part G}
+To show that $\bar{\psi}\sigma^{\mu \nu}\psi F_{\mu \nu}$ is hermitian, we require a few identities, namely, $(\gamma^0)=1$, ${\gamma^\mu}^\dagger = \gamma^0\gamma^\mu\gamma^0$ and $\{\gamma^0,\gamma^\mu\}=0$. Furthermore, we can expand $\sigma^{\mu \nu}=\frac{i}{2}[\gamma^\mu,\gamma^\nu]=\frac{i}{2}(\gamma^\mu \gamma^\nu - \gamma^\nu \gamma^\mu)$. To show hermitian, we are required to prove
+
+\begin{equation}
+    \left(\bar{\psi}\sigma^{\mu \nu}\psi F_{\mu \nu}\right)^\dagger = \bar{\psi}\sigma^{\mu \nu}\psi F_{\mu \nu}
+\end{equation}
+
+Starting with the left hand side,
+
+\begin{align*}
+    \left(\bar{\psi}\sigma^{\mu\nu}\psi F_{\mu \nu}\right)^\dagger &= F_{\mu\nu}^\dagger \psi^\dagger {\sigma^{\mu\nu}}^\dagger \bar{\psi}^\dagger \\
+    &= F_{\mu\nu} \psi^\dagger {\sigma^{\mu\nu}}^\dagger \bar{\psi}^\dagger
+\end{align*}
+
+\begin{aside}
+    \textit{Aside:} Show $\sigma^{\mu\nu}$ is hermitian.
+    \begin{align*}
+        {\sigma^{\mu\nu}}^\dagger &= \left(\frac{i}{2}(\gamma^\mu \gamma^\nu - \gamma^\nu \gamma^\mu)\right)^\dagger \\
+        &= -\frac{i}{2}({\gamma^\nu}^\dagger{\gamma^\mu}^\dagger-{\gamma^\mu}^\dagger{\gamma^\nu}^\dagger) \\
+        &= -\frac{i}{2}(\gamma^0\gamma^\nu\gamma^0\gamma^0\gamma^\mu\gamma^0-\gamma^0\gamma^\mu\gamma^0\gamma^0\gamma^\nu\gamma^0) \\
+        &= -\frac{i}{2}(\gamma^0\gamma^\nu\gamma^\mu\gamma^0 - \gamma^0\gamma^\mu\gamma^\nu\gamma^0) \\
+        &= \frac{i}{2}(\gamma^\mu\gamma^\nu-\gamma^\nu\gamma^\mu) \\
+        &= \frac{i}{2}[\gamma^\mu,\gamma^\nu] \\
+        &= \sigma^{\mu\nu}
+    \end{align*}
+    Therefore $\sigma^{\mu\nu}$ is hermitian.
+\end{aside}
+
+We also have $\bar{\psi}^\dagger={\gamma^0}^\dagger\psi = \gamma^0\psi$. Returning back to the left hand side of the equation,
+
+\begin{align*}
+    LHS &= F_{\mu\nu}\gamma^0 \psi^\dagger \sigma^{\mu\nu}\psi \\
+    &= F_{\mu\nu}\bar{\psi}\sigma^{\mu\nu}\psi \\
+    &= RHS
+\end{align*}
+
+Therefore, $\bar{\psi}\sigma^{\mu \nu}\psi F_{\mu \nu}$ is hermitian.
+
+\subsection{Part H}
+
+The Lagrangian becomes 
+
+\begin{equation*}
+    \mathcal{L} = \bar{\psi}(i\slashed{D}-m)\psi + C\bar{\psi}\sigma^{\mu\nu}\psi F_{\mu\nu}.
+\end{equation*}
+
+To obtain the Hamiltonian, we take the Legendre transform. The complex conjugate is again $\pi = i\psi^\dagger$ as the additional term is $\dot{\psi}$-independent. The additional Hamiltonian term is then just $-C\bar{\psi}\sigma^{\mu\nu}\psi F_{\mu\nu}$.
+
+We have written the first term in matrix form before, we now focus on rewriting the second term. Consider
+
+\begin{equation*}
+    \sigma^{\mu\nu}F_{\mu\nu}=\frac{i}{2}[\gamma^\mu,\gamma^\nu](\partial_\mu A_\nu - \partial_\nu A_\mu).
+\end{equation*}
+
+\begin{aside}
+    \textit{Aside:} To evaluate this expression fully, we have to consider the indicies in two different multiplications. One where $\mu$ or $\nu$ is equal to 0 and one where $\mu$ and $\nu$ can be any index except 0. Start with,
+    \begin{align*}
+        \sigma^{0i} &= \frac{i}{2}[\gamma^0,\gamma^i] \\
+        &= \frac{i}{2}\left(\begin{pmatrix} 1 & 0 \\ 0 & -1\end{pmatrix}\begin{pmatrix} 0 & \sigma^i \\ -\sigma^i & 0\end{pmatrix} - \begin{pmatrix} 0 & \sigma^i \\ -\sigma^i & 0\end{pmatrix}\begin{pmatrix} 1 & 0 \\ 0 & -1\end{pmatrix}\right) \\
+        &= \frac{i}{2}\left(\begin{pmatrix} 0 & \sigma^i \\ \sigma^i & 0\end{pmatrix} - \begin{pmatrix} 0 & -\sigma^i \\ -\sigma^i & 0\end{pmatrix}\right) \\
+        &= i\begin{pmatrix} 0 & \sigma^i \\ \sigma^i & 0\end{pmatrix}
+    \end{align*}
+    Similarly, we can show $\sigma^{ij} = \begin{pmatrix} \sigma^k & 0 \\ 0 & \sigma^k\end{pmatrix}\varepsilon_{ijk}$ where we are using the Levi-Civita symbol again. The force terms can be found using Maxwell's equations, that is,
+    \begin{align*}
+        F^{0i} &= \partial_0 A_i - \partial_i A_0 = E^i \\
+        F^{ij} &= \partial_i A_j - \partial_j A_i = 2\varepsilon_{ijk}B^{k}
+    \end{align*}
+\end{aside}
+
+Using our results above, we find 
+
+\begin{equation*}
+    \sigma^{\mu\nu}F_{\mu\nu} = \sigma^{0i}F_{0i}+\sigma^{ij}F_{ij} = -2 \begin{pmatrix} \sigma \cdot B & i\sigma\cdot E \\ i\sigma \cdot E & \sigma \cdot B\end{pmatrix}.
+\end{equation*}
+
+The contribution to the magnetic component of the Hamiltonian is then $\hat{H}=-2C\sigma\cdot B = -4C\vec{S}\cdot \vec{B}$. The full magnetic moment is then 
+
+\begin{align*}
+    -\hat{H} &= \frac{e}{2m}(L+2S)\cdot \vec{B} + 4C\vec{S}\cdot \vec{B} = \frac{e}{2m}\left(L+2S+\frac{8mC}{e}S\right)\cdot \vec{B} \\
+    &= \frac{e}{2m}\left(L+2\left(1+\frac{4mC}{e}\right)\vec{S}\right)\cdot\vec{B}
+\end{align*}
+
+This gives $g_s = 2\left(1+\frac{4mC}{e}\right)$. The anomalous moment is then 
+
+\begin{equation*}
+    a = \frac{g-2}{2} = \frac{4m}{e}C
+\end{equation*}
+
+\section{Question 3.1}
+\subsection{Part A}
+The massless Dirac equation is written as 
+
+\begin{equation*}
+    i\slashed{\partial}\psi = i\gamma^\mu \partial_\mu \psi = 0
+\end{equation*}
+
+We can use the projection property of $P_L$ and $P_R$, projecting the upper components of $\psi$ onto the left axis and the lower components of $\psi$ to the right axis, we assume here that the projections are orthogonal.
+
+\begin{equation*}
+    i\gamma^\mu \partial_\mu (P_L + P_R)\psi = i\gamma^\mu \partial_\mu (\psi_L+\psi_R) = i\gamma^\mu \partial_\mu \begin{pmatrix} \psi_L \\ \psi_R \end{pmatrix} = 0.
+\end{equation*}
+
+Now we can split the Dirac equation into two independent equations,
+
+\begin{align*}
+    i\gamma^\mu \partial_\mu \psi_L &= 0 \\
+    i\gamma^\mu \partial_\mu \psi_R &= 0.
+\end{align*}
+
+\subsection{Part B}
+
+Using the Weyl representation of $\gamma$ matrices to rewrite the Dirac equation, we obtain
+
+\begin{equation*}
+    \begin{pmatrix}
+        0 & \sigma^\mu \partial_\mu \\ \bar{\sigma}^\mu \partial_\mu & 0
+    \end{pmatrix} \psi = 0.
+\end{equation*}
+
+We want the four component spinor to be represented as upper and lower spinors, as represented in the previous Part A, so let $\psi = \begin{pmatrix}
+    \psi_L \\ \psi_R
+\end{pmatrix}$, using this to write
+
+\begin{equation*}
+    \begin{pmatrix}
+        0 & \sigma^\mu \partial_\mu \\ \bar{\sigma}^\mu \partial_\mu & 0
+    \end{pmatrix} \begin{pmatrix}
+    \psi_L \\ \psi_R
+\end{pmatrix} = 0.
+\end{equation*}
+
+This gives us two uncoupled equations, one for the left-chiral and one for the right-chiral component of the Dirac spinor,
+
+\begin{align*}
+    i\bar{\sigma}^\mu \partial_\mu \psi_L &= 0 \\
+    i\sigma^\mu \partial_\mu \psi_R &= 0
+\end{align*}
+
+If we assume a particle plane wave solution, $\psi = \psi (p) e^{-ip_\mu x^\mu}$, the first equation then becomes 
+
+\begin{equation*}
+    i\bar{\sigma}^\mu p_\mu \psi_L(p) = 0.
+\end{equation*}
+
+We can simply assume a boosted solution in the z-direction as we can obtain any solution using some transformation from the boosted solution. This allows us to write the 4-momentum, $p_\mu$, to be $(-E,0,0,p_3)$. Expanding out the Pauli matrices,
+
+\begin{equation*}
+    \bar{\sigma}^0 p_0 + \bar{\sigma}^3 p_3 = \begin{pmatrix}
+        E - p_3 & 0 \\ 0 & E + p_3
+    \end{pmatrix}.
+\end{equation*}
+
+We also have $E^2 = p^2$, $E = +|p|$ due to the massless neutrino. For the left chiral component spinor solutions, we solve the first equation
+
+\begin{equation*}
+    \begin{pmatrix}
+        0 & 0 \\ 0 & 2E
+    \end{pmatrix}\psi_L = 0.
+\end{equation*}
+
+The solution to this equation is $\psi_L = 2E\begin{pmatrix}
+    a \\ 0
+\end{pmatrix}$ where $a$ is a free parameter. To normalise to 1, to make it simple in this case, we can set $a$ to be $\frac{1}{2E}$.
+
+For the right-chiral component spinor solutions, we solve
+
+\begin{equation*}
+    \begin{pmatrix}
+        2E & 0 \\ 0 & 0
+    \end{pmatrix}\psi_R = 0.
+\end{equation*}
+
+The solution to this equation is $\psi_R = \begin{pmatrix}
+    0 \\ 1
+\end{pmatrix}$.
+
+\subsection{Part C}
+
+To determine the helicity of the particle solution, we apply the helicity operator onto $\psi$, we can get
+
+\begin{align*}
+    h\psi &= \frac{1}{2|p|}\begin{pmatrix}
+        \sigma^3 p_3 & 0 \\ 0 & \sigma^3 p_3
+    \end{pmatrix}\begin{pmatrix}
+        1 \\ 0 \\ 0 \\ 1
+    \end{pmatrix} \\
+    &= \frac{1}{2E}\begin{pmatrix}
+        \sigma^3 E & 0 \\ 0 & \sigma^3 E
+    \end{pmatrix} \begin{pmatrix}
+        1 \\ 0 \\ 0 \\ 1
+    \end{pmatrix} \\
+    &= \frac{1}{2}\begin{pmatrix}
+        \sigma^3 & 0 \\ 0 & \sigma^3
+    \end{pmatrix}\begin{pmatrix}
+        1 \\ 0 \\ 0 \\ 1
+    \end{pmatrix} \\
+\end{align*}
+
+For the left-handed spinor component,
+
+\begin{align*}
+    h_u\psi_L &= \frac{1}{2}
+        \sigma^3\begin{pmatrix}
+        1 \\ 0
+    \end{pmatrix} \\
+    &= \frac{1}{2}\begin{pmatrix}
+        1 & 0 \\ 0 & -1
+    \end{pmatrix}\begin{pmatrix}
+        1 \\ 0
+    \end{pmatrix} \\
+    &= \frac{1}{2}\begin{pmatrix}
+        1 \\ 0
+    \end{pmatrix} \\
+    &= \frac{1}{2}\psi_L
+\end{align*}
+
+Therefore, the massless neutrino left-handed basis component has positive helicity along the $z$-axis. And for the right-handed basis spinor,
+
+\begin{align*}
+    h_u\psi_R &= \frac{1}{2}
+        \sigma^3\begin{pmatrix}
+        1 \\ 0
+    \end{pmatrix} \\
+    &= \frac{1}{2}\begin{pmatrix}
+        1 & 0 \\ 0 & -1
+    \end{pmatrix}\begin{pmatrix}
+        0 \\ 1
+    \end{pmatrix} \\
+    &= -\frac{1}{2}\begin{pmatrix}
+        0 \\ 1
+    \end{pmatrix} \\
+    &= -\frac{1}{2}\psi_R
+\end{align*}
+
+Therefore the helicity is negative for the right-handed basis component of the Dirac spinor along the $z$-axis.
+
+\section{Question 3.2}
+\subsection{Part A}
+
+Starting from the left hand side of the equation, 
+
+\begin{align*}
+    LHS &= \sum_{i \in \{0,1,3\}}\gamma^2 \gamma^i \gamma^2 + \gamma^2{\gamma^2}^*\gamma^2 \\
+    &= -\gamma^2 \gamma^2 \gamma^i - \gamma^2\gamma^2\gamma^2 \\
+    &= -(-1) \gamma^i - (-1)\gamma^2 \\
+    &= \gamma^i + \gamma^2  \\
+    &= \gamma^\mu
+\end{align*}
+
+\begin{aside}
+    \textit{Aside:} In the proof I used the following relationships:
+    \begin{itemize}
+        \item ${\gamma^2}^* = -\gamma^2$. This is true because $\gamma^2$ contains $\sigma^2$ on the diagonals and so the conjugate of the $\sigma^2$ is just the negative $\sigma^2$.
+        \item ${\gamma^i}^* = \gamma^i$. This true simply because all other $\gamma$ matrices purely real.
+    \end{itemize}
+\end{aside}
+
+\subsection{Part B}
+To show $(\psi^c)^c = \psi$, we start from the left hand side and substitute in the charge conjugate spinor explicit form
+
+\begin{align*}
+    (\psi^c)^c &= (-i\gamma^2 \psi^*)^c \\
+    &= -i\gamma^2(-i\gamma^2 \psi^*)^* \\
+    &= -i \gamma^2 (-i)^* {\gamma^2}^* \psi \\
+    &= -i^2 (\gamma^2)^2 \psi \\
+    &= - (-1) (-1)^2 \psi \\
+    &= \psi 
+\end{align*}
+
+We can use this relationship to show that ${\psi_M}^c = \psi_M$. Starting from the left hand side,
+
+\begin{align*}
+    {\psi_M}^c &= (\psi + \psi^c)^c \\
+    &= \psi^c + (\psi^c)^c \\
+    &= \psi + \psi^c
+\end{align*}
+
+\subsection{Part C}
+
+Starting from the left hand side, we write
+
+\begin{align*}
+    (\psi_L)^c &= (P_L + P_R)(-i\gamma^2{\psi_L}^*) \\
+    &= -iP_L\gamma^2{\psi_L}^*-iP_R\gamma^2{\psi_L}^* \\
+    &= P_R(-i\gamma^2{\psi_L}^*) \\
+    &= P_R{\psi_L}^c
+\end{align*}
+
+\begin{aside}
+    \textit{Aside:} The first term on the right hand side of the above equation goes to zero because moving the $P_L$ past $\gamma^2$ causes it to turn into $P_R$ and since $P_{L,R}$ is real, we can move it inside the conjugate spinor and we have ${P_L P_R \psi}^*$ which goes to zero i.e. 
+    \begin{align*}
+        P_L \gamma^2 &= \gamma^2 \left(\frac{1}{2}-\frac{\gamma^5}{2} \right) \\
+        &= \left(\frac{\gamma^2}{2}-\frac{ \gamma^5\gamma^2}{2} \right) \\
+        &= \left(\frac{\gamma^2}{2}+\frac{ \gamma^2 \gamma^5 }{2} \right) \\
+        &= \gamma^2 P_R
+    \end{align*}
+    And using this 
+    \begin{align*}
+        -iP_L \gamma^2 {\psi_L}^* &= -i\gamma^2 P_R {\psi_L}^* \\
+        &= -i\gamma^2 (P_R P_L \psi)^* \\
+        &= 0.
+    \end{align*}
+\end{aside}
+
+\subsection{Part D}
+From the lecture notes, we have $u=\begin{pmatrix}
+    \sqrt{-p\cdot \sigma}\xi \\ \sqrt{-p\cdot \bar{\sigma}}\xi  
+\end{pmatrix}$ and $v=\begin{pmatrix}
+    \sqrt{-p\cdot \sigma}\eta \\ -\sqrt{-p\cdot \bar{\sigma}}\eta  
+\end{pmatrix}$.
+
+Substituting into the right hand side of the equation, we have
+
+\begin{align*}
+    -i\gamma^2u^* &= -i\begin{pmatrix}
+        0 & \sigma^2 \\ \bar{\sigma}^2 & 0
+    \end{pmatrix} \begin{pmatrix}
+    \sqrt{-p\cdot \sigma}\xi \\ \sqrt{-p\cdot \bar{\sigma}}\xi  
+\end{pmatrix} \\
+    &= \begin{pmatrix}
+        -i\sigma^2\sqrt{-p\cdot \bar{\sigma}} \xi^* \\ -i\bar{\sigma}^2\sqrt{-p\cdot \sigma} \xi^*
+    \end{pmatrix} \\
+    &= \begin{pmatrix}
+        \sqrt{-p\cdot \bar{\sigma}} (-i\sigma^2\xi^*) \\ -\sqrt{-p\cdot \sigma} (-i\sigma^2\xi^*)
+    \end{pmatrix} \\
+    &= \begin{pmatrix}
+        \sqrt{-p\cdot \bar{\sigma}} \eta \\ -\sqrt{-p\cdot \sigma} \eta
+    \end{pmatrix} \\
+\end{align*}
+
+At rest frame, $p \cdot \sigma$ = $p \cdot \bar{\sigma} = E$ so
+
+\begin{equation*}
+    \begin{pmatrix}
+        \sqrt{-p\cdot \bar{\sigma}} \eta \\ -\sqrt{-p\cdot \sigma} \eta
+    \end{pmatrix} = \begin{pmatrix}
+        \sqrt{-p\cdot \sigma} \eta \\ -\sqrt{-p\cdot \bar{\sigma}} \eta
+    \end{pmatrix} = v
+\end{equation*}
+
+\subsection{Part E}
+We start with the given Dirac equation,
+
+\begin{align*}
+    (i\slashed{\partial}-m)\psi_M &= 0 \\
+    (i\slashed{\partial}-m)(\psi_L + {\psi_L}^c) &= 0\\
+    i\slashed{\partial}\psi_L + i\slashed{\partial}{\psi_L}^c &= m(P_L \psi + (P_L\psi)^c) \\
+    iP_R\slashed{\partial} \psi + i P_L \slashed{\partial}\psi^c &= m(P_L \psi + P_R\psi^c) \\
+    i(P_R)^2\slashed{\partial} \psi + i P_RP_L \slashed{\partial}\psi^c &= m(P_RP_L \psi + (P_L)^2\psi^c) \\
+    iP_R\slashed{\partial} \psi &= mP_R\psi^c \\
+    i\slashed{\partial}\psi_L &= m{\psi_L}^c
+\end{align*}
+
+\begin{aside}
+    \textit{Aside:} Here I used the anticommutation property between $\gamma^\mu$ and $\gamma^5$ (inside the projection operators). Whenever we commute $\gamma_\mu$ and $P_{L,R}$ it swaps the projection so:
+    \begin{itemize}
+        \item $P_{L,R}\gamma^\mu = \gamma^\mu P_{R,L}$
+        \item $P_{L,R} \slashed{\partial} = \slashed{\partial}P_{R,L}$ 
+        \item $(P_{L,R}\psi)^c = P_{R,L}(\psi)^c$ as shown in Part C.
+    \end{itemize}
+\end{aside}
+
+\section{Question 4.1}
+\subsection{Part A}
+We want to begin with the Lagrangian and apply the Euler-Lagrange equations of motion to obtain two equations,
+
+\begin{equation*}
+    \mathcal{L} = \bar{\psi}(i\slashed{\partial}-m)\psi
+\end{equation*}
+
+As there is no explicit time dependence of $\bar{\psi}$, we obtain the first equation by taking the derivative with respect to $\bar{\psi}$
+
+\begin{equation}\label{eqn:psi}
+    \frac{\partial \mathcal{L}}{\partial \bar{\psi}} = (i\slashed{\partial}-m)\psi = 0.
+\end{equation}
+
+Now we obtain the other equation of motion,
+
+\begin{align} \label{eqn:psibar}
+    0 &= \frac{\partial \mathcal{L}}{\partial \psi} - \partial_\mu \frac{\partial \mathcal{L}}{\partial \partial_\mu \psi} \nonumber\\
+    &=\bar{\psi}(-m)-\partial_\mu (\bar{\psi}i\gamma^\mu) \nonumber\\ 
+    &=i\gamma^\mu \partial_\mu \bar{\psi} + m\bar{\psi} \nonumber\\
+    &= (i\slashed{\partial}+m)\bar{\psi}
+\end{align}
+
+If we multiply Equation \ref{eqn:psibar} by $\psi$ on the left and multiply Equation \ref{eqn:psi} by $\bar{\psi}$ on the left and take the sum between the two equations, yielding
+
+\begin{align*}
+    0 &= \bar{\psi}(i\slashed{\partial}-m)\psi + \psi(i\slashed{\partial}+m)\bar{\psi} \\
+    &= i\bar{\psi}\slashed{\partial}\psi - m\bar{\psi}\psi + i\psi\slashed{\partial}\bar{\psi} +m\psi \bar{\psi} \\
+    &= \bar{\psi}\slashed{\partial}\psi + \psi\slashed{\partial}\bar{\psi} \\
+    &= \bar{\psi}\gamma^\mu \partial_\mu \psi + \psi\gamma^\mu \partial_\mu \bar{\psi} \\
+    &= \partial_\mu (\bar{\psi}\gamma^\mu \psi)
+\end{align*}
+
+\subsection{Part B}
+
+We begin with the definition and use Part A to expand $J^0$,
+
+\begin{align*}
+    Q &= \int dx^3 J^0 \\
+    &= \int dx^3 \bar{\psi}\gamma^0 \psi \\
+    &= \int dx^3 \psi^\dagger (\gamma^0)^2 \psi \\
+    &= \int dx^3 \psi^\dagger \psi
+\end{align*}
+
+The Dirac field expansion for $\psi$ gives
+
+\begin{equation*}
+    \psi(x) = \int d\tilde{k}\sum_s \left(b_{k,s}u_s(\vec{k})e^{ikx}+{d_{k,s}}^\dagger v_{s}(\vec{k})e^{-ikx}\right).
+\end{equation*}
+
+Applying the hermitian operator we get 
+
+\begin{align*}
+    \psi^\dagger(x) &= \int d\tilde{k'}\sum_{s'} \left(b_{k',s'}u_{s'}(\vec{k'})e^{ik'x}+{d^\dagger}_{k',s'} v_{s'}(\vec{k'})e^{-ik'x}\right)^\dagger \\
+    &= \int d\tilde{k'}\sum_{s'} \left({b^\dagger}_{k',s'} {u^\dagger}_{s'}(\vec{k'})e^{-ik'x}+d_{k',s'} {v^\dagger}_{s'}(\vec{k'})e^{ik'x}\right).
+\end{align*}
+
+Now we substitute these two expressions into our equation for the charge operator, note here the only spatial dependence comes from the exponentials. Also, $u^\dagger_{s}(k)u_{s'}(k) = v^\dagger_{s}(k)v_{s'}(k) = 2\omega_k \delta_{ss'}$ and $u(k)v(k)=u^\dagger(k)v^\dagger (k) = v^\dagger(k)u(k) = u^\dagger(k)v(k) = 0$ arising from the orthogonality of the spinors.
+
+\begin{align*}
+    Q &= \int d^3x \int d\tilde{k'}\sum_{s'} \left({b^\dagger}_{k',s'} {u^\dagger}_{s'}(\vec{k'})e^{ik'x}+d_{k',s'} {v^\dagger}_{s'}(\vec{k'})e^{-ik'x}\right) \int d\tilde{k}\sum_s \left(b_{k,s}u_s(\vec{k})e^{-ikx}+{d^\dagger}_{k,s} v_{s}(\vec{k})e^{ikx}\right) \\
+    &= \int d^3x \int \int d\tilde{k} d\tilde{k'} \sum_{s}\sum_{s'}\left(2b^\dagger_{k',s'}b_{k,s}\omega_{k'}\delta_{ss'}e^{i(k'-k)x}+2d_{k',s'}d^\dagger_{k,s}\omega_k \delta_{ss'}e^{-i(k'-k)x}\right) \\
+    &=  \int \int d\tilde{k} \frac{d^3k}{(2\pi)^3 2\omega_{k'}} \int d^3x e^{-i(k'-k)x}\sum_{s}\sum_{s'}\left(b^\dagger_{k',s'}b_{k,s}2\omega_{k'}\delta_{ss'}+d_{k',s'}d^\dagger_{k,s}2\omega_k \delta_{ss'}\right) \\
+    &=  \int \int d\tilde{k} \frac{d^3k}{(2\pi)^3 2\omega_{k'}}(2\pi)^3 \delta^{(3)}(k'-k)\sum_{s}\sum_{s'}\left(b^\dagger_{k',s'}b_{k,s}2\omega_{k'}\delta_{ss'}+d_{k',s'}d^\dagger_{k,s}2\omega_k \delta_{ss'}\right) \\
+    &= \int d\tilde{k}\sum_{s} \left(b^\dagger_{k,s}b_{k,s} + d_{k,s}d^\dagger_{k,s}\right) \\
+    &= \int d\tilde{k}\sum_{s} \left(b^\dagger_{k,s}b_{k,s} - d^\dagger_{k,s}d_{k,s}\right) + \int d\tilde{k}\sum_{s}(2\pi)^3 2\omega_k \delta^{(3)}(k-k')\delta_{ss'} 
+\end{align*}
+
+Here we have to apply normal ordering so the second integral (which is divergent) goes to zero.
+
+\begin{equation*}
+    :Q: = \int d\tilde{k}\sum_{s} \left(b^\dagger_{k,s}b_{k,s} - d^\dagger_{k,s}d_{k,s}\right).
+\end{equation*}
+
+\subsection{Part C}
+
+The commutation relation is 
+
+\begin{equation*}
+    [Q,\psi] = Q\psi - \psi Q.
+\end{equation*}
+
+We begin by substituting in the expressions for $Q$ and $\psi$ from the previous part,
+
+\begin{align*}
+    [Q,\psi] &= \int d\tilde{k}\sum_{s} \left(b^\dagger_{k,s}b_{k,s} - d^\dagger_{k,s}d_{k,s}\right)\int d\tilde{k'}\sum_{s'} \left(b_{k',s'}u_{s'}(\vec{k'})e^{ik'x}+d_{k',s'}^\dagger v_{s'}(\vec{k'})e^{-ik'x}\right) \\ &- \int d\tilde{k'}\sum_{s'} \left(b_{k',s'}u_{s'}(\vec{k'})e^{ik'x}+{d^\dagger}_{k',s'} v_{s'}(\vec{k'})e^{-ik'x}\right)\int d\tilde{k}\sum_{s} \left(b^\dagger_{k,s}b_{k,s} - d^\dagger_{k,s}d_{k,s}\right) \\
+    &= \int d\tilde{k}d\tilde{k'}\sum_s \sum_{s'} {b^\dagger}_{k,s}b_{k,s}b_{k',s'}u_{s'}e^{ik'x} + {b^\dagger}_{k,s}b_{k',s'}{d^\dagger}_{k',s'}v_{s'}e^{-ik'x} - {d^\dagger}_{k,s}d_{k,s}b_{k',s'}u_{s'}e^{ik'x}\\  
+    &- {d^\dagger}_{k,s}d_{k,s}d^\dagger_{k',s'}v_{s'}e^{-ik'x} - b_{k',s'}{b^\dagger}_{k,s}b_{k,s}u_{s'}e^{ik'x} + b_{k',s'}{d^\dagger}_{k,s}d_{k,s}u_{s'}e^{ik'x} \\
+    &- d^\dagger_{k',s'}{b^\dagger}_{k,s}b_{k,s}v_{s'}e^{-ik'x} + d^\dagger_{k',s'}{d^\dagger}_{k,s}d_{k,s}v_{s'}e^{-ik'x}
+\end{align*}
+
+Now we consider the following pairs for the 8 terms. Using anticommutation relations we can show the following:
+
+\begin{itemize}
+    \item Cancelling the 2nd and 7th term: \begin{equation*}{b^\dagger}_{k,s}b_{k',s'}{d^\dagger}_{k',s'}v_{s'}e^{-ik'x} = -{b^\dagger}_{k,s}{d^\dagger}_{k',s'}b_{k',s'}v_{s'}e^{-ik'x} = {d^\dagger}_{k',s'}{b^\dagger}_{k,s}b_{k',s'}v_{s'}e^{-ik'x}\end{equation*}
+    \item Cancelling the 3rd and 6th term: \begin{equation*}{d^\dagger}_{k,s}d_{k,s}b_{k',s'}u_{s'}e^{ik'x} = -{d^\dagger}_{k,s}b_{k',s'}d_{k,s}u_{s'}e^{ik'x} = b_{k',s'}{d^\dagger}_{k,s}d_{k,s}u_{s'}e^{ik'x}\end{equation*}
+    \item The 1st term cancels the 5th term but contributes another term: \begin{equation*}{b^\dagger}_{k,s}b_{k,s}b_{k',s'}u_{s'}e^{ik'x} = -{b^\dagger}_{k,s}b_{k',s'}b_{k,s}u_{s'}e^{ik'x} = b_{k',s'}{b^\dagger}_{k,s}b_{k,s}u_{s'}e^{ik'x} - b_{k,s}u_{s'}(2\pi)^32\omega_k\delta^{(3)}(k-k')\delta_{ss'}e^{ik'x}\end{equation*}
+    \item Similary for the 4th and 8th term:
+        \begin{align*}{d^\dagger}_{k,s}d_{k,s}d^\dagger_{k',s'}v_{s'}e^{ik'x} &= -{d^\dagger}_{k,s}d^\dagger_{k',s'}d_{k,s}v_{s'}e^{ik'x} + d^\dagger_{k,s}v_{s'}(2\pi)^32\omega_k\delta^{(3)}(k-k')\delta_{ss'}e^{-ik'x} \\
+        &= d^\dagger_{k',s'}{d^\dagger}_{k,s}d_{k,s}v_{s'}e^{ik'x} + d^\dagger_{k,s}v_{s'}(2\pi)^32\omega_k\delta^{(3)}(k-k')\delta_{ss'}e^{-ik'x}\end{align*}
+\end{itemize}
+
+We finally obtain,
+
+\begin{align*}
+    [Q,\psi] &= \int d\tilde{k'}\frac{d^3k}{(2\pi)^3 2\omega_k}(2\pi)^3 2\omega_k \delta^{(3)}(k-k')\delta_{ss'}\sum_{s} \sum_{s'}\left(-b_{k,s}e^{ik'x} - d^\dagger_{k,s}e^{-ik'x}\right) \\
+    &= -\int d\tilde{k'}\left(b_{k',s'}e^{ik'x}+d_{k',s'}e^{-ik'x}\right) \\
+    &= (-1)\psi
+\end{align*}
+
+We find $q$ to be -1.
+
+\subsection{Part D}
+
+We more or less follow the same steps as in the previous part. First we rewrite the commutation,
+
+\begin{equation*}
+    [Q,\bar{\psi}] = Q\bar{\psi} - \bar{\psi}Q = \gamma^0Q\psi^\dagger - \gamma^0\psi^\dagger Q = \gamma^0 [Q,\psi^\dagger].
+\end{equation*}
+
+We can now expand out the commutation in explicit form,
+
+\begin{align*}
+    [Q,\psi^\dagger] &= \int d\tilde{k}\sum_{s} \left(b^\dagger_{k,s}b_{k,s} - d^\dagger_{k,s}d_{k,s}\right)\int d\tilde{k'}\sum_{s'} \left({b^\dagger}_{k',s'} {u^\dagger}_{s'}(\vec{k'})e^{-ik'x}+d_{k',s'} {v^\dagger}_{s'}(\vec{k'})e^{ik'x}\right) \\
+    &- \int d\tilde{k'}\sum_{s'} \left({b^\dagger}_{k',s'} {u^\dagger}_{s'}(\vec{k'})e^{-ik'x}+d_{k',s'} {v^\dagger}_{s'}(\vec{k'})e^{ik'x}\right)\int d\tilde{k}\sum_{s} \left(b^\dagger_{k,s}b_{k,s} - d^\dagger_{k,s}d_{k,s}\right) \\
+    &= \int d\tilde{k}d\tilde{k'}\sum_s \sum_{s'} {b^\dagger}_{k,s}b_{k,s}b^\dagger_{k',s'}u^\dagger_{s'}e^{-ik'x} + {b^\dagger}_{k,s}b_{k',s'}d_{k',s'}v^\dagger_{s'}e^{ik'x} - {d^\dagger}_{k,s}d_{k,s}b^\dagger_{k',s'}u^\dagger_{s'}e^{-ik'x}\\  
+    &- {d^\dagger}_{k,s}d_{k,s}d_{k',s'}v^\dagger_{s'}e^{ik'x} - b^\dagger_{k',s'}{b^\dagger}_{k,s}b_{k,s}u^\dagger_{s'}e^{-ik'x} + b^\dagger_{k',s'}{d^\dagger}_{k,s}d_{k,s}u^\dagger_{s'}e^{-ik'x} \\
+    &- d_{k',s'}{b^\dagger}_{k,s}b_{k,s}v^\dagger_{s'}e^{ik'x} + d_{k',s'}{d^\dagger}_{k,s}d_{k,s}v^\dagger_{s'}e^{ik'x} \\
+    &= \int d\tilde{k'}\frac{d^3k}{(2\pi)^3 2\omega_k}(2\pi)^3 2\omega_k \delta^{(3)}(k-k')\delta_{ss'}\sum_{s} \sum_{s'}\left(b^\dagger_{k,s}e^{-ik'x}  + d_{k,s}e^{ik'x}\right) \\
+    &= \psi^\dagger
+\end{align*}
+
+Therefore, $[Q,\bar{\psi}] = \gamma^0[Q,\psi^\dagger] = \gamma^0\psi^\dagger = \bar{\psi}$, $q = +1$.
+
+\begin{aside}
+    \textit{Aside:} The positve term results from the anticommutation relation. We only care about the first term and the fourth term (or the 5th and the 8th term), but we have 
+    \begin{align*}
+        {b^\dagger}_{k,s}b_{k,s}b^\dagger_{k',s'} &= -{b^\dagger}_{k,s}b^\dagger_{k',s'}b_{k,s} + b^\dagger_{k,s}(2\pi)^32\omega_k\delta^{(3)}(k-k')\delta_{ss'} \\
+        &= b^\dagger_{k',s'}{b^\dagger}_{k,s}b_{k,s} + b^\dagger_{k,s}(2\pi)^32\omega_k\delta^{(3)}(k-k')\delta_{ss'}
+    \end{align*}
+    The same can be shown with the $d$ operators.
+\end{aside}
+
+\section{Question 4.2}
+
+\subsection{Part A}
+
+We want to show the Lagrangian is invariant under two transformations.
+
+\subsubsection{(1)}
+The first transformation is $\psi \rightarrow e^{-i\alpha}\psi$. Plugging this into the Lagrangian,
+
+\begin{equation*}
+    \mathcal{L} = y(e^{+i\alpha}\bar{\psi}_L)(e^{-i\alpha}\psi_R)\phi + y^*(e^{i\alpha}\bar{\psi}_R)(e^{-i\alpha}\psi_L)\phi^\dagger = y\bar{\psi}_L\psi_R\phi + y^*\bar{\psi}_R\psi_L\phi^\dagger
+\end{equation*}
+
+Therefore, $\phi$ does not need to transform, just $\phi \rightarrow \phi$.
+
+\subsubsection{2}
+Before we start this question, we should take a look at the mathematical interaction between the projection operators and the transformation exponential, namely consider how the exponential in $\psi \rightarrow e^{i\beta \gamma^5}$ interacts with $P_{L,R}$.
+
+\begin{align*}
+    P_{L}e^{i\beta \gamma^5} &= P_{L} \lim_{n \rightarrow \infty} \left(1+\frac{i\beta\gamma^5}{n}\right)^n \\
+    &= P^n_{L} \lim_{n \rightarrow \infty} \left(1+\frac{i\beta\gamma^5}{n}\right)^n \\
+    &=  \lim_{n \rightarrow \infty} \left(P_{L}+\frac{i\beta P_{L}\gamma^5}{n}\right)^n \\
+    &= \lim_{n \rightarrow \infty} \left(P_{L}+\frac{i\beta (1 - \gamma^5)\gamma^5}{2n}\right)^n \\
+    &= \lim_{n \rightarrow \infty} \left(P_{L}-\frac{i\beta (1 - \gamma^5)}{2n}\right)^n \\ 
+    &=\lim_{n \rightarrow \infty} \left(P_{L}\left(1-\frac{i\beta}{n}\right)\right)^n \\
+    &= P_{L}e^{-i\beta}
+\end{align*}
+
+And for $P_R$,
+
+\begin{align*}
+    P_{R}e^{i\beta \gamma^5} &= P_{R} \lim_{n \rightarrow \infty} \left(1+\frac{i\beta\gamma^5}{n}\right)^n \\
+    &= \lim_{n \rightarrow \infty} \left(P_{R}+\frac{i\beta (1 + \gamma^5)\gamma^5}{2n}\right)^n \\
+    &= \lim_{n \rightarrow \infty} \left(P_{R}+\frac{i\beta (1 + \gamma^5)}{2n}\right)^n \\ 
+    &=\lim_{n \rightarrow \infty} \left(P_{R}\left(1+\frac{i\beta}{n}\right)\right)^n \\
+    &= P_{R}e^{i\beta}
+\end{align*}
+
+The Lagrangian then becomes 
+
+\begin{equation*}
+    \mathcal{L} = ye^{i\beta}\bar{\psi}_Le^{i\beta}\psi_R \phi + y^* e^{-i\beta} \bar{\psi}_Re^{-i\beta} \psi_L \phi
+\end{equation*}
+
+It is trivial to show that $\phi$ must transform $\phi \rightarrow e^{-2i\beta}\phi$ in order for the Lagrangian to remain invariant.
+
+\subsection{Part B}
+
+The full Lagrangian is then 
+
+\begin{equation*}
+    \mathcal{L} = -\left(\partial_\mu \phi\right)^\dagger\left(\partial^\mu \phi\right) - m^2 \phi^\dagger \phi + y\bar{\psi}_L\psi_R \phi + y^*\bar{\psi}_R\psi_L \phi^\dagger + \bar{\psi}_L\left(i\slashed{\partial}-m\right)\psi_L + \bar{\psi}_R\left(i\slashed{\partial}-m\right)\psi_R
+\end{equation*}
+
+Here we are disregarding $V(\phi^\dagger \phi)$ as it would not contribute to the Noether current i.e. contains no derivative terms.
+
+\subsection{Part C}
+The Lagrangian has 6 degrees of freedom, the transformations are
+
+\begin{itemize}
+    \item $\phi \rightarrow e^{-2i\beta} \Rightarrow \delta \phi = -2i\beta \phi$ 
+    \item $\phi^\dagger \rightarrow e^{2i\beta}\Rightarrow \delta \phi^\dagger = 2i\beta \phi^\dagger$ 
+    \item $\psi_L \rightarrow e^{-i\beta}\psi_L\Rightarrow \delta \psi_L = -i\beta \psi_L$
+    \item $\psi_R \rightarrow e^{i\beta}\psi_R\Rightarrow \delta \psi_R = i\beta \psi_R$
+    \item $\bar{\psi}_L \rightarrow e^{i\beta}\bar{\psi}_L\Rightarrow \delta \bar{\psi}_L = i\beta \bar{\psi}_L$
+    \item $\bar{\psi}_R \rightarrow e^{-i\beta}\bar{\psi}_R\Rightarrow \delta \bar{\psi}_R = -i\beta \bar{\psi}_R$ 
+\end{itemize}
+
+The Noether current is then
+
+\begin{align*}
+    J^\mu &= \frac{\partial \mathcal{L}}{\partial \partial_\mu \phi}\frac{\partial \delta \phi}{\partial \beta} + \frac{\partial \mathcal{L}}{\partial \partial_\mu \phi^\dagger}\frac{\partial \delta \phi^\dagger}{\partial \beta}  + \frac{\partial \mathcal{L}}{\partial \partial_\mu \psi_L}\frac{\partial \delta \psi_L}{\partial \beta} + \frac{\partial \mathcal{L}}{\partial \partial_\mu \psi_R}\frac{\partial \delta \psi_R}{\partial \beta} + \frac{\partial \mathcal{L}}{\partial \partial_\mu \bar{\psi}_L}\frac{\partial \delta \bar{\psi}_L}{\partial \beta} + \frac{\partial \mathcal{L}}{\partial \partial_\mu \bar{\psi}_R}\frac{\partial \delta \bar{\psi}_R}{\partial \beta} \\
+    &= (-\partial_\mu \phi^\dagger)(-2i\beta \phi) + (-\partial_\mu \phi)(2i\beta \phi^\dagger) + \bar{\psi}_L(i\gamma^\mu)(-i\beta \psi_L) + \bar{\psi}_R(i\gamma^\mu)(i\beta \psi_R) \\
+    &= 2i\beta\phi\partial_\mu \partial^\dagger - 2i\beta\phi^\dagger\partial_\mu \partial + \beta\bar{\psi}_L\gamma^\mu \psi_L - \beta\bar{\psi}_R\gamma^\mu \psi_R \\
+    &= -2i\beta \phi^\dagger \overleftrightarrow{\partial}\phi + \beta (\bar{\psi}_L\gamma^\mu \psi_L - \bar{\psi}_R\gamma^\mu \psi_R)
+\end{align*}
+
+The number of particles and antiparticles are conserved so the 2nd and 3rd terms are conserved. All we need to show is the first term is conserved. To show this conservation, start with the field Lagrangian,
+
+\begin{equation*}
+    \mathcal{L} = -\partial_\mu \phi^\dagger \partial_\mu \phi - m^2 \phi^\dagger \phi 
+\end{equation*}
+
+Applying the Euler-Lagrange equations,
+
+\begin{align*}
+    \partial_\mu \frac{\partial \mathcal{L}}{\partial(\partial_\mu \phi)} &= 0 \\
+    \partial_\mu(\partial_\mu \phi^\dagger) &= 0
+\end{align*}
+
+and
+
+\begin{align*}
+    \partial_\mu \frac{\partial \mathcal{L}}{\partial(\partial_\mu \phi^\dagger)} &= 0 \\
+    \partial_\mu(\partial_\mu \phi) &= 0.
+\end{align*}
+
+To show the quantity is conserved we evaluate
+
+\begin{align*}
+    \partial_\mu (-2\beta i \phi^\dagger \overleftrightarrow{\partial}\phi) &= 2\beta i \partial_\mu(\phi \partial_\mu \phi^\dagger - \phi^\dagger \partial_\mu \phi) \\
+    &= 2\beta i \left(\partial(\phi \partial_\mu \phi^\dagger) - \partial_\mu(\phi^\dagger \partial_\mu \phi)\right) \\
+    &= 2\beta i \left(\partial_\mu \phi \partial_\mu \phi^\dagger - \partial_\mu \phi^\dagger \partial_\mu \phi \right) \\
+    &= 0.
+\end{align*}
+
+Therefore $J^\mu$ is conserved.
+
+\end{document}

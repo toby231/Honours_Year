@@ -1,0 +1,354 @@
+\documentclass{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{braket}
+\usepackage{graphicx}
+\usepackage{subfig}
+\usepackage{wrapfig}
+
+\usepackage{hyperref}
+\usepackage[sort&compress,numbers,colon,merge]{natbib}
+
+\setlength{\parindent}{0pt}
+
+\begin{document} 
+
+\title{Research Proposal}
+\author{Toby Nguyen}
+
+\maketitle
+
+\begin{abstract}
+Yttrium titanate, YTiO$_3$, is a rare example of an isotropic Mott 
+insulating ferromagnet whose orbital ordering mechanism 
+is still not fully understood. Two competing theoretical frameworks make 
+distinct predictions: Khaliullin proposes that quantum orbital 
+fluctuations stabilise the ferromagnetic state through frustrated 
+superexchange, predicting a discontinuous transition to
+antiferromagnetic order under structural tuning i.e under high hydrostatic pressure at a quantum critical point, while Pavarini \textit{et al}. 
+argue that the GdFeO$_3$-type crystal field distortion 
+quenches orbital fluctuations entirely, predicting a continuous, 
+structurally driven quantum phase transition from a metal to an insulator. Doping experiments on 
+La$_x$Y$_{1-x}$TiO$_3$ have been unable to cleanly discriminate 
+between these pictures due to chemical inhomogeneity and phase 
+separation. We propose low-temperature Raman scattering on 
+YTiO$_3$ under hydrostatic pressure in a diamond 
+anvil cell as a clean structural tuning parameter, avoiding the 
+disorder inherent to doping. By tracking the pressure dependence 
+of the magnon peak, orbiton signatures, and phonon 
+Gr\"{u}neisen parameters at low temperatures, we aim to 
+identify the critical pressure at which the ferromagnetic order 
+is suppressed and determine whether the transition is continuous 
+or discontinuous, directly discriminating between the two 
+theoretical frameworks.
+\end{abstract}
+
+\clearpage
+
+\section{Introduction}
+
+Transition metal compounds, specifically, transition metal oxides, are a unique class of materials. They host a variety of extraordinary 
+physical effects such as multiferroicity, colossal magnetoresistance and even high $T_c$ superconductivity. These anomalous characteristics 
+manifest from the complicated physics behind the structure of the compounds. In the case of transition metal oxides with the 3-dimensional perovskite crystal structure, $A$BO$_3$ \footnote{$A$ is commonly a rare earth element}, there is an atypical "orbital ordering" arising from the crystal structure and the rich interactions between the A cations and B anions. The inherent quantum effects/fluctuations give rise to the magnetic structure of the material, dependent on the stabilising A cation or more specifically, the ionic radius and its influence on the B-O-B bond angle. The bond angle then has direct impact on the strength of the electron hopping and the magnetic exchange interaction. It is this unusual ordering, only specific to transition metal oxides, that is the topic of this research proposal.
+
+\section{Background}
+
+The aim of this research to is verify the prediction of a quantum phase transition in YTiO$_3$ under pressure. Firstly, a quick background on the material will be given, namely its crystalline, electronic and magnetic properties will be discussed. Secondly, a short overview of the interactions will be provided. The theory on the Hubbard Model, Superexchange and the Jahn-Teller effect will be referenced. This is in build up to the motivation behind the experiment, which is to resolve two competing theories on the nature of the ordering, whether it is rooted in quantum fluctuations or strongly correlated "classical" neighbouring orbitals, similar to that of the Potts model for spins. Furthermore, the experiment may also be able to see a Mott insulator to metallic transition as the Mott-Hubbard gap closes with structural distortions.
+
+\subsection{Crystal Structure}
+
+Rare earth titanates crystallise in an orthorhombic perovskite structure, shown in Figure \ref{fig:structurehubbard}(a). The orthorhombic lattice comprises of a network of corner sharing TiO$_6$ octahedra, separated by rare earth ions.
+The octahedra structures are comprised of a Ti$^{3+}$ cation in the centre of corner-sharing O$^{2-}$ anions. With different 
+ionic radii, the tilting of the octahedra can be tuned, affecting the interplay between spin, charge and orbital degrees of freedom. YTiO$_3$, consists of tilted TiO$_6$ octahedra due to the small ionic radius, which can be expressed in terms of a tolerance factor. This specific crystal structure is a subgroup of the perovskite crystals, known as an orthorhombically distorted 
+perovskite, of the GdFeO$_3$ type, named after its first member. Its symmetry properties, can be classified in the $Pbnm$ space group. This distortion is reflected in the Ti-O-Ti bond angle which is measured to be 144$^{\circ}$ in the $ab$ plane and is 140$^\circ$ along the $c$ axis \cite{Maclean1979,imada1998}. The physical consequences for these distortions will be 
+discussed in later sections.
+
+\begin{figure}
+  \centering  
+  \subfloat[]{\includegraphics[width=0.4\textwidth]{Figures/pervoskite_structure.png}}
+  \subfloat[]{\includegraphics[width=0.6\textwidth]{Figures/hubbard.png}}
+  \caption{(a) Orthorhombic Perovskite crystal structure. Splitting of the conduction or $3d$ level into two sub-bands. Note that the $3d$ level is exactly half filled which would constitute the material as a perfect metal. With Coulomb repulsion, the two bands are split and get separated. The LHB is filled whereas UHB is unfilled, hence the compound is an insulator \cite{Jonas2022}.}
+  \label{fig:structurehubbard}
+\end{figure}
+
+\subsection{Mott-Hubbard Model}
+
+In conventional band theory, the electronic properties of a substance is governed by their band structure. Insulators have filled valence and empty conduction bands whereas conductors have partially filled conduction 
+bands, forming the group of elements known as metals. There is also the group of elements that can promote their valence electrons into the conduction band, known as semiconductors. This is due to the small 
+valence-conduction gap. Using this theory, some transition metal oxides, such as YTiO$_3$ would be classified as metallic however experiments done in the first half of the 20th century \cite{deBoerVerwey1937}
+showed that these materials were in fact insulators. This contradiction can be reconciled with the failure with one of the assumptions of the successful theory, being that the interactions between electrons can be 
+ignored. Due to the localising structure of the $3d$ orbital\cite{Mott1968}, the electrons now feel a strong potential from each other, a Coulomb repulsion, $U$. This manifests itself visually in the band structure as a splitting 
+of the partially filled conduction band for these materials. The conduction band is split into a $lower$ and $upper$ Hubbard band with a Mott-Hubbard gap equal to the Coulomb potential. YTiO$_3$ is a Mott insulator where its lower Hubbard band is filled and its upper Hubbard band is unfilled, shown in Figure \ref{fig:structurehubbard}(b). Furthermore, the electron bandwidth depends critically on the Ti-O-Ti bond angle. This bandwidth value can be changed with $R$ atom substitution as in the case of replacing the yttrium atoms in YTiO$_3$ with calcium atoms causes the Mott-Hubbard gap to close and eventually cause a insulator-metal transition. Khomskii gives a more quantum mechanical description in his textbook \cite{Hubbard1963,khomskii2014} which will be relayed here. For a lattice of hydrogen atoms with non-degenerate electron levels, $1s$ at each site, traditional band 
+theory describes the electron motion with a hopping integral, $t$, representing the tunneling probability of an electron between two sites.
+
+\begin{equation*}
+  \mathcal{H} = -t\sum_{\Braket{i,j},\sigma}{c^{\dagger}_{i\sigma}c_{j\sigma}}
+\end{equation*}
+
+where $c^{\dagger}_{i\sigma}$ and $c_{i\sigma}$ are the creation, annihilation operators for electrons at site $i$ with spin $\sigma$, summed over the nearest neighbours. In this model, we have not accounted for the 
+interaction between the $i$th electron hopping onto the $j$th site and interacting with the present electron. This would cost an energy equal to $U$, caused by the Coulomb repulsion, so the amended Hamiltonian, known as the Hubbard Model, is written as 
+
+\begin{equation} \label{eqn:hubbard}
+  \mathcal{H} = -t\sum_{\Braket{i,j},\sigma}{c^{\dagger}_{i\sigma}c_{j\sigma}} + U\sum_{i}n_{i\uparrow}n_{i\downarrow}
+\end{equation}
+
+where $n_{i\uparrow}$ and $n_{i\downarrow}$ represent the electron densities at each site with different spins. Note the negative sign, this indicates that the hopping term proves an energy lowering and is therefore favourable. This hopping allows for ionic bonding which has energy naively equal to -$t$ for a single non-interacting 
+electron. Accounting for Coulomb repulsion, the energy of the bond is equal to -$\frac{t^2}{U}$, the significance of which segues into the next section.
+
+\subsection{Splitting of the 3d-electronic level}
+So far, the crystal structure and electronic properties have been described but not linked. Here, they culminate into a magnetic interaction known as superexchange. The $3d$ orbital level used to describe the electronic 
+properties are also used to characterise their magnetic interaction. For a free, isolated transition metal such as titanium, the degeneracy of the $3d$ orbital is five-fold. However, when a transition metal ion is placed 
+in an octahedra surrounded by six oxygen anions, the energy of the configuration becomes dependent on the shapes of the orbitals. More specifically, whether or not the $3d$ orbital is $bond \: directional$ becomes significant.
+Therefore, the $3d$ levels in the transition metal placed in an octahedra of anions will split where the orbitals that are bond directional, i.e their charge cloud points towards the anions will move up in energy due to 
+increased Coulomb repulsion whereas the non-bond directional orbitals remain the same. There are two, doubly, degenerate $3d$ levels that are bond directional, denoted as $e_g$ orbitals and three, triply, degenerate non-bond directional
+orbitals, denoted as $t_{2g}$ orbitals. For a perfectly symmetric octahedron, the crystal will remain split between the $e_{g}$ and $t_{2g}$ levels. This energy splitting is typically 1-2 eV. However, further distortion of the octahedra would result in a further splitting of these bands, typically small on the order of 100 meV as seen in Figure \ref{fig:splitting}(b).
+
+\begin{figure}
+  \centering  
+  \subfloat[]{\includegraphics[width=0.45\textwidth]{Figures/splitting.png}}
+  \hspace{1cm}
+  \subfloat[]{\includegraphics[width=0.45\textwidth]{Figures/superexchange.png}}
+  \caption{(a) Energy splitting between the $t_{2g}$ and $e_{g}$ orbitals. (b)Diagram showing the orientation of the oxygen and neighbouring titanium orbitals allowing for hopping and thus superexchange. An example of the $3d_{3z^2 -r^2}$ orbitals is shown \cite{joel2014}. }
+  \label{fig:splitting}
+\end{figure}
+
+\subsection{Superexchange}
+
+Consider the simple case of two Ti$^{3+}$ separated by a single O$^{2-}$ atom, where the bond angle is 180$^\circ$ in Figure \ref{fig:splitting}(a). The two titanium ions are magnetically active with one electron in their outer shell whilst the oxygen atom is nonmagnetic due to the paired $2p$ electrons in their outer shell. Now, the lattice of ionic compounds can be thought of as a simple spin lattice, with the limiting case that $U \gg t$, reducing the first term in Equation \ref{eqn:hubbard} to zero. Anderson 
+\cite{anderson1950} initially found that if one of the $2p$ electrons were allowed to hop from the non-magnetic oxygen ion to one of the titanium ions, there would be an energy splitting if the remaining oxygen electron and 
+the other unpaired titanium $3d$ electrons coupled, therefore this would be an energetically desired magnetic interaction. In his first \textit{Antiferromagnetism: Theory of Superexchange Interaction}, he treated this process as a third 
+order perturbation however in his later papers\cite{anderson1959,kanamori1959}, he recasted the process to be second order. Therefore, considering a small second order perturbation in $t/U$, the superexchange magnetic 
+interaction energy is $J_{\text{SE}}=\frac{t^2}{U}$, the same result obtained by the chemical bond energy predicted by the Hubbard Model. The physical interpretation of the second order process can be described as follows: 
+the electron is first transferred from the oxygen ion to a neighbouring titanium ion, depending on the spin transferred, the coupling is parallel or antiparallel causing the interaction between the other two unpaired electrons to 
+be ferromagnetic or antiferromagnetic. The hopping electron then returns to the original oxygen site, applying the hopping integral twice. The state inbetween the initial and final states is an intermediate virtual state, resulting 
+from the quantum nature of the electron i.e the wavefunctions of the oxygen and titanium overlap, hence the virtual, quantum mechanical nature of the process (rather than classical electron transfer). The magnetic process can be 
+represented \cite{Khomskii2010}, as an effective Heisenberg Hamiltonian,
+
+\begin{equation} \label{eqn:heisenberg}
+  \mathcal{H}_{\text{eff}} = J_{SE} \sum_{\Braket{i,j}}S_i \cdot S_j
+\end{equation}
+
+Generalising from the ideal perovskite or straight bond angle structure, the strength of the superexchange interaction as a function of bond angle can be discussed i.e $J = J_0\cos^2{\theta}$. This bond angle, can be varied experimentally 
+with doping (in the case of A = Y or La) \cite{katsufuji1997,imada1998} or via applied hydrostatic pressure \cite{Loa2007}. In fact, the bond should be represented quantum mechanically, so a switch of language from bond angle 
+to orbital overlap between the $3d$ and $2p$ electrons is required. The foundational theory was laid in the 1950s \cite{anderson1950,kanamori1959,goodenough1955} and birthed what would be known as the Goodenough-Kanamori-Anderson (GKA) rules for 
+superexchange in perovskite structures. There are two GKA rules and they explain the competition between the superexchange interaction and Hund's rule energy, denoted as $J_H$, the energy saved for parallel spin on the same atom. Essentially, the GKA rules link orbital order and spin order with each other. For a ferro-type orbital order, the spin order is antiferromagnetic and for an anti-ferro type orbital order, the spin order is ferromagnetic. In general, $J_{SE} = -\frac{t^2}{U-J_H}$. For the antiferromagnetic superexchange interaction, $U \gg J_H$ and the exchange term is reduced to the value derived before. 
+
+\subsection{Orbital Degeneracy}
+
+To bring this all together, one must introduce the concept of orbital ordering. Due to the perovskite structure, the five $3d$ levels in the transition metal are split into two energy levels based on the orbital directions, into doubly degenerate and triply 
+degenerate states. Here is where each transition metal oxide differs from each other. Depending on the number of electrons in the $3d$ levels, different magnetisations, electronic structures and even crystal structures can be displayed. The degeneracy of the 
+electronic states allows for different octahedral tilts and distortions, depending on the occupied orbitals.. The crystal has three main ways to destroy the symmetry and hence the degeneracy, the first of which is the Jahn-Teller (JT) effect \cite{JahnTeller1937,Kugel1982}. In response to a ground state degeneracy, the perovskite structure will deform in certain directions to favour specific orbitals over others, creating an energy splitting in the $t_{2g}$ and $e_{g}$ levels. In a lattice of perovskites, the octahedra will distort due to the JT effect causing an ordering of orbitals based on the energy saving configuration. The distortions may also induce a quadrupole moment in the center of the octahedra, this is known as the cooperative JT effect. Secondly, orbitals may also order via the superexchange interaction. The $3d$ 
+electron orbitals that are strongly overlapping the $2p$ oxygen electrons leads to an antiferromagnetic superexchange interaction as the Coulomb repulsion is high. For orbitals with no overlap, the degeneracy is lifted via Hund's rules and the electron will 
+hop in a way where parallel spins are preferred, leading to ferromagnetic interaction, as per the GKA rules. The mechanism of spin-orbit interaction lifting the degeneracy in LaTiO$_3$ and YTiO$_3$ is controversial at best and is not fully understood \cite{Mochizuki2004}. Surprisingly, with 1 electron in its conduction band, $L=1$, spin-orbit coupling is expected however neutron scattering experiments \cite{keimer2000,ulrich2002} show that the spin gap is small and the exchange interaction is isotropic, indicating the orbital moment is quenched and the spin-orbit interaction is irrelevant.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.4\textwidth]{Figures/orbitons.png}
+  \caption{Figure shows an orthorhombic lattice of the expected orbital state at each site. Due to the strong orbital fluctuations, the final orbital state is a quantum superposition of all three $t_{2g}$ orbitals. In contrast to the individual $t_{2g}$ orbitals, the resulting superposition is more isotropic \cite{khaliullin2002}.}
+  \label{fig:orbitons}
+\end{figure}
+
+\section{Motivation for experiment}
+
+The ferromagnetic state and the orbital ordering are known to be linked \cite{Mizokawa1995,Mizokawa1996}, for example, through the GKA rules. However, the mechanism to cause this link has been the biggest puzzle. However, the mechanism to cause this in YTIO$_3$ has been a puzzle since insulators, where the superexchange interaction dominates, are typically antiferromagnets, while in metals the ferromagnetic double exchange interaction dominates. Therefore, it is highly unusual for YTiO$_3$ to be a ferromagnetic insulator \cite{khaliullin2002,ulrich2002}.
+One model to explain this discrepancy was proposed by G. Khaliullin, who argues that due to the small splitting of the $t_{2g}$ electronic levels, fluctuations between the three different orbitals are possible. As consequence, they form a combination of them as shown in Figure \ref{fig:orbitons}. The resulting orbital shape is more isotropic. This was also proposed for LaTiO$_3$ \cite{keimer2000,khaliullin2001}. The orbital Hamiltonian can then be represented by 
+
+\begin{equation*}
+  \mathcal{H}_{orb} = \frac{1}{2}J_{SE}\sum_{\Braket{i,j}}A_{ij}^{\gamma}
+\end{equation*}
+
+where $A^{c}=n_{ia}n_{ja} + n_{ib}n_{jb}+a^{\dagger}_{i} b_i b^{\dagger}_j a_j+ b^{\dagger}_{i} a_i a^{\dagger}_j b_j$. The operators $a$ and $b$ represent orbital fluctuations, quantised as quasiparticles known as orbitons. His interpretation is that sites of the compound hosts a quantum superposition of electron orbitals with energy levels close enough for constant orbital fluctuations. Orbitons were experimentally found by Ulrich \textit{et al}. \cite{ulrich2006,ulrich2015}. Furthermore, Khaliullin predicts that because the orbital order is weak, there will be large fluctuations of the spins mediated through the spin-orbit coupling in titanates. G. Khaliullin concluded that increasing the bond angle will induce a discontinuous, first order quantum phase transition between ferromagnetic to antiferromagnetic states in titanates shown in Figure \ref{fig:qcp} \cite{khaliullin2002}.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\textwidth]{Figures/qcp.png}
+  \caption{(Left) The energy difference between the antiferromagnetic and ferromagnetic states as a function of the bond angle. There are two different models here, both involving superexchange and the dotted line showing the influene of the JT effect. (Right) The influence of a magnetic field or applied pressure on the energy difference. The solid line represents the average component of the spin exchange constant. The dotted line, representing the proximity area to the quantum critical point (QCP), is where the fluctuation component of the superexchange interaction grows and the spin and orbital structure are completely coupled. The consequence is a quantum phase transition from the ferromagnetic state of YTiO$_3$ to an antiferromagnetic order, as present in LaTiO$_3$ \cite{khaliullin2002}.}
+  \label{fig:qcp}
+\end{figure}
+
+This is in contrast to the predictions made out by Pavarini \textit{et al}. \cite{Pavarini2005} and Craco \textit{et al}. \cite{Craco2008}. They suggest that the orbitals are not fluctuating, but that the individual $t_{2g}$ orbitals are orbitally ordered. This is due to the dominant interaction from the crystal field, quenching any fluctuations. Mochizuki and Imada \cite{Mochizuki2003,Mochizuki2004} also expects the symmetry of the orbital structure to remain intact as the compound undergoes the magnetic phase transition from antiferromagnetic to ferromagnetic, therefore characterising the transition as second order, continuous. Since there are no stoichiometric compounds with structures intermediate between LaTiO$_3$ and YTiO$_3$, testing this theory requires continuous tuning via the 
+alloy La$_x$Y$_{1-x}$TiO$_3$. However, this approach is complicated by the tendency 
+of La and Y to phase-separate into La-rich and Y-rich clusters rather than forming 
+a homogeneous solid solution~\cite{tokura1993}. This means the doping parameter $x$ 
+no longer provides a well-defined global tuning of the Ti-O-Ti bond angle, 
+and any observed magnetic crossover may reflect percolation between phase-separated 
+regions rather than a true bulk transition. A pressure experiment on stoichiometric 
+YTiO$_3$ avoids this ambiguity entirely, providing a clean and continuous structural 
+tuning without chemical disorder.
+
+The primary objective of this project is to observe the pressure-dependence of magnetic 
+ordering in YTiO$_3$ through low-temperature Raman scattering under high hydrostatic pressures. Using the structural data of 
+Loa \textit{et al.}~\cite{Loa2007}, we identify the critical pressure at which YTiO$_3$ adopts the same 
+Ti-O-Ti bond angle as LaTiO$_3$ under ambient conditions, establishing a structural 
+reference point for the expected ferromagnetic-antiferromagnetic transition. We then compare the resulting 
+Raman-active modes with those observed by Ulrich \textit{et al}.~\cite{ulrich2006} in LaTiO$_3$ and YTiO$_3$, 
+focusing specifically on the magnon signatures associated with the change in magnetic order. 
+All measurements will be performed below the ferromagnetic phase transition $T_C \approx 27$~K 
+to ensure the magnetically ordered state is well established. As a secondary objective, 
+these results will be compared against the doping study of Ref.~\cite{tokura1993}, which 
+identified a ferromagnetic to antiferromagnetic crossover at $x = 0.2$ in 
+La$_x$Y$_{1-x}$TiO$_3$, providing an independent check of the proposed phase boundary. 
+
+Finally, a tertiary, perhaps fortuitous, objective is that we may come across a Mott insulator-metal transition as predicted by Imada \textit{et al}. \cite{imada1998}. They also predict that this phase transition can also be observed directly via Raman spectroscopy. They expect that the $A_{1g}$ modes would be Raman-active for any pressure but then as the metal-insulator phase boundary approaches, the spectral intensity in the metallic regions will steeply decrease and disappear in the insulator regions. This is due to a phonon-electron excitation across the Fermi-level.
+
+\section{Experimental Technique}
+
+\subsection{Diamond Anvil Cells}
+
+We will use a Diamond Anvil Cell (DAC) to apply hydrostatic pressure to our single crystal YTiO$_3$. One of the major benefits to using DACs to perform high pressure studies is the accessibility of the ruby luminescence method for the calibration of the pressure to perform measurements inside the DAC as it is in action. The ruby R-line luminescence under stress is well studied and its properties quantitatively understood. There have been a multitude of studies done in hydrostatic pressure physics. The review articles done by Jayaraman \cite{Jayaraman1983,Jayaraman1986} and Syassen \cite{syassen2008} will be mainly referenced. Before we discuss the DACs, we will define a few parameters indicating the responsiveness of the lattice to pressure.
+
+Firstly, the bulk modulus is defined with the following equation 
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\textwidth]{Figures/dac.png}
+  \caption{Schematic of a diamond anvil cell showing two opposing flat-tipped diamonds with a metal gasket separating their surfaces. The sample chamber where the ruby and the YTiO$_3$ single crystal will be placed is shown. Specifications given by Ulrich is displayed. The flat surface shown here is 600 $\mu$m but in practice will be closer to 300 $\mu$m or 400 $\mu$m, depending on which anvil will be used. The sample chamber will be filled with a liquid, e.g. an alcohol or liquid helium to ensure perfect hydrostatic conditions.}
+  \label{fig:dac}
+\end{figure}
+
+\begin{equation}
+  K(V) = -V \left(\frac{\partial P}{\partial V}\right)_{X} = -V\left(\frac{\partial^2 E}{\partial V^2}\right)_X.
+\end{equation}
+
+The bulk modulus, $K(V)$, and its derivative,
+
+\begin{equation}
+  K'(V) = \left(\frac{\partial K}{\partial P}\right)_X = -\frac{V}{K}\left(\frac{\partial K}{\partial V}\right)_X
+\end{equation}
+
+characterises the compression behaviour of lattices under hydrostatic pressure. Here, $E$ is the Helmholtz free energy or internal energy, depending on whether an isothermal ($X=T$) or adiabatic process ($X=S$) is specified. These parameters are important as we want to use the Grüneisen parameter, $\gamma_0$, defined as 
+
+\begin{equation}
+  \gamma_0 = -\left(\frac{\partial ln(\omega(V))}{\partial ln(V)}\right)_0 = \frac{K_0}{\omega_0}\left(\frac{\partial \omega}{\partial P}\right)_0.
+\end{equation}
+
+This parameter describes the pressure induced changes in phonon or magnon energy. This will indicate the response of modes to changes in pressure. Modes relating to the tilting of the TiO$_6$ octahedra will be the most important in this project. For phonons, most normal modes should increase as lower intraatomic distances increase energy however if we see any softening, indicated by negative $\gamma_0$ then it could relate to tilting or rotation of the octahedra. Finally, magnons are expected to generally soften as increasing the pressure usually suppresses $T_c$.
+
+The schematics of a DAC shown in Figure \ref{fig:dac}. The metal gasket provides containment for the pressure medium ensuring the pressure from the gas is applied to the sample isotropically. The mechanism to deliver the thrust to generate the pressure is, for example, via the Syassen-Holzapfel design, such pressure cells will be used in this experiment \cite{huber1977}. Due to the fact that the DAC is a small, compact piece of equipment, it can simply be cooled by insertion or direct immersion into any cryostat or cryogenic fluid. To ensure hydrostatic conditions, the metal gasket contains a small hole with a diameter of 100-125 $\mu$ m which serves as the sample chamber. This sample chamber will contain the sample and a chip of ruby for pressure calibration and a liquid, either an alcohol (ethanol-methanol mixture) or liquid helium.
+
+To produce the surface of the anvil, the diamond cutlet is removed by grinding. The flat surface is usually parallel to the (100) or (110) plane of the diamond. The benefit of the selection of diamond as the anvil material is due to their optical transparency. Diamonds have ideal optical transparency in the visible range of light or for x-rays. Furthermore, synthetic diamonds have the added benefit that they do not have any luminescence from nitrogen impurities which can be found in natural diamonds. This allows for optical spectroscopy or x-ray experiments to be performed by passing the laser or x-ray through the diamonds. Light scattering experiments such as Raman scattering are performed in the back scattering geometry through the diamond.
+
+\subsection{Raman Spectroscopy}
+
+Raman scattering can be explained using the classical theory of elastic scattering of light. The main derivation that will be discussed are from Ferraro \cite{ferraro2003}, M. Cardona \cite{cardona1982} and G. Keresztury \cite{keresztury2006}. 
+
+In Raman spectroscopy, a laser beam is used to irradiate a sample using UV, visible or IR light ($\nu_0$).
+
+The Raman scattering signal is much weaker ($\approx 10^{-5}$ of the incident beam) and has frequencies of $\nu_0 \pm \nu_m$ where $\nu_0$ is the frequency of the incident beam and $\nu_m$ is the frequency of the excitation phonons Therefore, we can measure the frequency of vibrational modes in the sample directly as a shift from the frequency from the incident beam, known as a \textit{Raman shift}. In order to understand the origins of Raman scattering, we start with the electric field strength of the incident electromagnetic wave as it fluctuates with time $t$,
+
+\begin{equation}
+  E = E_0 \cos{2\pi\nu_0 t}.
+\end{equation}
+
+If a diatomic molecule is irradiated by this light, the induced electric dipole moment, $P$ is 
+
+\begin{equation} \label{eqn:Polar}
+  P = \alpha E = \alpha E_0 \cos{2\pi \nu_0 t}.
+\end{equation}
+
+The polarisability, $\alpha$, is what is important experimentally. The molecule is vibrating represented by 
+
+\begin{equation*}
+  q = q_0 \cos{2\pi \nu_m t}
+\end{equation*}
+
+where $q_0$ is the vibrational amplitude. If $\alpha$ is a function of $q$, for small amplitudes of vibration, $\alpha$ can be expanded as
+
+\begin{equation*}
+  \alpha = \alpha_0 + \left(\frac{\partial \alpha}{\partial q}\right)_0 q_0 + ...
+\end{equation*}
+
+Here, $\alpha_0$ is the polarisability at the equilibrium position. Expanding Equation \ref{eqn:Polar} and only keeping the linear term gives,
+
+\begin{align*}
+  P &= \alpha_0 E_0 \cos{2\pi\nu_0 t} + \left(\frac{\partial \alpha}{\partial q}\right)_0qE_0\cos{2\pi\nu_0 t} \\
+  &= \alpha_0 E_0 \cos{2\pi\nu_0 t} + \left(\frac{\partial \alpha}{\partial q}\right)_0q_0E_0\cos{2\pi\nu_0 t}\cos{2\pi\nu_m t} \\
+  &= \alpha_0 E_0 \cos{2\pi\nu_0 t} + \frac{1}{2}\left(\frac{\partial \alpha}{\partial q}\right)_0 q_0 E_0 \left[\cos{(2\pi(\nu_0 + \nu_m)t)}+\cos{(2\pi(\nu_0 - \nu_m)t)}\right].
+\end{align*}
+
+The splitting of the Raman beam into two smaller Stokes and Anti-Stokes lines is reflected in the two beams $\nu_0 + \nu_m$ and $\nu_0 - \nu_m$. Physically this represents the incident photons losing energy to create a phonon or gaining energy by annihilating an existing phonon. 
+
+In a 3-dimensional crystal, the polarisability is often represented as a tensor. In the above derivation, we can see that the vibration is Raman-active,  if one of the components in the polarisability tensor is changed during the vibration, $\frac{\partial \alpha}{\partial q} \neq 0$. Higher terms in the expansion will correspond to multiples of the phonon peak, so the quadratic term will correspond to the two phonon scattering. This peak will appear at twice the phonon frequency. Physically, whether or not the mode is Raman-active depends on the orientation of the electron charge cloud with respect to the vibrations or symmetry operations. Ultimately, we can use the known active modes of the $Pbnm$ space group to predict the modes we will see in YTiO$_3$. There are in total 3N lattice vibrations for a given crystal symmetry, where N is the number of atoms per unit cell. 3 of these vibrations are acoustic modes. YTiO$_3$ has 4 formula units i.e 20 atoms per unit cell, giving $3N-3=57$ optical phonon modes. Group theory predicts that among them, 24 are Raman active modes of 7 $A_g$, 7 $B_{1g}$, 5 $B_{2g}$ and 5 $B_{3g}$ symmetry \cite{Kovaleva2022}.
+
+\begin{figure}
+  \centering
+  \subfloat[]{\includegraphics[width=0.45\textwidth]{Figures/fig4.png}}
+  \subfloat[]{\includegraphics[width=0.55\textwidth]{Figures/fig5.png}}
+  \caption{Results from the Loa \textit{et al.} paper. (a) Shows the different Ti-O bond distances i.e. the distortions of the TiO$_6$ octahedra as a function of pressure. (b) Ti-O-Ti bond angles as a function of pressure. Note that the magnetic exchange interaction scales with this bond angle, $J=J_0 \cos{\theta}$ \cite{Loa2007}.}
+  \label{fig:loa}
+\end{figure}
+
+\subsubsection{Magnon and Orbiton Scattering}
+
+In magnetically ordered materials, Raman scattering can probe spin wave 
+excitations known as magnons. In the ferromagnetic state of YTiO$_3$, 
+single-magnon scattering is symmetry forbidden and instead the dominant 
+magnetic Raman signal arises from two-magnon scattering, in which two 
+magnons of opposite wavevectors $\pm k$ are created simultaneously, 
+conserving momentum \cite{cardona1982}. The two-magnon peak appears at 
+approximately twice the zone-boundary magnon frequency and its position 
+and linewidth changes under pressure will be investigated. 
+As pressure suppresses $T_C$, the two-magnon peak is expected to broaden 
+and soften, vanishing when $T_C$ is driven below the measurement temperature 
+of 13~K. Antiferromagnetic LaTiO$_3$ shows a strong limit first-order magnon peak at about 300 cm$^{-1}$\cite{ulrich2015}. The appearance of this magnon mode will be used for the confirmation of the expected quantum phase transition from an antiferromagnet to a ferromagnetic state in YTiO$_3$ under pressure.
+
+In addition to magnons, Raman scattering is sensitive to orbitons, the 
+quantised excitations of the orbitally ordered state. Ulrich et 
+al.~\cite{ulrich2006} identified orbiton signatures in YTiO$_3$ at 
+approximately 235 cm$^{-1}$, seen in Figure \ref{fig:ulrichorbiton}, distinct from phonon or two-magnon peaks. The 
+pressure dependence of these orbiton peaks has not been measured before and would provide a direct test of the 
+competing theories: robust orbiton peaks that persist and stiffen under 
+pressure would indicate crystal-field-driven orbital order consistent with 
+Pavarini \textit{et al}.~\cite{Pavarini2005}, whereas broadening and suppression of 
+the orbiton peaks near $P_c$ would indicate growing orbital fluctuations 
+consistent with the predictions of G. Khaliullin \textit{et al.}\cite{khaliullin2005}.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.6\textwidth]{Figures/orbiton.png}
+  \caption{The sharp peaks at low energy are phonon modes and the broad structure at ~235 cm$^{-1}$ is the two orbiton excitation. Different laser lines were used to determine the Raman resonance condition and the strongest signal was detected using the wavelength of 514 nm.}
+  \label{fig:ulrichorbiton}
+\end{figure}
+
+\section{Experimental Procedure}
+
+The experiment we propose will come in two parts. The first component will be sample preparation and the second will be taking Raman scattering measurements under varying pressures. 
+
+\subsection{Sample Preparation}
+
+Due to the importance of orientation and geometry in this experiment, we will use a high quality single crystal YTiO$_3$. The crystal needs to be cut and polished in order to fit into the sample chamber in the DAC. Furthermore, we will need to prepare the gasket and pressure medium. The gasket material first needs to be indented by the DAC and then using the electric discharge machine from the company, BETSA \cite{betsa2024}, we need to drill a small $\approx 100 \: \mu m$ hole in the indent of the gasket material. Finally, the hole is filled with helium or an ethanol-methanol mixture as a pressure transmitting medium. The reported temperature range of the anvil cells are from 1.7 K to 300 K for the low temperature type. The pressure range is up to 70 GPa. This range is sufficient to see distortions in the lattice structure as Loa \textit{et al}. reports an orbital reorientation at the pressures between 8 and 12 GPa, shown in Figure \ref{fig:loa} (a). Note, their experiment only goes up to 20 GPa and was conducted at room temperature i.e. above the magnetic ordering temperature. The temperature range of the DAC allows us to probe the spin ordering at temperatures below the $T_c \approx 27 $ K, when the magnetic structure is ordered. 
+
+\begin{wrapfigure}{r}{0.4\textwidth}
+  \begin{center}
+    \includegraphics[width=0.4\textwidth]{Figures/ulrich.png}
+  \end{center}
+  \caption{Magnon peak shown in Raman spectrum of LaTiO$_3$ at different temperatures. The magnon peak is quenched at temperatures higher than the magnetic phase transition, $T_N = 146$ K. \cite{ulrich2015}.}
+  \label{fig:ulrichmagnon}
+\end{wrapfigure}
+
+\subsection{Raman scattering measurements}
+ The sample will be irradiated using an Ar/Kr mixed gas laser, the Coherent Innova 70C. The power of the laser incident on the sample will be kept to a maximum of 15 mW as to avoid laser heating but also be strong enough to obtain a convincing signal. The laser has, in total, 11 distinct laser lines in the visible range of light i.e. from 457.9 nm to 647.1 nm. By scanning this range, we will be able to find the resonance condition for the YTiO$_3$. The scattered light will be analysed using a Dilor-XY triple monochromator spectrometer in backscattering geometry with a measured resolution of 2.6 cm$^{-1}$. For the low temperature dependence measurements, a cryostat of the company Cryovac will be used. It was built to be able to host the DAC and covers a temperature range from 1.3 K to 300 K. Due to special mechanics, pressure in the DAC can be changed inside the cryostat without the need of dismounting it from the cryostat. This will allow for probing the magnetic ordering structure at temperatures below the Curie temperature of $\approx 27$ K. We aim to find the same magnon peak seen in the LaTiO$_3$ Raman spectrum in Ulrich's experiment \cite{ulrich2015}, seen in Figure \ref{fig:ulrichmagnon}. Observing this peak could indicate the antiferromagnetic to ferromagnetic transition. 
+
+\section{Conclusion}
+
+In conclusion, we propose a low-temperature Raman scattering experiment 
+on YTiO$_3$ under hydrostatic pressure to address the 
+unresolved mechanism of orbital ordering in titanate perovskites. By 
+tracking the pressure dependence of the magnon peak and orbiton 
+signatures below $T_C \approx 27$~K, we aim to determine whether the 
+ferromagnetic to antiferromagnetic quantum phase transition is continuous or 
+discontinuous, directly discriminating between the crystal-field driven 
+picture of E. Pavarini \textit{et al} \cite{Pavarini2005}. and the quantum orbital liquid picture of 
+G. Khaliullin \cite{khaliullin2002}. As a secondary observable, the $A_{1g}$ phonon 
+intensities under pressure will provide valuable information for the closing of the 
+Mott-Hubbard gap as predicted by M. Imada \cite{imada1998} and L. Craco \cite{Craco2008}.
+
+\clearpage
+
+\renewcommand{\bibname}{\protect\hrulefill}
+\bibliographystyle{utphys}
+\bibliography{references}
+
+\end{document}

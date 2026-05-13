@@ -1,0 +1,181 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{braket}
+
+\usepackage[margin=2.3cm]{geometry}
+
+\setlength{\parindent}{0pt}
+
+\begin{document} 
+
+\title{PHYS4142 - Random Notes}
+\author{Toby Nguyen}
+
+\maketitle
+
+\tableofcontents
+
+\section{Huang Chapter 16 - Critical Phenomena}
+
+Critical phenomena refers to the thermodynamic properties of systems near a critical temperature, $T_C$ of a second order (meaning not first order), or near a critical point of a gas-liquid transition. The two phases on either side of the point have different spatial symmetries (think magnetic order, above $T_C$, the system is rotationally invariant). Since a symmetry is either present or absent, the two phases must be described by different functions and cannot be continued analytically across the critical point.
+
+The order parameter, in the case of this example, is an extensive thermodynamic variable, $M$, representing scalar magnetisation. When the order parameter changes by $dM$, the work done on the system is 
+
+\begin{equation}
+    dW = H dM
+\end{equation}
+
+where $H$ is the conjugate intensive variable, the external magnetic field in the case of a ferromagnetic material. When $H \neq 0$, the order parameter is a regular function of temperature but it can develop a discontinuous derivative at the critical temperature when $H=0$. The presence of the magnetic field supresses the phase transition. 
+
+Using $H$ and the temperature, $T$, as independent thermodynamic variables:
+
+\begin{itemize}
+    \item Magnetisation: $M=-\frac{\partial G}{\partial H}$
+    \item Susceptibility: $\chi = \frac{1}{V}\frac{\partial M}{\partial H}$
+    \item Internal Energy: $U = G - T \frac{\partial G}{\partial T}$ 
+    \item Heat capacity: $C=T^2\frac{\partial^2 G}{\partial T^2}$
+\end{itemize}
+
+\subsection{The correlation function}
+
+The correlation function contains important information about a phase transition. Order-parameter density $m(\mathbf{r})$ such that,
+
+\begin{equation}
+    M = \Braket{\int d^3 r m(\mathbf{r})}.
+\end{equation}
+
+The correlation function is then defined as,
+
+\begin{equation} \label{eqn:corr}
+    \Gamma(\mathbf{r}) = \Braket{m(\mathbf{r})m(0)} - \Braket{m(\mathbf{r})}\Braket{m(0)}.
+\end{equation}
+
+For translationally invariant system, the last term may be written as $\Braket{m(0)}^2$. The Fourier transform is denoted with the tilde,
+
+\begin{align*}
+    m(\mathbf{r}) &= \int \frac{d^3 k}{(2\pi)^3}e^{i\mathbf{k}\cdot \mathbf{r}}\tilde{m}(\mathbf{k}) \\
+    \tilde{m}(\mathbf{k}) &= \int d^3 x e^{-i\mathbf{k} \cdot {\mathbf{r}}}m(\mathbf{r})
+\end{align*}
+
+we also have $\tilde{m}^*(\mathbf{k}) = \tilde{m}(-\mathbf{k})$ since $m(\mathbf{r})$ is real. We take the Fourier transform of Equation \ref{eqn:corr},
+
+\begin{equation}
+    \tilde{\Gamma}(\mathbf{k}) = \Braket{\tilde{m}(\mathbf{k})m(0)} - \Braket{m(0)}^2(2\pi)^3\delta (\mathbf{k}).
+\end{equation}
+
+Consider $H=0$ and $T > T_C$, the last term vanishes because $\Braket{m(0)}=0$. Also substituting the expression, 
+
+\begin{equation}
+    m(0) = \frac{1}{(2\pi)^3}\int d^3 k \tilde{m}(\mathbf{k}) 
+\end{equation}
+
+and noting that $\Braket{\tilde{m}(\mathbf{k})\tilde{m}(\mathbf{p})} = (2\pi)^3\delta(\mathbf{k+p})|\tilde{m}(\mathbf{k})|^2$, we substitute this into Equation \ref{eqn:corr} and obtain
+
+\begin{equation}
+    \tilde{\Gamma}(\mathbf{k}) = \Braket{|\tilde{m}(\mathbf{k})|^2}
+\end{equation}
+
+To obtain the mean-square average, consider the following argument. The fluctuations should be isotropic since there is no intrinsic direction, therefore to the lowest order in order-parameter density, the free energy should be of the form,
+
+\begin{equation}
+    G = \int d^3r [c_1 |\nabla m(\mathbf{r})|^2 + c_2 m^2(\mathbf{r})]=\int \frac{d^3 k}{(2\pi)^3}(c_1 k^2 + c_2)|\tilde{m}(\mathbf{k})|^2
+\end{equation}
+
+where $c_1$ and $c_2$ are dependent on the temperature. The free energy residing in the $k$th Fourier mode is therefore 
+
+\begin{equation}
+    G(\mathbf{k}) = (c_1 k^2 + c_2)|\tilde{m}(\mathbf{k})|^2.
+\end{equation}
+
+The average value should be $k_B T$ and so 
+
+\begin{equation}
+    \Braket{|\tilde{m}(\mathbf{k})|^2} = \frac{kT}{c_1k^2 + c_2}.
+\end{equation}
+
+This gives the Fourier transform of the correlation function, we take the inverse to find 
+
+\begin{equation}
+    \Gamma (\mathbf{r}) = \frac{e^{-r/\xi}}{r}
+\end{equation}
+
+where $\xi = \sqrt{c_1/c_2}$, called the correlation length. Experimentally, $\xi$ diverges at the critical point.
+
+\subsection{Critical Exponents}
+We first introduce the quantity,
+
+\begin{equation}
+    t = \frac{T - T_C}{T_C}.
+\end{equation}
+
+Suppose in the limit of $t \rightarrow 0$, any thermodynamic quantity can be decomposed into a "regular" part which remains finite (but not necessarily continuous) plus a "singular" part that may be divergent or have divergent derivatives. The singular part is assumed to be proportional to some power of $t$,
+
+\begin{itemize}
+    \item Heat capacity: $C \propto |t|^{-\alpha}$
+    \item Order parameter: $M \propto |t|^{\beta}$
+    \item Susceptibility: $\chi \propto |t|^{-\gamma}$
+    \item Equation of state ($t=0$): $M \approx H^{1/\gamma}$.
+\end{itemize}
+
+Note: since we are referring to a phase transition, $H=0$ for first three and obviously last one has non-zero value. These definitions also implicitly assume that the singularities are of the same type, whether we approach the critical point from above or from below. The exception to this is $M$, where it is identically zero above the critical temperature. The correlation function then becomes 
+
+\begin{equation}
+    \Gamma (r) = r^{-p}e^{-r/\xi}
+\end{equation}
+
+where, $\xi \propto |t|^{-\nu}$ and the power-law decay at $t=0$ follows 
+$p = d - 2 + \eta$. Only two of the six critical exponents discussed are independent, the rest follow "scaling laws":
+\begin{itemize}
+    \item Fisher: $\gamma = \nu (2-\eta)$
+    \item Rushbrooke: $\alpha + 2\beta + \gamma = 2$
+    \item Widom: $\gamma = \beta(\delta - 1)$
+    \item Josephson: $vd = 2- \alpha$
+\end{itemize}
+
+d in the last relation is the dimensionality of space.
+
+\subsection{The scaling hypothesis}
+The hypothesis states that the correlation length, $\xi$, is the only characteristic length of the system in the neighbourhood of $t=0$, in terms of which all other lengths are measured. When $\xi$ diverges at $t=0$, the system has no characteristic length and is therefore invariant under scale transformations. This is indicated by the transition of the correlation function from an exponential to a power law, 
+
+\begin{equation}
+    \Gamma(x) \propto x^{-p}.
+\end{equation}
+
+\section{Leon Van Hove 1954 Paper}
+
+\subsection{Correlations in Space and Time and Born Approximation Scattering in Systems of Interacting Particles}
+
+The correlation function $G(\mathbf{r},t)$ is the average density distribution at a time $t' + t$. The function is derived from the Born approximation scattering formula. The expression in terms of space and time variables is 
+
+\begin{equation}
+    G(\mathbf{r},t)=\frac{1}{N} \Braket{\sum_{l,j=1}^{N}\int d\mathbf{r}^\prime \cdot \delta(\mathbf{r} + \mathbf{r}(0)-\mathbf{r}^\prime)\delta(\mathbf{r}^\prime-\mathbf{r}_j(t))}.
+\end{equation}
+
+The size and the duration of the disturbation are characterised by the length, the range of the pair correlation $R_0$ and a relaxation time $T_0$ of microscopic dimensions. $T_0$ is characterised by the irreversible return time of a locally perturbed system to equilibrium. Away from the critical point, $T > T_C$ and for large $r$, compared to the intermolecular distance, 
+
+\begin{equation}
+    G(r,0) = \rho + \frac{e^{-\kappa_0 r}}{4\pi r_0 r^2}.
+\end{equation}
+
+The $\kappa_0$ is the correlation length, $\kappa_0 = \frac{1}{r\sqrt{\rho k_B T \chi_T}}$. When at the critical point, $\chi_T$ goes to 0 and the correlation length goes to infinity, thus,
+
+\begin{equation}
+    G(r,0) = \rho + \frac{1}{4\pi r_0^2 r}.
+\end{equation}
+
+This interpretation is generally wrong because Van Hove assumes that the transport coefficient or the kinetic coefficient for the order parameter remains finite at the critical point. He asserts that these coefficients are determined by interactions between particles on the length scale of interatomic separations and should have the same behaviour as linear short wavelength correlation functions. However, there are many nonlinear interactions comparable to the correlation length. These interactions are non-dissipative or reversible couplings.
+
+\section{Anomalous Diffusion textbook (Bouchaud and Georges)}
+
+\subsection{Broad distributions}
+Brownian motion and random walks have elementary properties that follow the central limit theorem. What happens when the theorem doesn't hold? For the central limit theorem to be valid, two conditions must be satisfied:
+\begin{itemize}
+    \item (1) The distribution of the summed random variables must not be too "broad", finiteness of the second moment
+    \item (2) These random variables must not be "long-range correlated"
+\end{itemize}
+
+The main problem is that we need to characterise the limit distribution of the sum of independent random variables. The limit distribution is the probability distribution that a properly rescaled sum of random variables converges as the number of terms goes to infinity. Essentially, this is solved with a Levy function. Levy functions predict longer and longer jumps as time evolves and as a result the set of visited points is a fractal. (think many local points are visited with short steps but then long jumps to a place far away, minimally visited). All you need to know about Levy flights is that the Levy $\alpha$-stable distribution, a heavy tail distribution, is the limit distribution for the Levy flight random walk.
+
+\end{document}

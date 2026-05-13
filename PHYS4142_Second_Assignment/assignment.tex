@@ -1,0 +1,838 @@
+\documentclass{article}
+\usepackage{braket}
+\usepackage{amsmath,amsfonts,amsthm}
+\usepackage[margin=2cm]{geometry}
+\usepackage{hyperref}
+\usepackage{empheq}
+\usepackage{dsfont}
+\usepackage{tikz}
+\usetikzlibrary{decorations.markings}
+
+\newenvironment{aside}
+{
+\begin{center}
+\begin{tikzpicture}
+\node[inner sep=8pt] (box) \bgroup
+\begin{minipage}{0.85\linewidth}
+}
+{
+\end{minipage}
+\egroup;
+\draw[line width=0.4pt] (box.north west) -- ++(0.6em,0) (box.north west) -- ++(0,-0.6em);
+\draw[line width=0.4pt] (box.south east) -- ++(-0.6em,0) (box.south east) -- ++(0,0.6em);
+\end{tikzpicture}
+\end{center}
+}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0em}
+
+\title{\textbf{PHYS4142 Assignment}}
+\author{Toby Nguyen (z5416116)}
+\date{16 March 2026}
+
+\begin{document}
+\maketitle
+
+\section{Fourier Transform convention}
+
+The Fourier Transform convention used in this assignment will be 
+
+\begin{itemize}
+    \item Fourier Transform: $\mathcal{F}[f(t)] = \tilde{f}(\omega) = \int_{-\infty}^{\infty} dt e^{i\omega t} f(t) $
+    \item Inverse Fourier Transform: $\mathcal{F}[\tilde{f}(\omega)] = f(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} d\omega e^{-i\omega t} \tilde{f}(\omega)$
+\end{itemize}
+
+With this Fourier convention, we implicitly define causality with the retarded Green's function. So $G(t'-t) = 0$ for $t' < t$.
+
+\section{Question 1}
+
+Starting with the Boltzmann equation, or by taking the total derivative of an equilibrium distribution function, $f$, with respect to time, we obtain
+
+\begin{equation*}
+    \frac{df}{dt} = \frac{\partial f}{\partial \vec{r}}\frac{d\vec{r}}{dt} + \frac{\partial f}{\partial \vec{p}}\frac{d\vec{p}}{dt}.
+\end{equation*}
+
+Since we are concerned with the thermal conductivity, i.e. the heat transfer in electron transport, our equilibrium distribution function is just the Fermi-Dirac distribution,
+
+\begin{equation*}
+    f(\varepsilon_k) = \frac{1}{e^{\beta(\varepsilon_k - \mu)}+1}
+\end{equation*}
+
+where $\varepsilon_k$ is the energy of a single particle in quantum state with wavenumber $k$. These particles have energy
+
+\begin{equation*}
+    \varepsilon_k = \frac{\hbar^2 k^2}{2m}
+\end{equation*}
+
+and dispersion
+
+\begin{equation*}
+    v = \frac{1}{\hbar}\frac{\partial \varepsilon}{\partial k} = \frac{\hbar k}{m}.
+\end{equation*}
+
+Concerning thermal conductivity, there is no net force on the electron and consequently, the force term, $dp/dt$ goes to zero. Furthermore, we can disregard the changes in energy and chemical potential dispersion in our distribution and assume that the thermal changes are dominant. These assumptions are strong in a homogenous conductor. We can now apply our assumptions to the Boltzmann's equation, removing the second term and replacing $\partial f/ \partial \vec{r} \rightarrow \nabla f$ and $d\vec{r}/dt \rightarrow \vec{v}$. Expanding $\nabla f$ under homogenous assumptions gives
+
+\begin{equation*}
+    \frac{df}{dt} = \frac{\partial f}{\partial T}\vec{\nabla} T \cdot \vec{v}.
+\end{equation*}
+
+Now we can introduce a small change to our system. The system has a non-equilibrium distribution $g$ and under a relaxation-time approximation, driven by two main assumptions:
+
+\begin{itemize}
+    \item The distribution $g$ approaches $f$ as time goes on
+    \item The electron transport is slowed by phonons at high temperature and slowed by impurities at low temperature, introducing friction to the system.
+\end{itemize}
+
+This leads to the construction of the differential equation,
+
+\begin{equation*}
+    \frac{dg}{dt} = -\frac{1}{\tau}(g-f)
+\end{equation*}
+
+where $\tau$ is the relaxation time constant. Using a integrating factor, we can solve for $g$ by substituting in our distribution function, $f(t^\prime)$,
+
+\begin{align*}
+    g(t) &= f - \int_{-\infty}^{t}dt^\prime e^{-\frac{t-t^\prime}{\tau}}\frac{df(t^\prime)}{dt^\prime} \\
+    &= f - \tau\frac{\partial f}{\partial T}\vec{\nabla} T \cdot \vec{v}
+\end{align*}
+
+This allows us to find an equation for the average heat current, $\Braket{j_Q}$. The heat current density is the energy carried by one single electron. This is simply described as the excess energy over the potential multiplied by the velocity of the electron, so 
+
+\begin{equation*}
+    \vec{j}_Q = (\varepsilon_k - \mu)\vec{v}.
+\end{equation*}
+
+Therefore,
+
+\begin{equation*}
+    \Braket{\vec{j}_Q} = \int_{-\infty}^{\infty}\frac{d^3 k}{(2\pi)^3} g(\varepsilon_k) \vec{j}_Q.
+\end{equation*}
+
+When we substitute in our $g$, the average equilibrium distribution in momentum space will go to zero, therefore we obtain the integral,
+
+\begin{equation*}
+    \Braket{\vec{j}_Q} = \int_{-\infty}^{\infty}\frac{d^3 k}{(2\pi)^3} \left(-\tau\frac{\partial f}{\partial T}\vec{\nabla}T \cdot \vec{v} \right) (\varepsilon - \mu) \vec{v}.
+\end{equation*}
+
+Since $\nabla T$ does not depend on $k$, we can carefully pull it out of the integral, noting here that $\vec{v}\vec{v}$ is now a rank two tensor, to be completely clear, we will treat these vectors with indices, $i$ and $j$ thereby we now find $\Braket{\vec{j}_Q}$ along an axis, we can choose to be $x$. We can now also do a change of variables for $k$ into spherical coordinates while also replacing $dk \rightarrow d\varepsilon$. To do so, we consider,
+
+\begin{align*}
+    \varepsilon &= \frac{\hbar^2 k^2}{2m} \\
+    d\varepsilon &= \frac{\hbar^2 k}{m} dk \\
+    dk &= \frac{m}{\hbar^2} \frac{\hbar}{\sqrt{2m\varepsilon}}d\varepsilon = \frac{\sqrt{m}}{\hbar\sqrt{2\varepsilon}}d\varepsilon.
+\end{align*}
+
+Also,
+
+\begin{align*}
+    d^3k &= k^2\sin{\theta}dkd\theta d\varphi \\
+    &= \frac{2m\varepsilon}{\hbar^2}\frac{\sqrt{m}}{\hbar\sqrt{2\varepsilon}}d\varepsilon \sin{\theta}d\theta d\varphi \\
+    &= \frac{\sqrt{2m^3 \varepsilon}}{\hbar^3} \sin{\theta} d\varepsilon d\theta d\varphi.
+\end{align*}
+
+We can write our integral in a single direction,
+
+\begin{align*}
+    \Braket{\vec{j}_Q}_x = -\frac{\tau\sqrt{2m^3}}{(2\pi \hbar)^3} \nabla T \cdot\int_{0}^{2\pi}\int_{0}^{\pi}\int_{-\infty}^{\infty} \varepsilon^{\frac{1}{2}} (\varepsilon - \mu) \frac{\partial f}{\partial T} v_i v_j \sin{\theta} d\varepsilon d\theta d\varphi.
+\end{align*}
+
+We can first resolve the angular dependence, namely we want to evaluate this integral,
+
+\begin{equation*}
+    \int_{0}^{2\pi}\int_{0}^{\pi} v_i v_j \sin{\theta}d\theta d\varphi.
+\end{equation*}
+
+Consider the normalised vector $\vec{v}$ in spherical coordinates, i.e.
+
+\begin{equation*}
+    \vec{v} = \begin{pmatrix}
+        \sin{\theta}\cos{\varphi} \\ \sin{\theta}\sin{\varphi} \\ \cos{\theta}
+    \end{pmatrix}.
+\end{equation*}
+
+For any combination of $i$ and $j$ where $i \neq j$, multiplied by $\sin\theta$, the integrand contains a trigonometric function of $\varphi$ which is either $\sin{2\varphi}$, $\sin{\varphi}$ or $\cos{\varphi}$. This function integrated over $0$ to $2\pi$ will make the whole integral zero. Only when $i = j$ will the integral therefore be non-vanishing. It can be shown for any $i=j = 1,2,3$, results in $\frac{4 \pi}{3}$, the calculations can be shown here,
+
+\begin{itemize}
+    \item $v_1 = v_2 = \sin{\theta}\cos{\varphi}$:
+        \begin{align*}
+            \int v_1v_2 d\Omega &= \int \int \sin^3{\theta}\cos^2{\varphi} d\theta d\varphi \\
+            &= \int \sin^3{\theta}d\theta \int \cos^2{\varphi} d\varphi \\
+            &= \int_{0}^{\pi}\sin{\theta}(1-\cos^2{\theta})d\theta \int_{0}^{2\pi}\frac{1+\cos{2\varphi}}{2}d\varphi \\
+            &= \left[-\cos\theta + \frac{\cos^3{\theta}}{3}\right]\big|_{0}^\pi \times \left[\frac{\varphi}{2} + \frac{\sin{2\varphi}}{4}\right]\big|_{0}^{2\pi} \\
+            &= \left[1 + \frac{1}{3}\right]\pi \\
+            &= \frac{4\pi}{3}.
+        \end{align*}
+    \item $v_1 = v_2 = \sin{\theta}\sin{\varphi}$:
+        \begin{align*}
+            \int v_1v_2 d\Omega &= \int \int \sin^3{\theta}\sin^2{\varphi} d\theta d\varphi \\
+            &= \int \sin^3{\theta}d\theta \int \sin^2{\varphi} d\varphi \\
+            &= \int_{0}^{\pi}\sin{\theta}(1-\cos^2{\theta})d\theta \int_{0}^{2\pi}\frac{1-\cos{2\varphi}}{2}d\varphi \\
+            &= \left[-\cos\theta + \frac{\cos^3{\theta}}{3}\right]_{0}^\pi \times \left[\frac{\varphi}{2} - \frac{\sin{2\varphi}}{4}\right]_{0}^{2\pi} \\
+            &= \left[1 + \frac{1}{3}\right]\pi \\
+            &= \frac{4\pi}{3}.
+        \end{align*}
+    \item $v_1 = v_2 = \cos{\theta}$:
+        \begin{align*}
+            \int v_1v_2 d\Omega &= \int \int \cos^2{\theta}\sin{\theta} d\theta d\varphi \\
+            &= 2\pi\int_{0}^{\pi} \cos^2{\theta}\sin{\theta}d\theta\\
+            &= 2\pi \left[-\frac{\cos^3{\theta}}{3}\right]_0^{\pi} \\
+            &= 2\pi \left[\frac{1}{3} + \frac{1}{3}\right] \\
+            &= \frac{4\pi}{3}.
+        \end{align*}
+\end{itemize}
+
+Therefore, 
+\begin{equation*}
+    \int v_i v_j d\Omega = \frac{4\pi}{3}\delta_{ij}.
+\end{equation*}
+
+Since $i=j$, we can write the magnitude contribution from the velocities to be $|v|^2 = \frac{2\varepsilon}{m}$. Plugging this result into our integral we obtain,
+
+\begin{equation*}
+    \Braket{\vec{j}_Q}_x = -\frac{\tau\sqrt{2m^3}}{(2\pi \hbar)^3} \frac{2}{m} \frac{4\pi}{3}\nabla T \cdot \int_{-\infty}^{\infty}\varepsilon^{\frac{3}{2}}(\varepsilon-\mu)\frac{\partial f}{\partial T}d\varepsilon.
+\end{equation*}
+
+We want to now evaluate the energy-dependence integral, to do so, we start with expressing the derivative in terms of $\beta$ where $\beta = \frac{1}{k_B T}$ and so $\partial \beta = -\frac{1}{k_BT^2}\partial T$, 
+
+\begin{align*}
+    \frac{\partial f}{\partial T} &= \frac{\partial f}{\partial \beta} \frac{\partial \beta}{\partial T} \\
+    &= -\frac{1}{k_BT^2}\frac{\partial}{\partial \beta}\left(\frac{1}{e^{\beta(\varepsilon-\mu)}+1}\right) \\
+    &= -\frac{1}{k_BT^2} \frac{(\varepsilon-\mu)e^{\beta(\varepsilon-\mu)}}{(e^{\beta(\varepsilon-\mu)}+1)^2}. 
+\end{align*}
+
+We can substitute this into our integral,
+
+\begin{equation*}
+    \Braket{\vec{j}_Q}_x = \frac{4\pi}{3}\frac{\tau\beta 2\sqrt{2m}}{(2\pi \hbar)^3}\frac{1}{T}\nabla T \cdot \int_{-\infty}^{\infty}\varepsilon^{\frac{3}{2}}(\varepsilon-\mu)^2\frac{e^{\beta(\varepsilon-\mu)}}{(e^{\beta(\varepsilon-\mu)}+1)^2} d\varepsilon.
+\end{equation*}
+
+To evaluate the integral, we apply the Sommerfeld expansion. Before that, we will use a slight trick by letting $a(\varepsilon) = \varepsilon^{\frac{3}{2}}(\varepsilon-\mu)^2$ and rewriting 
+
+\begin{equation*}
+    \frac{e^{\beta(\varepsilon-\mu)}}{(e^{\beta(\varepsilon-\mu)}+1)^2} = \frac{\partial}{\partial \varepsilon}\left(\frac{1}{e^{\beta(\varepsilon-\mu)}+1}\right) = \frac{\partial f}{\partial \varepsilon}.
+\end{equation*}
+
+Applying integration by parts, we obtain
+
+\begin{align*}
+    \int_{-\infty}^{\infty}a(\varepsilon)\frac{\partial f}{\partial \varepsilon} d\varepsilon &= \left[a(\varepsilon) f(\varepsilon)\right]_{-\infty}^{\infty} -\int_{-\infty}^{\infty}\frac{\partial a(\varepsilon)}{\partial \varepsilon} f(\varepsilon)d\varepsilon \\
+    &= -\int_{-\infty}^{\infty}\frac{\partial a(\varepsilon)}{\partial \varepsilon} f(\varepsilon)d\varepsilon.
+\end{align*}
+
+The first term goes to zero as $\varepsilon^{3/2}$ is implicitly zero for negative energies and $f$ goes to zero at large positive energies. To find $\frac{\partial}{\partial \varepsilon}a(\varepsilon)$, we apply the product rule, yielding
+
+\begin{equation*}
+    \frac{\partial}{\partial \varepsilon}a(\varepsilon) = \frac{3}{2}\varepsilon^{\frac{1}{2}}(\varepsilon-\mu)^2 + 2\varepsilon^{\frac{3}{2}}(\varepsilon-\mu).
+\end{equation*}
+
+We can now apply the Sommerfeld expansion to the integral,
+\begin{equation*}
+    \int_{-\infty}^{\infty}\frac{\partial a(\varepsilon)}{\partial \varepsilon} f(\varepsilon)d\varepsilon = \int_{-\infty}^{\mu}\frac{\partial a(\varepsilon)}{\partial \varepsilon}d\varepsilon + \frac{\pi^2}{6\beta^2}\frac{\partial^2 a(\mu)}{\partial \varepsilon^2} + O(T^4).
+\end{equation*}
+
+The first term goes to zero as again, the $\varepsilon^{3/2}$ implicitly defines negative energy values to be zero as well as when $\varepsilon = \mu$, $a$ = 0. Therefore only the middle term survives,
+
+\begin{align*}
+    \frac{\pi^2}{6\beta^2}\frac{\partial^2 a(\mu)}{\partial \varepsilon^2} &= \frac{\pi^2}{6\beta^2}\left(2\mu^{\frac{3}{2}}\right) \\
+    &= \frac{\pi^2}{6\beta^2} \frac{2\hbar^3}{(2m)^{\frac{3}{2}}}3\pi^2 n \\
+    &= \frac{\pi^4 n \hbar^3}{\beta^2(2m)^{\frac{3}{2}}}
+\end{align*}
+
+where we have substituting in the expression for chemical potential energy at the Fermi energy in terms of the number density. Bringing everything together we obtain,
+
+\begin{align*}
+    \Braket{\vec{j}_Q}_x &= -\frac{4\pi}{3}\frac{\tau\beta 2\sqrt{2m}}{(2\pi \hbar)^3}\frac{1}{T}\nabla T \cdot \frac{\pi^4 n \hbar^3}{\beta^2(2m)^{\frac{3}{2}}} \\
+    &= -\frac{\tau n T k^2_B \pi^2}{6m}\nabla T
+\end{align*}
+
+We need to account for spin degeneracy, as we did not in the density of states factor, therefore multiplying by 2,
+
+\begin{equation*}
+    \Braket{\vec{j}_Q}_x = -\frac{\tau n T k^2_B \pi^2}{3m}\nabla T
+\end{equation*}
+
+and 
+
+\begin{equation*}
+    \kappa = \frac{\tau n T k^2_B \pi^2}{3m}
+\end{equation*}
+
+Taking the electrical conductivity result from the lecture, we can show
+
+\begin{align*}
+    \frac{\kappa}{\sigma T} &= \frac{\tau n k_B^2 \pi^2}{3m} \times \frac{m}{e^2 \tau n} \\
+    &= \frac{\pi^2}{3}\frac{k^2_B}{e^2}
+\end{align*}
+
+as required.
+
+\section{Question 2}
+
+From the diffusion equation,
+
+\begin{equation*}
+    n(x,t) = \frac{n_0}{\sqrt{4\pi Dt}}e^{\frac{-x^2}{4Dt}}
+\end{equation*}
+
+we can assume force the normalisation of $n(x,t)$ to be 1 so $n_0= 1$. Now we can find the expectation value through applying integration by parts,
+
+\begin{align*}
+    \Braket{x^2} &= \int_{-\infty}^{\infty}dx \frac{1}{\sqrt{4\pi Dt}}e^{\frac{-x^2}{4Dt}}x^2 \\
+    &= -\frac{1}{2}\sqrt{\frac{4Dt}{\pi}} \int_{-\infty}^{\infty} x \left(-\frac{2x}{4Dt}e^{-\frac{x^2}{4Dt}}\right) \\
+    &= -\frac{1}{2}\sqrt{\frac{4Dt}{\pi}}\left[ xe^{-\frac{x^2}{4Dt}}\big|_{-\infty}^{\infty} - \int_{-\infty}^{\infty}dx{e^{-\frac{x^2}{4Dt}}}\right] \\
+\end{align*}
+
+The first term goes to zero as the Gaussian goes to zero at both infinities. The second term is a simple integral of a Gaussian, thus we obtain, with the assumption that $\frac{1}{4Dt}$ as required for the Gaussian integral,
+
+\begin{align*}
+     \Braket{x^2} &= -\frac{1}{2}\sqrt{\frac{4Dt}{\pi}}\left[-\sqrt{\pi 4Dt}\right] \\
+     &= 2Dt
+\end{align*}
+
+as required.
+
+\section{Question 3}
+To find the response function, we start with the equation of motion for a damped harmonic oscillator,
+
+\begin{equation*}
+    m \ddot{x} + \alpha \dot{x} + kx = f. 
+\end{equation*}
+
+If we let $\omega_0^2 = \frac{k}{m}$ and divide through the equation by $m$, we obtain
+
+\begin{equation*}
+    \frac{f}{m} = \ddot{x} + \frac{\alpha}{m}\dot{x} + \omega_0^2 x  
+\end{equation*}
+
+\begin{aside}
+    \textit{Aside:} The Fourier transform of $x$ is $\tilde{x}$. We want to use this to find expressions for $\mathcal{F}[\dot{x}]$ and $\mathcal{F}[\ddot{x}]$. We will start with writing out the explicit Fourier transform using the convention mentioned at the start of the assignment,
+    \begin{equation*}
+        \mathcal{F}[\dot{x}] = \int_{-\infty}^{\infty} dt e^{i\omega t} \dot{x}.
+    \end{equation*}
+    Applying integration by parts, the integral splits into two terms
+    \begin{align*}
+         \mathcal{F}[\dot{x}] &= [e^{i\omega t} x] \big|_{-\infty}^{\infty} - i \omega\int_{-\infty}^{\infty} dt e^{i\omega t} x \\
+         &= -i\omega \tilde{x}
+    \end{align*}
+    Similarly, applying by parts to the explicit integral of $\mathcal{F}[\ddot{x}]$,
+    \begin{align*}
+         \mathcal{F}[\ddot{x}] &= [e^{i\omega t} \dot{x}] \big|_{-\infty}^{\infty} - i \omega\int_{-\infty}^{\infty} dt e^{i\omega t} \dot{x} \\
+         &= -i\omega \tilde{\dot{x}} \\
+         &= -\omega^2\tilde{x}
+    \end{align*}
+
+    To justify $[e^{i\omega t} x] \big|_{-\infty}^{\infty}$ and $[e^{i\omega t} \dot{x}] \big|_{-\infty}^{\infty}$ going to zero we make the argument, for $t \rightarrow -\infty$, the force, has not been applied yet and so $x$ and $\dot{x}$ is $0$ by causality. For $t \rightarrow \infty$, the system is sufficiently damped and so the $x$ and $\dot{x}$ is $0$.
+
+\end{aside}
+
+Taking the Fourier transform of the equation motion, we obtain
+
+\begin{align*}
+    \frac{1}{m}\tilde{f} &= \mathcal{F}[\ddot{x}] + \frac{\alpha}{m}\mathcal{F}[\dot{x}] + \omega_0^2 \mathcal{F}[x] \\
+    &= \omega^2\tilde{x} - \frac{\alpha}{m}i\omega \tilde{x} + \omega_0^2 \tilde{x} \\
+    &= \left(-\omega^2 - \frac{i\omega\alpha}{m} + \omega_0^2\right)\tilde{x}.
+\end{align*}
+
+Written as a multiplication in Fourier space, $\tilde{x} = \tilde{f}\tilde{\chi}$, the Fourier transform of the response function is given as $\tilde{\chi}(\omega)$. We can also define $\gamma = \frac{\alpha}{m}$, yielding
+
+\begin{equation*}
+    \tilde{\chi}(\omega) = \frac{1}{m}\frac{1}{\omega_0^2 - \omega^2  - i\gamma\omega} = \frac{1}{m} \frac{\omega_0^2 -\omega^2 + i\gamma\omega}{\left(\omega_0^2 - \omega^2\right)^2 + \left(\gamma\omega\right)^2}.
+\end{equation*}
+
+The static susceptibility, $\tilde{\chi}^\prime (0)$ is found by substituting $\omega = 0$,
+
+\begin{equation*}
+    \tilde{\chi}^\prime (0) = \frac{1}{m\omega_0^2}.
+\end{equation*}
+
+We are required to prove the Kramers-Kronig relation, i.e. show that 
+
+\begin{equation*}
+    \tilde{\chi}^\prime (0) = \mathcal{P} \int_{-\infty}^{\infty}\frac{d\omega^\prime}{\pi}\frac{\chi^{\prime\prime} (\omega^\prime)}{\omega^\prime}
+\end{equation*}
+
+where $\mathcal{P}$ denotes the Cauchy principal point. Starting with the right hand side, we substitute in the expression for the imaginary component for the response function,
+
+\begin{align*}
+    RHS &= \mathcal{P} \int_{-\infty}^{\infty}\frac{d\omega^\prime}{\pi}\frac{\chi^{\prime\prime} (\omega^\prime)}{\omega^\prime} \\
+    &= \mathcal{P} \int_{-\infty}^{\infty}\frac{d\omega^\prime}{m\pi\omega^\prime}\frac{\gamma\omega^\prime}{\left(\omega_0^2 - {\omega^\prime}^2\right)^2 + \left(\gamma\omega^\prime\right)^2} \\
+    &= \frac{\gamma}{m\pi}\int_{-\infty}^{\infty}\frac{d\omega^\prime}{\left(\omega_0^2 - {\omega^\prime}^2\right)^2 + \left(\gamma\omega^\prime\right)^2}.
+\end{align*}
+
+To evaluate the integral, we need to use complex analysis. First we find the poles of the integrand, i.e. we need to solve for $\omega^\prime$ in 
+
+\begin{align*}
+    0&=\left(\omega_0^2 - {\omega^\prime}^2\right)^2 + \left(\gamma\omega^\prime\right)^2 \\
+    &=\left(\omega_0^2 - {\omega^\prime}^2\right)^2 - \left(i\gamma\omega^\prime\right)^2 \\
+    &=\left(\omega_0^2 - {\omega^\prime}^2 + i\gamma\omega^\prime\right)\left(\omega_0^2 - {\omega^\prime}^2 - i\gamma\omega^\prime\right)
+\end{align*}
+
+We obtain the solutions,
+
+\begin{align*}
+    \omega^\prime &= \frac{i\gamma \pm \sqrt{-\gamma^2 + 4\omega_0^2}}{2},\frac{-i\gamma \pm \sqrt{-\gamma^2 + 4\omega_0^2}}{2} \\
+    &= \frac{i\gamma \pm \lambda}{2},\frac{-i\gamma \pm \lambda}{2} 
+\end{align*}
+
+with $\lambda = \sqrt{-\gamma^2 + 4\omega_0^2}$, leading to four poles in the complex plane. Since all poles are complex and are not purely real, we can ignore the principal value. Now we use Cauchy's residue theorem to evaluate the integral. Consider the poles in the complex plane in the Figure below.
+
+\begin{center}
+    \begin{tikzpicture}[scale=1.4]
+    % Parameters (adjust as desired)
+    \def\lam{1.5}   % lambda
+    \def\gam{1.0}   % gamma
+
+    % Axes
+    \draw[->] (-2.5,0) -- (2.5,0) node[right] {$\operatorname{Re}$};
+    \draw[->] (0,-2.5) -- (0,2.5) node[above] {$\operatorname{Im}$};
+
+    % --- Poles ---
+    % Pole 1: +1/2 * (i*gamma + lambda) = (+lambda/2, +gamma/2)
+    \filldraw[red] (\lam/2, \gam/2) circle (1.5pt)
+        node[above right, font=\small]
+        {$\tfrac{1}{2}(i\gamma+\lambda)$};
+
+    % Pole 2: +1/2 * (i*gamma - lambda) = (-lambda/2, +gamma/2)
+    \filldraw[red] (-\lam/2, \gam/2) circle (1.5pt)
+        node[above left, font=\small]
+        {$\tfrac{1}{2}(i\gamma-\lambda)$};
+
+    % Pole 3: -1/2 * (i*gamma + lambda) = (-lambda/2, -gamma/2)
+    \filldraw[blue] (-\lam/2, -\gam/2) circle (1.5pt)
+        node[below left, font=\small]
+        {$-\tfrac{1}{2}(i\gamma+\lambda)$};
+
+    % Pole 4: -1/2 * (i*gamma - lambda) = (+lambda/2, -gamma/2)
+    \filldraw[blue] (\lam/2, -\gam/2) circle (1.5pt)
+        node[below right, font=\small]
+        {$-\tfrac{1}{2}(i\gamma-\lambda)$};
+
+    \end{tikzpicture}
+\end{center}
+
+We can define an enclosed contour in the upper or lower plane, both will be equivalent. With a closed contour in the upper plane, we have $C = C_1 + C_R$, shown visually below.
+
+\begin{center} 
+    \begin{tikzpicture}[scale=1.4,
+        arrow/.style={
+            decoration={markings, mark=at position #1 with {\arrow{stealth}}},
+            postaction={decorate}
+        }]
+
+    % Parameters (adjust as desired)
+    \def\lam{1.5}   % lambda
+    \def\gam{1.0}   % gamma
+    \def\R{2.2}     % contour radius
+
+    % Axes
+    \draw[->] (-2.5,0) -- (2.5,0) node[right] {$\operatorname{Re}$};
+    \draw[->] (0,-2.5) -- (0,2.5) node[above] {$\operatorname{Im}$};
+
+    % --- Contour C_1: real axis from -R to +R (anticlockwise = left to right) ---
+    \draw[thick, arrow=0.3, arrow=0.75] (-\R, 0) -- (\R, 0);
+    \node[below] at (1.5, 0) {$C_1$};
+
+    % --- Contour C_R: semicircle in upper half-plane, anticlockwise ---
+    \draw[thick, arrow=0.25, arrow=0.75] (\R, 0) arc (0:180:\R);
+    \node at (0.3, \R+0.15) {$C_R$};
+
+    % --- Poles ---
+    % Pole 1: +1/2 * (i*gamma + lambda) = (+lambda/2, +gamma/2)
+    \filldraw[red] (\lam/2, \gam/2) circle (1.5pt)
+        node[above right, font=\small]
+        {$\tfrac{1}{2}(i\gamma+\lambda)$};
+
+    % Pole 2: +1/2 * (i*gamma - lambda) = (-lambda/2, +gamma/2)
+    \filldraw[red] (-\lam/2, \gam/2) circle (1.5pt)
+        node[above left, font=\small]
+        {$\tfrac{1}{2}(i\gamma-\lambda)$};
+
+    % Pole 3: -1/2 * (i*gamma + lambda) = (-lambda/2, -gamma/2)
+    \filldraw[blue] (-\lam/2, -\gam/2) circle (1.5pt)
+        node[below left, font=\small]
+        {$-\tfrac{1}{2}(i\gamma+\lambda)$};
+
+    % Pole 4: -1/2 * (i*gamma - lambda) = (+lambda/2, -gamma/2)
+    \filldraw[blue] (\lam/2, -\gam/2) circle (1.5pt)
+        node[below right, font=\small]
+        {$-\tfrac{1}{2}(i\gamma-\lambda)$};
+
+    \end{tikzpicture}
+\end{center}
+
+Applying Cauchy's residue theorem, we enclose two of our poles, coloured red, to evaluate the integral,
+
+\begin{equation*}
+    \int_{C_1 +C_R} f(\omega^\prime)d\omega^\prime = 2\pi i \sum \text{Res}(f(\omega^\prime)).
+\end{equation*}
+
+We want to take our enclosed contour to infinity so that we can take the semi-circle contour to zero. This is justified if $f(\omega^\prime)$ can satisfy the condition for $a > 1$ and $M > 0$,
+
+\begin{equation*}
+    \left|f(\omega^\prime)\right| < \frac{M}{\left|z\right|^a}
+\end{equation*}
+
+We can write our function at the big limit of $\omega^\prime$ approximately as 
+
+\begin{equation*}
+    f(\omega^\prime) = \frac{1}{\left(\omega_0^2 - {\omega^\prime}^2\right)^2 + \left(\gamma\omega^\prime\right)^2} \approx \frac{1}{{\omega^\prime}^4}
+\end{equation*}
+
+Therefore, we are justified in writing our contour integral in a sum of two contours and letting the semi-circle contour integral going to zero,
+
+\begin{align*}
+    \int_{C_1 +C_R} f(\omega^\prime)d\omega^\prime &= \lim_{R\rightarrow \infty}\int_{C_1 +C_R} f(\omega^\prime)d\omega^\prime \\
+    &= \lim_{R\rightarrow \infty}\int_{C_R} f(\omega^\prime)d\omega^\prime + \lim_{R\rightarrow \infty}\int_{C_1} f(\omega^\prime)d\omega^\prime \\ &= \lim_{R\rightarrow \infty}\int_{-R}^{R} f(\omega^\prime)d\omega^\prime \\
+    &= \int_{-\infty}^{\infty} f(\omega^\prime)d\omega^\prime.
+\end{align*}
+
+We can now simply evaluate the integral as the sum of the enclosed residues,
+
+\begin{align*}
+    \int_{-\infty}^{\infty}\frac{d\omega^\prime}{\left(\omega_0^2 - {\omega^\prime}^2\right)^2 + \left(\gamma\omega^\prime\right)^2} &= 2\pi i \left(\text{Res}\left[f(\omega^\prime),\frac{1}{2}(i\gamma-\lambda)\right] + \text{Res}\left[f(\omega^\prime),\frac{1}{2}(i\gamma+\lambda)\right]\right) \\
+    &= 2\pi i \Big[\frac{8}{\left((i\gamma + \lambda) - (i\gamma - \lambda)\right)\left((-i\gamma - \lambda) - (i\gamma - \lambda)\right)\left((-i\gamma + \lambda) - (i\gamma - \lambda)\right)} \\ 
+    &+ \frac{8}{\left((i\gamma - \lambda) - (i\gamma + \lambda)\right)\left((-i\gamma - \lambda) - (i\gamma + \lambda)\right)\left((-i\gamma + \lambda) - (i\gamma + \lambda)\right)}\Big] \\
+    &= 2 \pi i \left[\frac{8}{2\lambda \cdot -2i\gamma \cdot -2(i\gamma-\lambda)} + \frac{8}{-2\lambda \cdot -2i\gamma \cdot -2(i\gamma + \lambda)}\right] \\
+    &= 2\pi i \left[\frac{i\gamma + \lambda - i\gamma + \lambda}{\lambda i\gamma(\lambda^2 + \gamma^2)}\right] \\
+    &= \frac{4\pi}{\gamma(\lambda^2 + \gamma^2)}
+\end{align*}
+
+If we return to our right hand side expression,
+
+\begin{align*}
+    RHS &= \frac{\gamma}{m\pi}\int_{-\infty}^{\infty}\frac{d\omega^\prime}{\left(\omega_0^2 - {\omega^\prime}^2\right)^2 + \left(\gamma\omega^\prime\right)^2} \\
+    &= \frac{\gamma}{m\pi} \frac{4\pi}{\gamma(\lambda^2 + \gamma^2)} \\
+    &= \frac{4}{m(\lambda^2+\gamma^2)} \\
+    &= \frac{4}{m(-\gamma^2+4\omega_0^2 + \gamma^2)} \\
+    &= \frac{1}{m\omega_0^2} \\
+    &= \chi^\prime (0)
+\end{align*}
+
+Therefore we have proven one of the Kramers-Kronig relations. Now we want to find the correlation function, $\tilde{C}_{xx}(\omega)$. We then also want to show the fluctuation-dissipation theorem holds for this system i.e. prove that 
+
+\begin{equation*}
+    \tilde{C}_{xx}(\omega) = 2k_B T \frac{\tilde{\chi}^{\prime \prime}(\omega)}{\omega}.
+\end{equation*}
+
+First we start with finding the correlation function, to do so, we use the Wiener-Khinchin theorem, relating the power dissipation to the autocorrelation function's Fourier transform,
+
+\begin{equation*}
+    \tilde{C}_{xx}(\omega) = \Braket{\left|\tilde{x}(\omega)\right|^2}.
+\end{equation*}
+
+We have an expression for $\tilde{x}(\omega)$ found in the earlier part of the question,
+
+\begin{equation*}
+    \tilde{x}(\omega) = \frac{f}{m}\frac{1}{\omega_0^2 - \omega^2 - i\gamma \omega}.
+\end{equation*}
+
+The only problem in finding the power spectral density is that we need to characterise the force. We want to assume that the force, $f$, is random so that $\Braket{f} = 0$ and so that the autocorrelation function of $f$ is delta-distributed i.e. $\Braket{f(t)f(t^\prime)}=A\delta(t-t^\prime) \Rightarrow \Braket{\left|\tilde{f}(\omega)\right|^2} = A$. Now we can write the power spectral density of $x$ as
+
+\begin{equation*}
+    \Braket{\left|\tilde{x}(\omega)\right|^2} = \frac{A}{m^2}\frac{1}{\left(\omega_0^2-\omega^2\right)^2 + (\gamma\omega)^2}.
+\end{equation*}
+
+To find $A$, there are two methods. Using the equipartition theorem, we can attribute $\frac{1}{2}k_B T$ to each quadratic degree of freedom in the system so in the case of a harmonic oscillator, both its kinetic and potential spring energy will contribute. In the Blundell textbook, he finds $A$ through using the kinetic terms so consequently, we will do it via the potential term for fun. We then first need to find $\Braket{x^2}$. Returning to the Wiener-Khinchin theorem, another relation we find is 
+
+\begin{equation*}
+    \Braket{x(0)x(t)} = \frac{1}{2\pi}\int_{-\infty}^{\infty}d\omega e^{-i\omega t}\Braket{\left|\tilde{x}(\omega)\right|^2}.
+\end{equation*}
+
+For $t=0$, we can obtain the convenient relation,
+
+\begin{equation*}
+    \Braket{x^2} = \frac{1}{2\pi}\int_{-\infty}^{\infty}d\omega \Braket{\left|\tilde{x}(\omega)\right|^2}.
+\end{equation*}
+
+If we take the $\frac{A}{m^2}$ factor outside, we will obtain the integral we evaluated in the previous part of this question using residue theorem, applying the same result we can obtain
+
+\begin{align*}
+    \Braket{x^2}&=\frac{A}{2\pi m^2}\int_{-\infty}^{\infty}d\omega\frac{1}{\left(\omega_0^2-\omega^2\right)^2 + (\gamma\omega)^2} \\
+    &= \frac{A}{2\pi m^2} \frac{\pi}{\gamma\omega_0^2} \\
+    &= \frac{A}{2m\alpha\omega_0^2}
+\end{align*}
+
+The potential energy of the system can be written as, using the equipartition theorem,
+\begin{align*}
+    \frac{1}{2}m\omega_0^2 \Braket{x^2} &= \frac{1}{2}k_B T \\
+    \frac{1}{2}m\omega_0^2 \left(\frac{A}{2m\alpha\omega_0^2}\right) &= \frac{1}{2}k_B T \\
+    A &= 2\alpha k_B T.
+\end{align*}
+
+The correlation function can now be written as 
+
+\begin{align*}
+    \Braket{\left|\tilde{x}(\omega)\right|^2} &= \frac{2\alpha k_B T}{m^2}\frac{1}{\left(\omega_0^2-\omega^2\right)^2 + (\gamma\omega)^2} \\
+    &= \frac{2k_B T}{m} \frac{\gamma}{\left(\omega_0^2-\omega^2\right)^2 + (\gamma\omega)^2} \\
+    &= 2k_B T \frac{\chi^{\prime \prime}(\omega)}{\omega}
+\end{align*}
+
+Therefore, the fluctuation-dissipation theorem is satisifed.
+
+\section{Question 4}
+\subsection{Part (i)}
+We need to find the eigenvectors for $\sigma_x$ and $\sigma_y$. This can be done by solving the characteristic equation, starting with $\sigma_x$, we solve for the eigenvalues first,
+
+\begin{align*}
+    \text{det}(\sigma - \lambda) &= 0 \\
+    \left|\begin{pmatrix}0 & 1 \\ 1 & 0\end{pmatrix} - \lambda \mathds{1}\right| &= 0 \\
+    \left|\begin{pmatrix}-\lambda & 1 \\ 1 & -\lambda \end{pmatrix}\right| &= 0 \\ 
+    \lambda^2 - 1 & = 0\\
+    \lambda &= \pm 1.
+\end{align*}
+
+We can now solve for the eigenvectors for $\sigma_x$, starting with $\lambda = 1$,
+
+\begin{align*}
+    \begin{pmatrix} -1 & 1 \\ 1 & -1 \end{pmatrix} \begin{pmatrix} u \\ v \end{pmatrix} &= 0 \\
+    - u + v &= 0 \\
+    u &= v.
+\end{align*}
+
+Repeating with $\lambda = -1$, we obtain
+
+\begin{align*}
+    \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} u \\ v \end{pmatrix} &= 0 \\
+    u + v &= 0 \\
+    u &= -v.
+\end{align*}
+
+Therefore, the eigenvectors for $\sigma_x$ are $\frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}$ and $\frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}$. We can now write $\hat{\rho}$ quantised along the $x$-axis, e.g.
+
+\begin{align*}
+    \hat{\rho}_x &= \frac{1}{2}\frac{1}{2}\begin{pmatrix} 1 \\ 1\end{pmatrix}\begin{pmatrix} 1 & 1\end{pmatrix} + \frac{1}{2}\frac{1}{2}\begin{pmatrix} 1 \\ -1\end{pmatrix}\begin{pmatrix} 1 & -1\end{pmatrix} \\
+    &= \frac{1}{4}\left[\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} + \begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix} \right] \\
+    &= \frac{1}{2}\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}.
+\end{align*}
+
+We can show the same procedure using the eigenstates of $\sigma_y$. Starting with the characteristic equation,
+
+\begin{align*}
+    \text{det}(\sigma_y - \lambda) &= 0 \\
+    \left|\begin{pmatrix}0 & -i \\ i & 0\end{pmatrix} - \begin{pmatrix}\lambda & 0 \\ 0 & \lambda \end{pmatrix} \right| &= 0 \\
+    \lambda^2 - 1 &= 0 \\
+    \lambda &= \pm 1
+\end{align*}
+
+The eigenvectors can be found in the equation, starting with $\lambda = 1$
+
+\begin{align*}
+    \begin{pmatrix} -1 & -i \\ i & -1 \end{pmatrix} \begin{pmatrix} u \\ v \end{pmatrix} &= 0 \\
+    - u - iv &= 0 \\
+    v &= iu.
+\end{align*}
+
+For $\lambda = -1$,
+
+
+\begin{align*}
+    \begin{pmatrix} 1 & -i \\ i & 1 \end{pmatrix} \begin{pmatrix} u \\ v \end{pmatrix} &= 0 \\
+    u - iv &= 0 \\
+    v &= -iu.
+\end{align*}
+
+Therefore, the eigenvectors for $\sigma_y$ are $\frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ i \end{pmatrix}$ and $\frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -i \end{pmatrix}$. We can now write $\hat{\rho}$ quantised along the $y$-axis, e.g.
+
+\begin{align*}
+    \hat{\rho}_y &= \frac{1}{2}\frac{1}{2}\begin{pmatrix} 1 \\ -i\end{pmatrix}\begin{pmatrix} 1 & i\end{pmatrix} + \frac{1}{2}\frac{1}{2}\begin{pmatrix} 1 \\ i\end{pmatrix}\begin{pmatrix} 1 & -i\end{pmatrix} \\
+    &= \frac{1}{4}\left[\begin{pmatrix} 1 & i \\ -i & 1 \end{pmatrix} + \begin{pmatrix} 1 & -i \\ i & 1 \end{pmatrix} \right] \\
+    &= \frac{1}{2}\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}.
+\end{align*}
+
+We find that $\hat{\rho}$ can be expressed along both the $x$ or the $y$-axis, possessing the same matrix form.
+
+\subsection{Part (ii)}
+we first expand the density matrix in matrix form, 
+
+\begin{align*}
+    \Braket{\phi_i | \hat{\rho} | \phi_j} &= \bra{\phi_i} \sum_{nq} \rho_{nq} \ket{\phi_n} \bra{\phi_q} \ket{\phi_j} \\
+    &= \sum_{nq}\rho_{nq}\Braket{\phi_i | \phi_n}\Braket{\phi_q | \phi_j}
+\end{align*}
+
+Since the wavefunctions are orthogonal and we exploit the sieving property of the delta function, we can write
+
+\begin{align*}
+    \sum_{nq}\rho_{nq}\Braket{\phi_i | \phi_n}\Braket{\phi_q | \phi_j} &= \sum_{nq}\rho_{nq} \delta_{in} \delta_{qj} \\
+    &= \rho_{ij}.
+\end{align*}
+
+\subsection{Part (iii)}
+
+The density matrix for a partially spin-polarised beam composed of 75\% $\ket{s_z=\uparrow}$ and 25\% $\ket{s_x=\uparrow}$ is found by
+
+\begin{align*}
+    \hat{\rho} &= 0.75 \rho_z + 0.25\rho_x \\
+    &= \frac{1}{4}\frac{1}{2}\begin{pmatrix} 1 \\ 1\end{pmatrix}\begin{pmatrix} 1 & 1\end{pmatrix} + \frac{3}{4}\begin{pmatrix} 1 \\ 0\end{pmatrix}\begin{pmatrix} 1 & 0\end{pmatrix} \\
+    &= \frac{1}{4}\left[\frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} + 3 \begin{pmatrix} 1 & 0 \\ 0 & 0\end{pmatrix}\right] \\
+    &= \frac{1}{4}\begin{pmatrix} \frac{7}{2} & \frac{1}{2} \\ \frac{1}{2} & \frac{1}{2} \end{pmatrix} \\
+    &= \frac{1}{8} \begin{pmatrix} 7 & 1 \\ 1 & 1 \end{pmatrix}
+\end{align*}
+
+\section{Question 5}
+\subsection{Part (i)}
+The force is given as $f(t) = f_0 \cos{\omega t}$, which we can rewrite as $f(t) = \text{Re}(f_0e^{i\omega t})$. The displacement, written from its definition is given as 
+
+\begin{equation*}
+    x(t) = \int_{-\infty}^{\infty}\chi(t-t^\prime)f(t^\prime)dt^\prime 
+\end{equation*}
+
+If we let $\tau = t - t^\prime$, $d\tau = -dt^\prime$, then do a change of variables in the integral. Note here that the minus sign from the change of variables is cancelled by the swapping of the limits of the integral.
+
+\begin{align*}
+    x(t) &= \text{Re}\left(f_0e^{i\omega t} \int_{-\infty}^{\infty}\chi(\tau)e^{-i\omega \tau} d\tau\right) \\
+    &= \text{Re}\left(f_0e^{i\omega t} \int_{-\infty}^{\infty}\chi(\tau)e^{i(-\omega) \tau} d\tau\right) \\
+    &= \text{Re}\left(f_0 e^{i\omega t}\tilde{\chi}(-\omega)\right).
+\end{align*}
+
+Here we can pull the Re() function outside the integral as $\chi$ is real. We can now find the velocity by taking the time derivative,
+
+\begin{equation*}
+    \dot{x}(t) = \text{Re}\left(i\omega f_0 e^{i\omega t}\tilde{\chi}(-\omega)\right).
+\end{equation*}
+
+The power dissipated is therefore,
+
+\begin{align*}
+    P &= f(t) \cdot \dot{x}(t) \\
+    &= \text{Re}(f_0 e^{i\omega t}) \cdot \text{Re}(f_0 i \omega e^{i\omega t}\tilde{\chi}(-\omega)) \\
+    &= f_0^2 \omega \cos{\omega t} \cdot \text{Re}\left[i(\cos{\omega t} + i\sin{\omega t})(\tilde{\chi}^\prime(-\omega) + i \tilde{\chi}^{\prime\prime}(-\omega))\right] \\
+    &= f_0^2 \omega \cos{\omega t} \cdot \text{Re}\left[i\cos{\omega t}\tilde{\chi}^\prime(-\omega) - \cos{\omega t}\tilde{\chi}^{\prime\prime}(-\omega) - \sin{\omega t}\tilde{\chi}^\prime(-\omega) - i\sin{\omega t}\tilde{\chi}^{\prime\prime}(-\omega)\right] \\
+    &= -f_0^2 \omega \cos{\omega t} \left(\cos{\omega t}\tilde{\chi}^{\prime\prime}(-\omega) + \sin{\omega t}\tilde{\chi}^\prime(-\omega)\right) \\
+    &= -f_0^2 \omega \left(\cos^2{\omega t} \tilde{\chi}^{\prime\prime}(-\omega) + \frac{1}{2}\sin{2\omega t}\tilde{\chi}^\prime(-\omega)\right)
+\end{align*}
+
+To find the average power dissipated, we take the average of the above expression, noting here $\Braket{\cos^2{\omega t}} = \frac{1}{2}$ and $\Braket{\sin{2\omega t}} = 0$,
+
+\begin{equation*}
+    \Braket{P} = -\frac{1}{2}f_0^2 \omega \tilde{\chi}^{\prime\prime}(-\omega) = \frac{1}{2}f_0^2 \omega \tilde{\chi}^{\prime\prime}(\omega).
+\end{equation*}
+
+We used the fact here, that $\chi^{\prime\prime}(\omega)$ is odd.
+
+\begin{aside}
+    \textit{Aside:} Prove that $\chi^{\prime\prime}(\omega) = -\chi^{\prime\prime}(-\omega)$. Start with our Fourier convention,
+    \begin{align*}
+        \tilde{\chi}(\omega) &= \int_{-\infty}^{\infty}\chi(\tau)e^{i\omega \tau} d\tau \\
+        \tilde{\chi}^*(\omega) &= \int_{-\infty}^{\infty}\chi^*(\tau)e^{-i\omega \tau} d\tau \\ 
+        &= \int_{-\infty}^{\infty}\chi(\tau)e^{-i\omega \tau} d\tau \text{  Since $\chi(\tau) is real$} \\
+        &= \tilde{\chi}(-\omega)
+    \end{align*}
+    Therefore,
+    \begin{equation*}
+        \tilde{\chi}^\prime(\omega) - i\tilde{\chi}^{\prime\prime}(\omega) = \tilde{\chi}^\prime(-\omega) + i\tilde{\chi}^{\prime\prime}(-\omega)
+    \end{equation*}
+    and 
+    \begin{equation*}
+        \tilde{\chi}^{\prime\prime}(\omega) = - \tilde{\chi}^{\prime\prime}(-\omega)
+    \end{equation*}
+\end{aside}
+
+\subsection{Part (ii)}
+
+Starting with the decomposition of the response function using the Heaviside step function, $\chi(t) = y(t) \theta (t)$, we find the Fourier transform using the convolution,
+
+\begin{align*}
+    \tilde{\chi}(\omega) &= \frac{1}{2\pi} \int_{-\infty}^{\infty}d\omega^\prime \tilde{\theta}(\omega^\prime - \omega)\tilde{y}(\omega^\prime) \\
+    &= \frac{1}{2\pi}\int_{-\infty}^{\infty} d\omega^\prime \left(\pi \delta(\omega^\prime - \omega)-\frac{i}{\omega^\prime - \omega}\right)\tilde{y}(\omega^\prime) \\
+    &= \frac{1}{2}\tilde{y}(\omega) - \frac{i}{2\pi}\int_{-\infty}^{\infty}\frac{\tilde{y}(\omega^\prime)}{\omega^\prime - \omega}d\omega^\prime.
+\end{align*}
+
+Now we compare with the expression, $\tilde{\chi} = \tilde{\chi}^\prime + i\tilde{\chi}^{\prime\prime}$, noting that $\tilde{y}(\omega)$ is purely real, then we find the equations
+
+\begin{itemize}
+    \item  $\frac{1}{2}\tilde{y}(\omega) = \tilde{\chi}^\prime \Rightarrow \tilde{y}(\omega) = 2\tilde{\chi}^\prime(\omega) $ 
+    \item $\tilde{\chi}^{\prime\prime}(\omega) = -\frac{1}{2\pi}\int_{-\infty}^{\infty}\frac{2\tilde{\chi}^\prime(\omega^\prime)}{\omega^\prime - \omega}d\omega^\prime$
+\end{itemize}
+
+Therefore,
+
+\begin{equation*}
+    \tilde{\chi}^{\prime\prime}(\omega) = -\mathcal{P} \int_{-\infty}^{\infty}\frac{d\omega^\prime}{\pi}\frac{\tilde{\chi}^\prime(\omega^\prime)}{\omega^\prime - \omega}
+\end{equation*}
+
+where the $\mathcal{P}$ is instated to resolve any poles along the real axis.
+
+\section{Question 6}
+
+\subsection{Part (i)}
+
+To show that $MV$ is constant, we explore the relationships, $R \propto M^{-\frac{1}{3}}$, giving us $M \propto R^{-3}$. We also know that volume scales as $R^3$, $V \propto R^3$, therefore, $MV \propto R^{-3}R^3 = 1$.
+
+\subsection{Part (ii)}
+
+We begin with the expression for the radius of the star using the density,
+
+\begin{equation*}
+    R^3 = \frac{3M}{4\pi \rho}.
+\end{equation*}
+
+We know that the density at equilibrium pressure is 
+
+\begin{equation*}
+    \rho = \frac{4G^3 M^2 m_e^3}{27 \pi^3 \hbar^6}\left(\frac{A m_p}{Z}\right)^5.
+\end{equation*}
+
+Here we assume that the majority of the star's composition is hydrogen and so $\frac{Z}{A} = 0.5$ and the radius of the star is 
+
+\begin{align*}
+    R &= \left(\frac{3M}{4\pi}\frac{27\pi^3 \hbar^6}{4G^3 M^2 m_e^3}\left(\frac{0.5}{m_p}\right)^5\right)^{\frac{1}{3}} \\
+    &= \left(\frac{81\pi^2 \hbar^6}{16G^3 M m_e^3}\left(\frac{0.5}{m_p}\right)^5\right)^{\frac{1}{3}} \\
+    &= \left(\frac{81\pi^2 (1.055\times10^{-34})^6}{16(6.674\times10^{-11})^3 (1.988\times10^{30}) (9.109\times10^{-31})^3}\left(\frac{0.5}{(1.673\times 10^{-27})}\right)^5\right)^{\frac{1}{3}} \\
+    &= 7164528.050 \text{ m} \\
+    &= 7164.528 \text{ km}
+\end{align*}
+
+\subsection{Part (iii)}
+
+We repeat the same calculation as we did for the white dwarf except with the replacement of some variables. We replace $m_e$ with $m_n$, $M_{\odot} \rightarrow 2M_\odot$ and extend $\frac{Z}{A}$ to be $1$, therefore $\frac{Z}{A m_p} \rightarrow \frac{1}{m_n}$,
+
+\begin{align*}
+    R &= \left(\frac{81\pi^2 \hbar^6}{16G^3 (2M) (m_n)^3}\left(\frac{1}{m_n}\right)^5\right)^{\frac{1}{3}} \\
+    &= \left(\frac{81\pi^2 (1.055\times10^{-34})^6}{16(6.674\times10^{-11})^3 (2\times1.988\times10^{30}) (1.675\times10^{-27})^3}\left(\frac{1}{(1.675\times 10^{-27})}\right)^5\right)^{\frac{1}{3}} \\
+    &= 9798.329 \text{ m} \\
+    &= 9.798 \text{ km}
+\end{align*}
+
+\subsection{Part (iv)}
+
+To find the Schwarzschild radius of a black hole, we use the formula for escape velocity, but with velocity equal to the speed of light. The escape velocity can be found at the point at which the kinetic energy exceeds the gravitational potential energy, we can write,
+
+\begin{align*}
+    \frac{1}{2}mv_{\text{esc}}^2 &= \frac{GMm}{R} \\
+    R &= \frac{2GM}{c^2}.
+\end{align*}
+
+\begin{itemize}
+    \item $10M_{\odot}$: $R = 29521 \text{ m} = 29.5251 \text{ km}$
+    \item $10^8M_{\odot}$: $R = 2.95251 \times 10^{11} \text{ m} = 2.95251 \times 10^{8} \text{ km}$
+    \item $10^{-8}M_{\odot}$: $R = 2.95251 \times 10^{-5} \text{ m} = 2.95251 \times 10^{-8} \text{ km}$
+\end{itemize}
+
+\subsection{Part (v)}
+
+The Schwarzschild radius can be found using 
+
+\begin{equation*}
+    R = \frac{2GM}{c^2}.
+\end{equation*}
+
+We obtain,
+
+\begin{equation*}
+    R = \frac{2\times(6.674\times10^{-11})\times(100\times1.988 \times 10^{30})}{(2.997\times10^8)^2} = 295251 \text{ m} = 295.251 \text{ km}
+\end{equation*}
+
+The Hawking temperature can be found using
+
+\begin{equation*}
+    T_H = \frac{\hbar c^3}{8\pi k_B GM}.
+\end{equation*}
+
+Then we obtain,
+
+\begin{equation*}
+    T_H = \frac{1.055\times10^{-34}\times(2.997\times10^{8})^3}{8\pi (1.381\times10^{-23})(6.674\times10^{-11})(100\times1.988\times10^{30})} = 6.174316 \times 10^{-10}\text{ K}.
+\end{equation*}
+
+\end{document}
